@@ -1,0 +1,6346 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>반주팡팡 교재 목차 검색</title>
+<style>
+  :root {
+    --bg: #f5f7fb;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #5a657a;
+    --line: #e2e8f0;
+    --espresso: #1e293b;
+    --espresso-2: #312e81;
+    --gold: #4f46e5;
+    --gold-soft: #eef2ff;
+    --tag-basic: #dcfce7;
+    --tag-basic-ink: #166534;
+    --tag-score: #ede9fe;
+    --tag-score-ink: #5b21b6;
+    --tag-special: #ffe4e6;
+    --tag-special-ink: #9f1239;
+    --tag-second: #e0f2fe;
+    --tag-second-ink: #075985;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    line-height: 1.5;
+    padding-bottom: 48px;
+  }
+  .hero {
+    background: linear-gradient(145deg, var(--espresso) 0%, var(--espresso-2) 100%);
+    color: #fffaf3;
+    padding: 22px 18px 18px;
+  }
+  .hero-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #f3d29b;
+    letter-spacing: 0.4px;
+    margin-bottom: 6px;
+  }
+  .hero h1 {
+    margin: 0 0 6px;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+  }
+  .hero p {
+    margin: 0;
+    font-size: 14px;
+    color: #e6d9c8;
+  }
+  .hero-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .hero-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 12px;
+    border-radius: 999px;
+    background: rgba(255, 250, 243, 0.14);
+    border: 1px solid rgba(243, 210, 155, 0.35);
+    color: #fffaf3;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .hero-link.primary {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #ffffff;
+  }
+  .search-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--bg);
+    padding: 12px 14px 8px;
+    border-bottom: 1px solid var(--line);
+  }
+  .search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: #ffffff;
+    border: 2px solid #d9cbb8;
+    border-radius: 14px;
+    padding: 0 12px;
+  }
+  .search-box:focus-within {
+    border-color: var(--espresso);
+  }
+  .search-icon {
+    font-size: 18px;
+    margin-right: 8px;
+    flex-shrink: 0;
+  }
+  #q {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 16px;
+    padding: 12px 4px;
+    color: var(--ink);
+  }
+  #clearBtn {
+    display: none;
+    border: none;
+    background: #ece3d7;
+    color: var(--espresso);
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 10px 0 2px;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex-shrink: 0;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: var(--muted);
+    border-radius: 999px;
+    padding: 7px 13px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .tab[data-cat="all"] { background: #f1f5f9; color: #1e293b; border-color: #cbd5e1; }
+  .tab[data-cat="all"].active { background: #1e293b; border-color: #1e293b; color: #ffffff; }
+  .tab[data-cat="basic"] { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
+  .tab[data-cat="basic"].active { background: #16a34a; border-color: #16a34a; color: #ffffff; }
+  .tab[data-cat="score"] { background: #ede9fe; color: #5b21b6; border-color: #ddd6fe; }
+  .tab[data-cat="score"].active { background: #7c3aed; border-color: #7c3aed; color: #ffffff; }
+  .tab[data-cat="special"] { background: #ffe4e6; color: #9f1239; border-color: #fecdd3; }
+  .tab[data-cat="special"].active { background: #e11d48; border-color: #e11d48; color: #ffffff; }
+  .tab[data-cat="second"] { background: #e0f2fe; color: #075985; border-color: #bae6fd; }
+  .tab[data-cat="second"].active { background: #0284c7; border-color: #0284c7; color: #ffffff; }
+  .subtabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px 0 2px;
+  }
+  .subtab {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #ffffff;
+    color: var(--ink);
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 6px 11px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    --dot: #1e293b;
+  }
+  .subtab::before {
+    content: "";
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--dot);
+    flex-shrink: 0;
+  }
+  .subtab.active {
+    background: var(--dot);
+    border-color: var(--dot);
+    color: #ffffff;
+  }
+  .subtab.active::before {
+    background: #ffffff;
+  }
+  .subtab-pink-soft { --dot: #f472b6; }
+  .subtab-pink-deep { --dot: #db2777; }
+  .subtab-blue { --dot: #2563eb; }
+  .subtab-green { --dot: #16a34a; }
+  .subtab-orange { --dot: #ea580c; }
+  .subtab-yellow { --dot: #eab308; }
+  .subtab-sky { --dot: #0284c7; }
+  .subtab-brown-deep { --dot: #5d4037; }
+  .subtab-red { --dot: #dc2626; }
+  .subtab-black { --dot: #111827; }
+  .subtab-c0 { --dot: #1e293b; }
+  .subtab-c1 { --dot: #10b981; }
+  .subtab-c4 { --dot: #7c3aed; }
+  .subtab-c8 { --dot: #4f46e5; }
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 14px 0;
+  }
+  .status-bar {
+    font-size: 13.5px;
+    color: var(--muted);
+    margin: 4px 2px 10px;
+    font-weight: 600;
+  }
+  .search-results {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .hit {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+  }
+  .hit-main { min-width: 0; flex: 1; }
+  .hit-title {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--ink);
+    word-break: keep-all;
+  }
+  .hit-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+  .hit-book {
+    flex-shrink: 0;
+    font-size: 12.5px;
+    font-weight: 700;
+    background: var(--gold-soft);
+    color: var(--espresso);
+    padding: 5px 10px;
+    border-radius: 9px;
+    text-align: right;
+  }
+  .book-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .book {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .book-head {
+    width: 100%;
+    text-align: left;
+    border: none;
+    background: transparent;
+    padding: 15px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    cursor: pointer;
+  }
+  .book-meta { min-width: 0; flex: 1; }
+  .book-badges {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 5px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+  .cat-basic { background: var(--tag-basic); color: var(--tag-basic-ink); }
+  .cat-score { background: var(--tag-score); color: var(--tag-score-ink); }
+  .cat-special { background: var(--tag-special); color: var(--tag-special-ink); }
+  .cat-second { background: var(--tag-second); color: var(--tag-second-ink); }
+  .count-pill {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+    background: #f2ece4;
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+  .book-title {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.35;
+  }
+  .book-desc {
+    font-size: 13.5px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+  .chev {
+    font-size: 16px;
+    color: var(--muted);
+    flex-shrink: 0;
+    transition: transform 0.18s ease;
+  }
+  .book.open .chev { transform: rotate(180deg); }
+  .book-body {
+    display: none;
+    border-top: 1px solid var(--line);
+    padding: 14px 16px 16px;
+    background: #fcfaf7;
+  }
+  .book.open .book-body { display: block; }
+  .guide-box {
+    background: #f5efe6;
+    border-radius: 12px;
+    padding: 11px 13px;
+    font-size: 13.5px;
+    color: #3d2e24;
+    margin-bottom: 12px;
+    white-space: pre-line;
+  }
+  .toc-list {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #ffffff;
+    overflow: hidden;
+  }
+  .toc-section {
+    background: #f2ece4;
+    color: var(--espresso);
+    font-size: 13px;
+    font-weight: 800;
+    padding: 7px 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .toc-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    padding: 9px 12px;
+    border-bottom: 1px solid #f2ece4;
+  }
+  .toc-row:last-child { border-bottom: none; }
+  .toc-left { min-width: 0; flex: 1; }
+  .toc-name {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ink);
+    word-break: keep-all;
+  }
+  .toc-note {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .toc-right {
+    flex-shrink: 0;
+    text-align: right;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .cafe-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    margin-top: 12px;
+    padding: 11px 14px;
+    border-radius: 12px;
+    background: var(--espresso);
+    color: #fffaf3;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .notice-card {
+    margin-top: 14px;
+    background: #fff8ee;
+    border: 1px dashed #d5b27f;
+    border-radius: 14px;
+    padding: 13px 15px;
+    font-size: 13.5px;
+    color: #4f3a25;
+  }
+  .empty {
+    text-align: center;
+    padding: 36px 16px;
+    color: var(--muted);
+    font-size: 15px;
+  }
+  mark {
+    background: #ffe3a8;
+    color: var(--ink);
+    padding: 0 2px;
+    border-radius: 3px;
+  }
+
+  .filter-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 4px 2px 10px;
+    flex-wrap: wrap;
+  }
+  .filter-row .status-bar { margin: 0; }
+  .missing-toggle {
+    border: 1.5px solid #e2e8f0;
+    background: #ffffff;
+    color: var(--muted);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .missing-toggle.active {
+    background: #dc2626;
+    border-color: #dc2626;
+    color: #ffffff;
+  }
+  .lec-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    background: #eef2ff;
+    color: #3730a3;
+    border: 1px solid #c7d2fe;
+    border-radius: 7px;
+    padding: 3px 8px;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .lec-link:hover { background: #e0e7ff; }
+  .lec-none {
+    display: inline-block;
+    background: #f1f5f9;
+    color: #64748b;
+    border-radius: 7px;
+    padding: 3px 8px;
+    font-size: 11.5px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .toc-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">반주팡팡 공식 교재 안내</div>
+  <h1>📚 반주팡팡 교재 목차 검색</h1>
+  <p>곡명·찬송가 장수·키·주법으로 어느 교재 몇 쪽인지 바로 찾아보세요.</p>
+  <div class="hero-links">
+    <a class="hero-link primary" href="https://m.cafe.naver.com/ca-fe/web/cafes/27366181/articles/8752" target="_blank" rel="noopener">📢 교재 신청 안내 (금액·폼)</a>
+    <a class="hero-link" href="https://m.cafe.naver.com/ca-fe/web/cafes/27366181/articles/8733" target="_blank" rel="noopener">🌱 초급·기본기 추천</a>
+    <a class="hero-link" href="https://m.cafe.naver.com/ca-fe/web/cafes/27366181/articles/8738" target="_blank" rel="noopener">🍽️ 원포인트 활용법</a>
+  </div>
+</div>
+
+<div class="search-wrap">
+  <div class="search-box">
+    <span class="search-icon">🔍</span>
+    <input id="q" type="search" placeholder="곡명, 찬송가 장수, 리듬, 키 검색 (예: 은혜, 160장, 셔플)">
+    <button id="clearBtn" type="button" aria-label="지우기">✕</button>
+  </div>
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-cat="all">전체</button>
+    <button class="tab" data-cat="basic">기본기·반주팁</button>
+    <button class="tab" data-cat="score">반주법 악보</button>
+    <button class="tab" data-cat="special">특별 악보</button>
+    <button class="tab" data-cat="second">세컨 악보</button>
+  </div>
+  <div class="subtabs" id="subtabs"></div>
+</div>
+
+<div class="container">
+  <div class="filter-row"><div class="status-bar" id="statusBar"></div><button type="button" class="missing-toggle" id="missingToggle">영상 미등록만 보기</button></div>
+  <div class="search-results" id="searchResults" style="display:none;"></div>
+  <div class="book-list" id="bookList"></div>
+  <div class="notice-card">
+    <strong>📌 안내사항</strong><br>
+    • <strong>슬로우·빠른곡 1·2권</strong>은 현재 리뉴얼 중입니다.<br>
+    • <strong>찬송가 느린곡</strong> 교재는 새로 제작 예정입니다.<br>
+    • 카페 공지에서 교재 설명 영상을 시청하신 후 신청 폼을 열면 교재별 금액을 확인하실 수 있어요.
+  </div>
+</div>
+
+<script>
+var CAT_META = {
+  basic: { label: "기본기·반주팁", cls: "cat-basic" },
+  score: { label: "반주법 악보", cls: "cat-score" },
+  special: { label: "특별 악보", cls: "cat-special" },
+  second: { label: "세컨 악보", cls: "cat-second" }
+};
+
+var BOOKS = [
+  {
+    "id": "basic-1",
+    "cat": "basic",
+    "title": "초급 반주법 | 코드와 리듬 (1)",
+    "desc": "기존 3, 3-1번 교재 리뉴얼 ver · 코드·전위·4비트·8비트·만능 탑노트",
+    "articleId": 8728,
+    "guide": "추천 대상: 초급 수강생 전원(왕초보, 악보가 처음인 분)\n연결 강의: 초급 1~12번 게시판",
+    "items": [
+      {
+        "s": "음악 상식 · 영어 음이름과 이명동음",
+        "p": "1",
+        "url": "https://cafe.naver.com/banjupang/4"
+      },
+      {
+        "s": "Chapter 1. 코드 익히기",
+        "n": "메이저 · 마이너 · 어그먼트 · 디미니쉬 비교",
+        "p": "3",
+        "url": "https://cafe.naver.com/banjupang/5"
+      },
+      {
+        "s": "음악 상식 · 같은 조표를 쓰는 나란조와 으뜸음 / 일반적인 시작과 마지막 코드",
+        "p": "9"
+      },
+      {
+        "s": "Chapter 2. 코드 연습의 시작",
+        "n": "스케일의 다섯음과 함께하는 메이저와 마이너",
+        "p": "11",
+        "url": "https://cafe.naver.com/banjupang/8251"
+      },
+      {
+        "s": "Chapter 3. 전위 연습의 시작",
+        "n": "메이저와 마이너 오른손 아르페지오 전위 연습",
+        "p": "18",
+        "url": "https://cafe.naver.com/banjupang/8253"
+      },
+      {
+        "s": "Chapter 4. 재미있는 메이저 전위 완벽 마스터 · 4비트(쿵따쿵) 연습",
+        "n": "주요 3화음으로 연습하는 학교종 12키, 4비트 & 8비트",
+        "p": "23",
+        "url": "https://cafe.naver.com/banjupang/8249"
+      },
+      {
+        "s": "Chapter 4. 8비트(따가따가) 연습",
+        "p": "35",
+        "url": "https://cafe.naver.com/banjupang/8249"
+      },
+      {
+        "s": "음악 상식 · 다이아토닉 코드 스케일(가족 코드) 이해하기 11키",
+        "p": "42"
+      },
+      {
+        "s": "Chapter 5. 만능 탑노트 연습 C",
+        "n": "전위와 리듬을 동시에 연습하는 만능 탑노트 (쿵따쿵, 1·5·8, 1·5·8·9·10, 쿵딴따가)",
+        "k": "C",
+        "p": "48",
+        "url": "https://cafe.naver.com/banjupang/8266"
+      },
+      {
+        "s": "만능 탑노트 연습 G",
+        "n": "담다디, 코드톤 애드립",
+        "k": "G",
+        "p": "59",
+        "url": "https://cafe.naver.com/banjupang/8267"
+      },
+      {
+        "s": "만능 탑노트 연습 F",
+        "n": "코드톤 애드립, 따다아쿵",
+        "k": "F",
+        "p": "70",
+        "url": "https://cafe.naver.com/banjupang/8268"
+      },
+      {
+        "s": "만능 탑노트 연습 D",
+        "n": "베이스 경과음, 으뚜따가",
+        "k": "D",
+        "p": "81",
+        "url": "https://cafe.naver.com/banjupang/8269"
+      },
+      {
+        "s": "만능 탑노트 연습 Bb",
+        "n": "첫박을 치는 김칫국 리듬",
+        "k": "Bb",
+        "p": "92",
+        "url": "https://cafe.naver.com/banjupang/8270"
+      },
+      {
+        "s": "만능 탑노트 연습 A",
+        "n": "담다디따쿵따다아쿵, 코드톤 2개 애드립",
+        "k": "A",
+        "p": "103",
+        "url": "https://cafe.naver.com/banjupang/8271"
+      },
+      {
+        "s": "만능 탑노트 연습 E",
+        "n": "쿵따쿵따쿵따쿵, 슬로우락 12비트",
+        "k": "E",
+        "p": "114",
+        "url": "https://cafe.naver.com/banjupang/8272"
+      }
+    ]
+  },
+  {
+    "id": "basic-2",
+    "cat": "basic",
+    "title": "초급 반주법 | 코드와 리듬 (2)",
+    "desc": "다양한 코드와 반주 응용 · 세븐스·분수코드·sus4·디미니쉬·싱코페이션",
+    "articleId": 8728,
+    "guide": "추천 대상: 코드와 리듬 (1) 이후 다양한 코드·베이스·박자를 익히는 분\n연결 강의: 초급 1~12번 게시판",
+    "items": [
+      {
+        "s": "만능 탑노트 연습 (계속)",
+        "n": "Eb · Ab · Db · Gb · B",
+        "k": "Eb·Ab·Db·Gb·B",
+        "p": "1",
+        "url": "https://cafe.naver.com/banjupang/8273"
+      },
+      {
+        "s": "Chapter 6. 쉽고 신박한 세븐스 코드",
+        "n": "다양한 세븐스 코드 연습",
+        "p": "56",
+        "url": "https://cafe.naver.com/banjupang/8280"
+      },
+      {
+        "s": "Chapter 7. 분수코드 6단계 연습",
+        "n": "코드의 변화와 응용",
+        "p": "68",
+        "url": "https://cafe.naver.com/banjupang/8286"
+      },
+      {
+        "s": "Chapter 8. 5도 세븐 강조형",
+        "n": "5도 세븐을 활용한 반주",
+        "p": "100",
+        "url": "https://cafe.naver.com/banjupang/18"
+      },
+      {
+        "s": "Chapter 9. sus4-3 코드 전위 연습",
+        "n": "sus4에서 3으로의 진행",
+        "p": "112",
+        "url": "https://cafe.naver.com/banjupang/8305"
+      },
+      {
+        "s": "Chapter 10. 왼손 애드립 베이스 경과음",
+        "n": "자연스러운 베이스 라인",
+        "p": "114",
+        "url": "https://cafe.naver.com/banjupang/34"
+      },
+      {
+        "s": "Chapter 11. 디미니쉬 세븐 연습",
+        "n": "디미니쉬 코드 이해와 활용",
+        "p": "124",
+        "url": "https://cafe.naver.com/banjupang/8324"
+      },
+      {
+        "s": "Chapter 12. 베이스의 변화 (얼터네이팅)",
+        "n": "다양한 베이스 패턴",
+        "p": "127",
+        "url": "https://cafe.naver.com/banjupang/8327",
+        "board": "초급 강의 · 필수반주팁 (끼워서)"
+      },
+      {
+        "s": "Chapter 13. 스케일 6도 병행 연습",
+        "n": "6도 병행으로 풍성한 반주",
+        "p": "132"
+      },
+      {
+        "s": "Chapter 14. add2(9) 보이싱 연습",
+        "n": "add2(9) 코드의 활용",
+        "p": "135",
+        "url": "https://cafe.naver.com/banjupang/8340"
+      },
+      {
+        "s": "Chapter 15. 박자와 비트의 이해",
+        "n": "다양한 박자와 리듬의 기본",
+        "p": "142"
+      },
+      {
+        "s": "Chapter 16. 싱코페이션(당김음) 연습",
+        "n": "리듬의 생동감 높이기",
+        "p": "145",
+        "url": "https://cafe.naver.com/banjupang/447",
+        "board": "반주팁 · 실전꿀반주팁 (4)"
+      }
+    ]
+  },
+  {
+    "id": "tip-4",
+    "cat": "basic",
+    "title": "4번 장르별 리듬&반주팁",
+    "desc": "곡의 형식·369 반주법·8비트·셔플·보사노바·2-5-1·보이싱 총정리",
+    "articleId": 8729,
+    "guide": "추천 대상: 기본 리듬을 익힌 뒤 예배 현장에서 바로 쓰는 팁이 필요한 분\n연결 강의: 반주 팁 게시판",
+    "items": [
+      {
+        "s": "멜로디를 보고 리듬을 선택하는 방법",
+        "p": "1"
+      },
+      {
+        "s": "반주를 하려면 Song Form을 먼저 생각하라",
+        "p": "2"
+      },
+      {
+        "s": "예제곡을 통해 Song Form을 분석해 보세요",
+        "p": "3"
+      },
+      {
+        "s": "엄지 신공 (Thumb Technic)",
+        "p": "4",
+        "url": "https://cafe.naver.com/banjupang/81",
+        "board": "반주팁 · 실전꿀반주팁 (4)"
+      },
+      {
+        "s": "브릿지 리듬 패턴",
+        "p": "9"
+      },
+      {
+        "s": "종류별 369 반주법 · 3/4 1) 일반적인 리듬",
+        "p": "11"
+      },
+      {
+        "s": "종류별 369 반주법 · 3/4 2) 바운스",
+        "p": "14"
+      },
+      {
+        "s": "3박자를 9/8박자로 바꾸기 (나의 영원하신기업)",
+        "p": "15"
+      },
+      {
+        "s": "6/8박자 주법들",
+        "p": "17"
+      },
+      {
+        "s": "1) 빠른 6/8박자",
+        "p": "18",
+        "url": "https://cafe.naver.com/banjupang/7631",
+        "board": "원포인트 · 리얼원포인트 (질문곡 위주)"
+      },
+      {
+        "s": "2) 느린 6/8박자",
+        "p": "19"
+      },
+      {
+        "s": "당김주법을 사용한 반주법",
+        "p": "21"
+      },
+      {
+        "s": "민요풍 / 빈들에 마른풀 같이",
+        "p": "22",
+        "url": "https://cafe.naver.com/banjupang/145",
+        "board": "찬송가 · 찬송가반주법 (교재없음)"
+      },
+      {
+        "s": "빠른곡 반주법 (8비트) · 1) 당기지 않는 스타일",
+        "p": "24"
+      },
+      {
+        "s": "* 김칫국 리듬과 연습곡",
+        "p": "25"
+      },
+      {
+        "s": "2) 당기는 스타일",
+        "p": "28",
+        "url": "https://cafe.naver.com/banjupang/741",
+        "board": "초급 강의 · 리듬 레시피1(초,4)"
+      },
+      {
+        "s": "그날이 도적같이",
+        "p": "32",
+        "url": "https://cafe.naver.com/banjupang/622",
+        "board": "세컨건반"
+      },
+      {
+        "s": "당김주법과 왼손 응용",
+        "p": "34"
+      },
+      {
+        "s": "빠른곡 반주법 (셔플) · 셔플 느끼기",
+        "p": "37"
+      },
+      {
+        "s": "셔플을 위한 연습",
+        "p": "39"
+      },
+      {
+        "s": "다양하고 특별한 리듬 · 손을 높이 들고",
+        "p": "42"
+      },
+      {
+        "s": "야곱의 축복 (쉬운 버전)",
+        "p": "44",
+        "url": "https://cafe.naver.com/banjupang/8354",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "스윙 필의 바운스 리듬",
+        "p": "47"
+      },
+      {
+        "s": "민요풍 반주법 · 보사노바 패턴 배우기",
+        "p": "58"
+      },
+      {
+        "s": "보사노바 패턴 배우기",
+        "p": "61"
+      },
+      {
+        "s": "5도 코드에서 사용하면 좋은 필인 꾸밈음 모음",
+        "p": "89"
+      },
+      {
+        "s": "빠른곡에서 코드가 길때 사용하면 좋은 5도코드",
+        "p": "90"
+      },
+      {
+        "s": "주님같은 반석은 없도다 (1~2Level)",
+        "p": "93",
+        "url": "https://cafe.naver.com/banjupang/618",
+        "board": "세컨건반"
+      },
+      {
+        "s": "주님같은 반석은 없도다 (3 Level)",
+        "p": "96",
+        "url": "https://cafe.naver.com/banjupang/618",
+        "board": "세컨건반"
+      },
+      {
+        "s": "주님같은 반석은 없도다 (variation)",
+        "p": "99",
+        "url": "https://cafe.naver.com/banjupang/618",
+        "board": "세컨건반"
+      },
+      {
+        "s": "워킹 베이스",
+        "p": "100",
+        "url": "https://cafe.naver.com/banjupang/4333",
+        "board": "난이도별 · 난이도별빠른곡(N1)"
+      },
+      {
+        "s": "워증지 (거짓마침)",
+        "p": "101"
+      },
+      {
+        "s": "6도 코드 쪼개기",
+        "p": "102"
+      },
+      {
+        "s": "세컨더리도미넌트",
+        "p": "102~103"
+      },
+      {
+        "s": "2-5-1 (II-V-I)",
+        "p": "104",
+        "url": "https://cafe.naver.com/banjupang/8702",
+        "board": "반주팁 · 실전꿀반주팁 (4)"
+      },
+      {
+        "s": "죄짐맡은우리구주 1) 기본-베이스에 변화",
+        "p": "106"
+      },
+      {
+        "s": "죄짐맡은우리구주 2) 예쁜옷입히기",
+        "p": "107"
+      },
+      {
+        "s": "죄짐맡은우리구주 3) 화려한옷입히기 (2-5-1)",
+        "p": "108"
+      },
+      {
+        "s": "클리쉐",
+        "p": "109"
+      },
+      {
+        "s": "1전위된 분수코드의 보이싱 · 1) 3음을 오른손에서 빼는 경우",
+        "p": "111"
+      },
+      {
+        "s": "1전위된 분수코드의 보이싱 · 2) 오른손이 1-2-5 or 5-2-1 , 1-5-1 or 5-1-5",
+        "p": "112"
+      },
+      {
+        "s": "하행하는 스타일 예쁜 소리내는 왼손",
+        "p": "113"
+      },
+      {
+        "s": "분수코드의 아르페지오",
+        "p": "114",
+        "url": "https://cafe.naver.com/banjupang/2356",
+        "board": "반주팁 · 실전꿀반주팁 (4)"
+      },
+      {
+        "s": "왼손의 아르페지오 스타일 & 1도와 1도 사이에 넣는 패싱 코드",
+        "p": "115"
+      },
+      {
+        "s": "1도에서 4도로 가는 엔딩을 하행 진행으로",
+        "p": "117"
+      },
+      {
+        "s": "오른손 옥타브 점프 연습",
+        "p": "118"
+      },
+      {
+        "s": "왼손 코드 반주법",
+        "p": "119"
+      },
+      {
+        "s": "어르신 반주법 팁",
+        "p": "120"
+      },
+      {
+        "s": "모던 워십곡 느낌을 내는 sus2 보이싱",
+        "p": "122"
+      },
+      {
+        "s": "선율에 색채를 더하는 비화성음",
+        "p": "124"
+      }
+    ]
+  },
+  {
+    "id": "key-5",
+    "cat": "basic",
+    "title": "5번 키별 연습곡 (2026 리뉴얼)",
+    "desc": "C·G·D·F·A·E 6개 키별 대표 찬양 36곡 따라 치기",
+    "articleId": 8730,
+    "guide": "추천 대상: 코드와 리듬을 익힌 뒤 6개 주요 키를 골고루 연습하고 싶은 분\n연결 강의: 초급 5번 키별 연습곡 게시판",
+    "items": [
+      {
+        "s": "예수 사랑해요",
+        "k": "C",
+        "p": "1",
+        "url": "https://cafe.naver.com/banjupang/3588",
+        "board": "초급 강의 · 키별연습곡 ( C~E키) 5"
+      },
+      {
+        "s": "내 입술로",
+        "k": "C",
+        "p": "5",
+        "url": "https://cafe.naver.com/banjupang/3589",
+        "board": "초급 강의 · 키별연습곡 ( C~E키) 5"
+      },
+      {
+        "s": "하나님이시여",
+        "k": "C",
+        "p": "9",
+        "url": "https://cafe.naver.com/banjupang/3604",
+        "board": "초급 강의 · 키별연습곡 ( C~E키) 5"
+      },
+      {
+        "s": "하나님의 음성을 (시편 40편)",
+        "k": "C",
+        "p": "13",
+        "url": "https://cafe.naver.com/banjupang/3625",
+        "board": "초급 강의 · 키별연습곡 ( C~E키) 5"
+      },
+      {
+        "s": "사랑하는 나의 아버지",
+        "k": "C",
+        "p": "18",
+        "url": "https://cafe.naver.com/banjupang/3632",
+        "board": "초급 강의 · 키별연습곡 ( C~E키) 5"
+      },
+      {
+        "s": "내 안에 사는 이",
+        "k": "C",
+        "p": "23",
+        "url": "https://cafe.naver.com/banjupang/3658",
+        "board": "초급 강의 · 키별연습곡 ( C~E키) 5"
+      },
+      {
+        "s": "주 품에",
+        "k": "C",
+        "p": "26",
+        "url": "https://cafe.naver.com/banjupang/3685",
+        "board": "초급 강의 · 키별연습곡 ( C~E키) 5"
+      },
+      {
+        "s": "기대 (주 안에 우린 하나)",
+        "k": "C",
+        "p": "29",
+        "url": "https://cafe.naver.com/banjupang/3725",
+        "board": "초급 강의 · 키별연습곡 ( C~E키) 5"
+      },
+      {
+        "s": "보혈을 지나",
+        "k": "G",
+        "p": "34",
+        "url": "https://cafe.naver.com/banjupang/3773",
+        "board": "초급 강의 · 키별연습곡 ( C~E키) 5"
+      },
+      {
+        "s": "세상의 유혹 시험이",
+        "k": "G",
+        "p": "38",
+        "url": "https://cafe.naver.com/banjupang/3802",
+        "board": "초급 강의 · 키별연습곡 ( C~E키) 5"
+      },
+      {
+        "s": "물이 바다 덮음같이 (세상 모든 민족이)",
+        "k": "G",
+        "p": "43",
+        "url": "https://cafe.naver.com/banjupang/4146",
+        "board": "초급 강의 · 키별연습곡 ( C~E키) 5"
+      },
+      {
+        "s": "낮엔 해처럼 밤엔 달처럼",
+        "k": "G",
+        "p": "49",
+        "url": "https://cafe.naver.com/banjupang/4190",
+        "board": "초급 강의 · 키별연습곡 ( C~E키) 5"
+      },
+      {
+        "s": "여기에 모인 우리 (이 믿음 더욱 굳세라)",
+        "k": "G",
+        "p": "56",
+        "url": "https://cafe.naver.com/banjupang/4152",
+        "board": "초급 강의 · 키별연습곡 ( C~E키) 5"
+      },
+      {
+        "s": "내가 주인 삼은",
+        "k": "G",
+        "p": "62",
+        "url": "https://cafe.naver.com/banjupang/4150",
+        "board": "초급 강의 · 키별연습곡 ( C~E키) 5"
+      },
+      {
+        "s": "오 주여 나의 마음이",
+        "k": "G",
+        "p": "66",
+        "url": "https://cafe.naver.com/banjupang/4163",
+        "board": "초급 강의 · 키별연습곡 ( C~E키) 5"
+      },
+      {
+        "s": "그리 아니하실지라도",
+        "k": "G",
+        "p": "74",
+        "url": "https://cafe.naver.com/banjupang/4233",
+        "board": "초급 강의 · 키별연습곡 ( C~E키) 5"
+      },
+      {
+        "s": "너희는 먼저",
+        "k": "D",
+        "p": "80",
+        "url": "https://cafe.naver.com/banjupang/4216",
+        "board": "초급 강의 · 키별연습곡 ( C~E키) 5"
+      },
+      {
+        "s": "아 하나님의 은혜로",
+        "k": "D",
+        "p": "84",
+        "url": "https://cafe.naver.com/banjupang/4226",
+        "board": "초급 강의 · 키별연습곡 ( C~E키) 5"
+      },
+      {
+        "s": "당신은 사랑 받기 위해",
+        "k": "D",
+        "p": "87",
+        "url": "https://cafe.naver.com/banjupang/4269",
+        "board": "초급 강의 · 키별연습곡 ( C~E키) 5"
+      },
+      {
+        "s": "예수 이름이 온 땅에",
+        "k": "D",
+        "p": "92",
+        "url": "https://cafe.naver.com/banjupang/4296",
+        "board": "초급 강의 · 키별연습곡 ( C~E키) 5"
+      },
+      {
+        "s": "주의 자비가 내려와",
+        "k": "D",
+        "p": "96",
+        "url": "https://cafe.naver.com/banjupang/4302",
+        "board": "초급 강의 · 키별연습곡 ( C~E키) 5"
+      },
+      {
+        "s": "왕이신 나의 하나님",
+        "k": "F",
+        "p": "100",
+        "url": "https://cafe.naver.com/banjupang/4326",
+        "board": "초급 강의 · 키별연습곡 ( C~E키) 5"
+      },
+      {
+        "s": "나는 예배자입니다",
+        "k": "F",
+        "p": "103",
+        "url": "https://cafe.naver.com/banjupang/4362",
+        "board": "초급 강의 · 키별연습곡 ( C~E키) 5"
+      },
+      {
+        "s": "나 주님의 기쁨되기 원하네",
+        "k": "F",
+        "p": "107",
+        "url": "https://cafe.naver.com/banjupang/4402",
+        "board": "초급 강의 · 키별연습곡 ( C~E키) 5"
+      },
+      {
+        "s": "예배합니다",
+        "k": "F",
+        "p": "111",
+        "url": "https://cafe.naver.com/banjupang/4430",
+        "board": "초급 강의 · 키별연습곡 ( C~E키) 5"
+      },
+      {
+        "s": "사막에 샘이 넘쳐",
+        "k": "F",
+        "p": "115",
+        "url": "https://cafe.naver.com/banjupang/4479",
+        "board": "초급 강의 · 키별연습곡 ( C~E키) 5"
+      },
+      {
+        "s": "찬양이 언제나 넘치면",
+        "k": "A",
+        "p": "118",
+        "url": "https://cafe.naver.com/banjupang/4513",
+        "board": "초급 강의 · 키별연습곡 ( C~E키) 5"
+      },
+      {
+        "s": "나의 반석이신 하나님",
+        "k": "A",
+        "p": "121",
+        "url": "https://cafe.naver.com/banjupang/4524",
+        "board": "초급 강의 · 키별연습곡 ( C~E키) 5"
+      },
+      {
+        "s": "우리 보좌 앞에 모였네 (비전)",
+        "k": "A",
+        "p": "126"
+      },
+      {
+        "s": "아무도 예배하지 않는 (예배자)",
+        "k": "A",
+        "p": "131"
+      },
+      {
+        "s": "하늘의 문을 여소서 (임재)",
+        "k": "A",
+        "p": "135"
+      },
+      {
+        "s": "많은 사람들 (예수가 좋다오)",
+        "k": "A",
+        "p": "140"
+      },
+      {
+        "s": "너는 시냇가에",
+        "k": "E",
+        "p": "146",
+        "url": "https://cafe.naver.com/banjupang/4714",
+        "board": "초급 강의 · 키별연습곡 ( C~E키) 5"
+      },
+      {
+        "s": "만왕의 왕 내 주께서",
+        "k": "E",
+        "p": "149",
+        "url": "https://cafe.naver.com/banjupang/6901",
+        "board": "세컨건반"
+      },
+      {
+        "s": "내 이름 아시죠",
+        "k": "E",
+        "p": "153",
+        "url": "https://cafe.naver.com/banjupang/4716",
+        "board": "초급 강의 · 키별연습곡 ( C~E키) 5"
+      },
+      {
+        "s": "위대하고 강하신 주님",
+        "k": "E",
+        "p": "157",
+        "url": "https://cafe.naver.com/banjupang/4717",
+        "board": "초급 강의 · 키별연습곡 ( C~E키) 5"
+      }
+    ]
+  },
+  {
+    "id": "n3",
+    "cat": "basic",
+    "title": "N3 하기싫은 연습 & 반주팁",
+    "desc": "메이저 스케일 12키·코드 문제·짝꿍 연습·추가 반주팁 강의안",
+    "articleId": 8731,
+    "guide": "추천 대상: 스케일, 코드 전위, 보이싱 짝꿍 연습과 반주팁을 체계적으로 다지고 싶은 분\n연결 강의: 하기 싫은 연습 & 반주팁 게시판",
+    "items": [
+      {
+        "s": "메이저 스케일 12키 연습 (스케일, 코드, 텐션노트)",
+        "p": "1"
+      },
+      {
+        "s": "코드 문제 풀이",
+        "p": "7",
+        "url": "https://cafe.naver.com/banjupang/5661"
+      },
+      {
+        "s": "애드립을 위한 7th 코드 전위 연습",
+        "p": "33"
+      },
+      {
+        "s": "애드립을 위한 add9 전위 연습",
+        "p": "38"
+      },
+      {
+        "s": "sus4-3 짝꿍 연습",
+        "p": "41",
+        "url": "https://cafe.naver.com/banjupang/6384",
+        "board": "초급 강의 · 하싫연 중 기본기 (N3)"
+      },
+      {
+        "s": "마이너 세븐 보이싱 짝꿍 연습",
+        "p": "49"
+      },
+      {
+        "s": "m7 - m7(b5) 보이싱 비교 짝꿍 연습",
+        "p": "55"
+      },
+      {
+        "s": "슬로우곡 전주 후 처음으로 갈 때 필인 패턴",
+        "p": "57"
+      },
+      {
+        "s": "1전위에서 3음 중복 피하는 보이싱",
+        "p": "59"
+      },
+      {
+        "s": "빠른곡 전주 후 처음으로 갈 때 필인 패턴",
+        "p": "62"
+      },
+      {
+        "s": "2-5-1 보이싱 기본 코드톤",
+        "p": "64"
+      },
+      {
+        "s": "2-5-1 보이싱 A폼 (텐션)",
+        "p": "65"
+      },
+      {
+        "s": "2-5-1 보이싱 B폼 (텐션)",
+        "p": "66"
+      },
+      {
+        "s": "기본적인 엔딩 코드 연습 (I-Isus4-I, I-IV/I-I)",
+        "p": "67"
+      },
+      {
+        "s": "인도자가 끝나고 한마디를 늘릴 때 패턴",
+        "p": "73",
+        "url": "https://cafe.naver.com/banjupang/6060"
+      },
+      {
+        "s": "예쁜 라인과 애드립을 위하여 (코드스케일과 텐션)",
+        "p": "75",
+        "url": "https://cafe.naver.com/banjupang/7014",
+        "board": "반주팁 · 하싫연 중 반주팁 (N3)"
+      },
+      {
+        "s": "보사노바 리듬 패턴 연습",
+        "p": "79"
+      },
+      {
+        "s": "펜타토닉 스케일",
+        "p": "82",
+        "url": "https://cafe.naver.com/banjupang/8145",
+        "board": "반주팁 · 하싫연 중 반주팁 (N3)"
+      },
+      {
+        "s": "블루스 스케일",
+        "p": "84"
+      },
+      {
+        "s": "나란한 조",
+        "p": "86",
+        "url": "https://cafe.naver.com/banjupang/7417",
+        "board": "반주팁 · 하싫연 중 반주팁 (N3)"
+      },
+      {
+        "s": "모달인터체인지 (동명단조)",
+        "p": "90"
+      },
+      {
+        "s": "Funky한 16비트 둘째박 붓점 쪼개기",
+        "p": "91"
+      },
+      {
+        "s": "Funky한 16비트 첫째박 붓점 쪼개기",
+        "p": "93"
+      },
+      {
+        "s": "추가 반주팁 · 2도와 9도에 대한 정리, 멜로디위주의 반주팁",
+        "p": "96~"
+      },
+      {
+        "s": "추가 반주팁 · 짧지만 맛깔라는 3도아래 꾸밈음",
+        "p": "96~"
+      },
+      {
+        "s": "추가 반주팁 · 멜로디와 아르페지오의 찰떡 궁합",
+        "p": "116"
+      },
+      {
+        "s": "추가 반주팁 · 애드립 리듬 패턴",
+        "p": "117"
+      },
+      {
+        "s": "추가 반주팁 · 주요3화음으로 스케일 치기",
+        "p": "118"
+      },
+      {
+        "s": "추가 반주팁 · 마이너키 처음으로 돌아갈 때 패턴 예",
+        "p": "121"
+      }
+    ]
+  },
+  {
+    "id": "n4",
+    "cat": "basic",
+    "title": "N4 리듬레시피 2 (리듬 응용 & 2-5-1 텐션)",
+    "desc": "25가지 고급 리듬 응용 + 아르페지오 + 2-5-1 텐션 보이싱",
+    "articleId": 8732,
+    "guide": "추천 대상: 기본 4·8·16비트를 넘어 세련된 리듬과 텐션을 넣고 싶은 분\n연결 강의: 리듬 레시피 2 & 2-5-1 텐션 게시판",
+    "items": [
+      {
+        "s": "1) A파트에 사용하면 좋은 리듬 1",
+        "p": "1",
+        "url": "https://cafe.naver.com/banjupang/1660",
+        "board": "초급 강의 · 리듬 레시피2(N4)"
+      },
+      {
+        "s": "2) A파트에 사용하면 좋은 리듬 2",
+        "p": "4"
+      },
+      {
+        "s": "3) 왼손만 싱코페이션을 사용하는 4비트",
+        "p": "6",
+        "url": "https://cafe.naver.com/banjupang/1746"
+      },
+      {
+        "s": "4) 후렴에 쓰면 좋은 담다디 + 따다아쿵",
+        "p": "6"
+      },
+      {
+        "s": "5) 4비트가 심심하다면",
+        "p": "7",
+        "url": "https://cafe.naver.com/banjupang/1747"
+      },
+      {
+        "s": "6) 셋째 박에 쿵쿵 리듬 응용",
+        "p": "7"
+      },
+      {
+        "s": "7) 4비트인 듯 8비트 (락발라드)",
+        "p": "9"
+      },
+      {
+        "s": "8) 한 박자 코드에서 \"오이지 짠 오이지\"",
+        "p": "10",
+        "url": "https://cafe.naver.com/banjupang/1676"
+      },
+      {
+        "s": "9) 12비트 & 4비트 셔플",
+        "p": "12"
+      },
+      {
+        "s": "10) 기본 리듬을 16비트 느낌으로",
+        "p": "13"
+      },
+      {
+        "s": "11, 12) 후렴에서 강조하는 리듬",
+        "p": "14"
+      },
+      {
+        "s": "13) 짜으짜쿵따쿵 + 으잣짜쿵따쿵",
+        "p": "15"
+      },
+      {
+        "s": "14) 따~다으따 쿵따쿵",
+        "p": "15"
+      },
+      {
+        "s": "15) 짜으짜를 따다디딴~쿵따 (하프타임)",
+        "p": "17"
+      },
+      {
+        "s": "16) 풀어치는 짜으짜 (따다디 짜~따라라)",
+        "p": "18"
+      },
+      {
+        "s": "17) 짜으짜 주법 (땅콩 땅콩 과자)",
+        "p": "19",
+        "url": "https://cafe.naver.com/banjupang/8599",
+        "board": "원포인트 · 리얼원포인트 (질문곡 위주)"
+      },
+      {
+        "s": "18) 연속적인 싱코페이션 처리 방법 1)",
+        "p": "20"
+      },
+      {
+        "s": "19) 연속적인 싱코페이션 처리 방법 2)",
+        "p": "22"
+      },
+      {
+        "s": "20) Funky한 느낌의 16비트 1",
+        "p": "24"
+      },
+      {
+        "s": "21) Funky한 느낌의 16비트 2",
+        "p": "25"
+      },
+      {
+        "s": "21) Funky한 느낌의 16비트 3",
+        "p": "26"
+      },
+      {
+        "s": "22) 아르페지오 1-5-8",
+        "p": "27"
+      },
+      {
+        "s": "• 아르페지오 1-5-3",
+        "p": "29"
+      },
+      {
+        "s": "23) 아르페지오 1-5-9-10",
+        "p": "31"
+      },
+      {
+        "s": "24) 아르페지오 1-5-8-9-10",
+        "p": "33"
+      },
+      {
+        "s": "25) 반복 시 처음으로 갈 때 필인",
+        "p": "35"
+      },
+      {
+        "s": "• 2-5-1을 이용한 텐션 보이싱",
+        "p": "41"
+      }
+    ]
+  },
+  {
+    "id": "n1",
+    "cat": "score",
+    "title": "N1 난이도별 빠른 곡",
+    "desc": "빠른 찬양 25곡 · 초급~고급 난이도별 수록",
+    "articleId": 8735,
+    "guide": "초급 이후 실전 빠른 곡 반주를 난이도별로 익히는 교재입니다.",
+    "items": [
+      {
+        "s": "기뻐하며 왕께",
+        "n": "중급",
+        "p": "1",
+        "url": "https://cafe.naver.com/banjupang/1009",
+        "board": "난이도별 · 난이도별빠른곡(N1)"
+      },
+      {
+        "s": "나 기뻐하리",
+        "n": "고급",
+        "p": "4",
+        "url": "https://cafe.naver.com/banjupang/2367",
+        "board": "난이도별 · 난이도별빠른곡(N1)"
+      },
+      {
+        "s": "나의 가장 낮은 마음",
+        "n": "중급",
+        "p": "6",
+        "url": "https://cafe.naver.com/banjupang/2346",
+        "board": "난이도별 · 난이도별빠른곡(N1)"
+      },
+      {
+        "s": "멈출 수 없네",
+        "n": "중·고급",
+        "p": "10",
+        "url": "https://cafe.naver.com/banjupang/807",
+        "board": "난이도별 · 난이도별빠른곡(N1)"
+      },
+      {
+        "s": "반드시 내가 너를",
+        "n": "중급",
+        "p": "16",
+        "url": "https://cafe.naver.com/banjupang/1879",
+        "board": "난이도별 · 난이도별빠른곡(N1)"
+      },
+      {
+        "s": "아주 먼 옛날",
+        "n": "초·중·고급",
+        "p": "19",
+        "url": "https://cafe.naver.com/banjupang/1411",
+        "board": "난이도별 · 난이도별빠른곡(N1)"
+      },
+      {
+        "s": "열려라 에바다",
+        "n": "중급",
+        "p": "30",
+        "url": "https://cafe.naver.com/banjupang/2017",
+        "board": "난이도별 · 난이도별빠른곡(N1)"
+      },
+      {
+        "s": "오 이 기쁨",
+        "n": "초·중·고급",
+        "p": "34",
+        "url": "https://cafe.naver.com/banjupang/1610",
+        "board": "난이도별 · 난이도별빠른곡(N1)"
+      },
+      {
+        "s": "주님의 임재 앞에서",
+        "n": "중급",
+        "p": "41",
+        "url": "https://cafe.naver.com/banjupang/6326",
+        "board": "세컨건반"
+      },
+      {
+        "s": "주 예수의 이름 높이세",
+        "n": "중급",
+        "p": "43",
+        "url": "https://cafe.naver.com/banjupang/473",
+        "board": "난이도별 · 난이도별빠른곡(N1)"
+      },
+      {
+        "s": "주 임재하시는 곳에",
+        "n": "고급",
+        "p": "46",
+        "url": "https://cafe.naver.com/banjupang/2491",
+        "board": "난이도별 · 난이도별빠른곡(N1)"
+      },
+      {
+        "s": "기도하자 우리 마음 합하여",
+        "n": "중급",
+        "p": "49",
+        "url": "https://cafe.naver.com/banjupang/4356",
+        "board": "난이도별 · 난이도별빠른곡(N1)"
+      },
+      {
+        "s": "나 주의 믿음 갖고",
+        "n": "중·고급",
+        "p": "51",
+        "url": "https://cafe.naver.com/banjupang/4687",
+        "board": "난이도별 · 난이도별빠른곡(N1)"
+      },
+      {
+        "s": "내게 강 같은 평화",
+        "n": "초·중·고급",
+        "p": "56",
+        "url": "https://cafe.naver.com/banjupang/4564",
+        "board": "난이도별 · 난이도별빠른곡(N1)"
+      },
+      {
+        "s": "내 영이 주를",
+        "n": "중·고급",
+        "p": "62",
+        "url": "https://cafe.naver.com/banjupang/872",
+        "board": "난이도별 · 난이도별빠른곡(N1)"
+      },
+      {
+        "s": "살아 계신 주",
+        "n": "고급",
+        "p": "69",
+        "url": "https://cafe.naver.com/banjupang/4824",
+        "board": "난이도별 · 난이도별빠른곡(N1)"
+      },
+      {
+        "s": "성령 받으라",
+        "n": "초·중급",
+        "p": "73",
+        "url": "https://cafe.naver.com/banjupang/4207",
+        "board": "난이도별 · 난이도별빠른곡(N1)"
+      },
+      {
+        "s": "참참참",
+        "n": "초·중급",
+        "p": "77",
+        "url": "https://cafe.naver.com/banjupang/4259",
+        "board": "난이도별 · 난이도별빠른곡(N1)"
+      },
+      {
+        "s": "감사함으로",
+        "n": "중·고급",
+        "p": "83",
+        "url": "https://cafe.naver.com/banjupang/3838",
+        "board": "난이도별 · 난이도별빠른곡(N1)"
+      },
+      {
+        "s": "내 모든 삶의 행동",
+        "n": "초·중·고급",
+        "p": "92",
+        "url": "https://cafe.naver.com/banjupang/3601",
+        "board": "난이도별 · 난이도별빠른곡(N1)"
+      },
+      {
+        "s": "문들아 머리 들어라",
+        "n": "초·중·고급",
+        "p": "98",
+        "url": "https://cafe.naver.com/banjupang/3416",
+        "board": "난이도별 · 난이도별빠른곡(N1)"
+      },
+      {
+        "s": "주님 한 분만으로",
+        "n": "중급",
+        "p": "104",
+        "url": "https://cafe.naver.com/banjupang/3663",
+        "board": "난이도별 · 난이도별빠른곡(N1)"
+      },
+      {
+        "s": "주의 이름 높이며",
+        "n": "중급",
+        "p": "106",
+        "url": "https://cafe.naver.com/banjupang/3795",
+        "board": "난이도별 · 난이도별빠른곡(N1)"
+      },
+      {
+        "s": "하늘 위에 주님밖에",
+        "n": "중·고급",
+        "p": "108"
+      },
+      {
+        "s": "예수님이 좋은 걸",
+        "n": "초·중급",
+        "p": "114",
+        "url": "https://cafe.naver.com/banjupang/4010",
+        "board": "난이도별 · 난이도별빠른곡(N1)"
+      }
+    ]
+  },
+  {
+    "id": "n2",
+    "cat": "score",
+    "title": "N2 난이도별 슬로우곡",
+    "desc": "느린 찬양 26곡 + 기도나 멘트 시 키별 반주 · 초급~고급 난이도별 수록",
+    "articleId": 8734,
+    "guide": "초·중·고급 난이도별로 나뉘어 있어 수준에 맞게 연습하기 좋습니다.",
+    "items": [
+      {
+        "s": "감사해",
+        "n": "초·중급",
+        "p": "1"
+      },
+      {
+        "s": "나 가진 재물 없으나",
+        "n": "중·고급",
+        "p": "5",
+        "url": "https://cafe.naver.com/banjupang/3648",
+        "board": "난이도별 · 난이도별 슬로우곡(N2)"
+      },
+      {
+        "s": "나의 맘 받으소서",
+        "n": "초·중·고급",
+        "p": "9",
+        "url": "https://cafe.naver.com/banjupang/3807",
+        "board": "난이도별 · 난이도별 슬로우곡(N2)"
+      },
+      {
+        "s": "나의 모습 나의 소유",
+        "n": "초·중·고급",
+        "p": "16",
+        "url": "https://cafe.naver.com/banjupang/3722",
+        "board": "난이도별 · 난이도별 슬로우곡(N2)"
+      },
+      {
+        "s": "나의 힘이 되신 여호와여",
+        "n": "초급",
+        "p": "26",
+        "url": "https://cafe.naver.com/banjupang/5594",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "날 세우시네",
+        "n": "초·중급",
+        "p": "29",
+        "url": "https://cafe.naver.com/banjupang/1073",
+        "board": "난이도별 · 난이도별 슬로우곡(N2)"
+      },
+      {
+        "s": "내 영혼은 안전합니다",
+        "n": "초·중·고급",
+        "p": "34",
+        "url": "https://cafe.naver.com/banjupang/2155",
+        "board": "난이도별 · 난이도별 슬로우곡(N2)"
+      },
+      {
+        "s": "내 주 같은 분 없네",
+        "n": "중·고급",
+        "p": "41",
+        "url": "https://cafe.naver.com/banjupang/5151",
+        "board": "난이도별 · 난이도별 슬로우곡(N2)"
+      },
+      {
+        "s": "마라나타",
+        "n": "초·중·고급",
+        "p": "49",
+        "url": "https://cafe.naver.com/banjupang/2280",
+        "board": "난이도별 · 난이도별 슬로우곡(N2)"
+      },
+      {
+        "s": "모든 상황 속에서",
+        "n": "초·중·고급",
+        "p": "58",
+        "url": "https://cafe.naver.com/banjupang/1954",
+        "board": "난이도별 · 난이도별 슬로우곡(N2)"
+      },
+      {
+        "s": "목마른 사슴",
+        "n": "멜로디 치며 반주 · 초급",
+        "p": "69"
+      },
+      {
+        "s": "세상에서 방황할 때",
+        "n": "초·중급",
+        "p": "71"
+      },
+      {
+        "s": "아바 아버지",
+        "n": "초·중급",
+        "p": "76",
+        "url": "https://cafe.naver.com/banjupang/2116",
+        "board": "난이도별 · 난이도별 슬로우곡(N2)"
+      },
+      {
+        "s": "예수 피를 힘입어",
+        "n": "고급",
+        "p": "80",
+        "url": "https://cafe.naver.com/banjupang/475",
+        "board": "난이도별 · 난이도별 슬로우곡(N2)"
+      },
+      {
+        "s": "주가 보이신 생명의 길",
+        "n": "초·중·고급",
+        "p": "83",
+        "url": "https://cafe.naver.com/banjupang/2047",
+        "board": "난이도별 · 난이도별 슬로우곡(N2)"
+      },
+      {
+        "s": "주님 곁으로",
+        "n": "중·고급",
+        "p": "90",
+        "url": "https://cafe.naver.com/banjupang/919",
+        "board": "난이도별 · 난이도별 슬로우곡(N2)"
+      },
+      {
+        "s": "주님과 같이",
+        "n": "초·중·고급",
+        "p": "92",
+        "url": "https://cafe.naver.com/banjupang/1489",
+        "board": "난이도별 · 난이도별 슬로우곡(N2)"
+      },
+      {
+        "s": "주님 마음 내게 주소서",
+        "n": "초·중·고급",
+        "p": "99",
+        "url": "https://cafe.naver.com/banjupang/4052",
+        "board": "난이도별 · 난이도별 슬로우곡(N2)"
+      },
+      {
+        "s": "주 은혜임을",
+        "n": "초·중·고급",
+        "p": "109",
+        "url": "https://cafe.naver.com/banjupang/2967",
+        "board": "난이도별 · 난이도별 슬로우곡(N2)"
+      },
+      {
+        "s": "주의 도를",
+        "n": "중급",
+        "p": "118"
+      },
+      {
+        "s": "지존하신 주님 이름 앞에",
+        "n": "초·중·고급",
+        "p": "121",
+        "url": "https://cafe.naver.com/banjupang/1705",
+        "board": "난이도별 · 난이도별 슬로우곡(N2)"
+      },
+      {
+        "s": "천 번을 불러도",
+        "n": "초·중·고급",
+        "p": "127",
+        "url": "https://cafe.naver.com/banjupang/4620",
+        "board": "난이도별 · 난이도별 슬로우곡(N2)"
+      },
+      {
+        "s": "하나님의 은혜",
+        "n": "초·중·고급",
+        "p": "136",
+        "url": "https://cafe.naver.com/banjupang/1254",
+        "board": "난이도별 · 난이도별 슬로우곡(N2)"
+      },
+      {
+        "s": "교회여 일어나라",
+        "n": "중·고급",
+        "p": "144",
+        "url": "https://cafe.naver.com/banjupang/3158",
+        "board": "난이도별 · 난이도별 슬로우곡(N2)"
+      },
+      {
+        "s": "유월절 어린양의 피로",
+        "n": "초·중·고급",
+        "p": "150",
+        "url": "https://cafe.naver.com/banjupang/2754",
+        "board": "난이도별 · 난이도별 슬로우곡(N2)"
+      },
+      {
+        "s": "은혜로다",
+        "n": "중·고급",
+        "p": "160",
+        "url": "https://cafe.naver.com/banjupang/2851",
+        "board": "난이도별 · 난이도별 슬로우곡(N2)"
+      },
+      {
+        "s": "기도나 멘트 시 키별 반주",
+        "k": "C, D, E, F, G, A",
+        "p": "166"
+      }
+    ]
+  },
+  {
+    "id": "op-1",
+    "cat": "score",
+    "title": "원포인트 1집",
+    "desc": "쉬알찬(쉬운데 알찬)·어멋진(어려운데 멋진) CCM 원포인트 반주",
+    "articleId": 8736,
+    "guide": "2021년까지의 원포인트 강의 악보를 모은 교재입니다.\n쉬알찬 = 쉬운데 알찬 / 어멋진 = 어려운데 멋진",
+    "items": [
+      {
+        "s": "예수 늘 함께 하시네",
+        "n": "쉬알찬",
+        "p": "1",
+        "url": "https://cafe.naver.com/banjupang/5099",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "예수 늘 함께 하시네",
+        "n": "어멋진",
+        "p": "4",
+        "url": "https://cafe.naver.com/banjupang/5099",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "성령이 오셨네",
+        "n": "보이싱",
+        "p": "9",
+        "url": "https://cafe.naver.com/banjupang/6451",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "주가 일 하시네",
+        "n": "엔딩 여러 번 할 때 팁",
+        "p": "10",
+        "url": "https://cafe.naver.com/banjupang/4970",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "나의 피난처 예수",
+        "n": "기본 뼈대",
+        "p": "13",
+        "url": "https://cafe.naver.com/banjupang/5705",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "나의 피난처 예수",
+        "n": "살 붙이기",
+        "p": "16",
+        "url": "https://cafe.naver.com/banjupang/5705",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "생명 주께 있네",
+        "n": "쉬알찬 (3가지 주법)",
+        "p": "17",
+        "url": "https://cafe.naver.com/banjupang/5409",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "아름다운 마음들이 (폴카)",
+        "n": "키별 연습곡 추가",
+        "p": "21",
+        "url": "https://cafe.naver.com/banjupang/50",
+        "board": "초급 강의 · 필수반주팁 (끼워서)"
+      },
+      {
+        "s": "실로암",
+        "n": "김칫국+멜로디 위주 · 키별 연습곡 추가",
+        "p": "22"
+      },
+      {
+        "s": "꽃들도",
+        "n": "띵가띵가 주법 & 리하모니",
+        "p": "24",
+        "url": "https://cafe.naver.com/banjupang/5837",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "누군가 널 위해 기도하네",
+        "n": "업글, 리하모니",
+        "p": "27",
+        "url": "https://cafe.naver.com/banjupang/6347",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "마음이 상한 자를",
+        "n": "업글 (오른손 보이싱)",
+        "p": "30",
+        "url": "https://cafe.naver.com/banjupang/6339",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "약할 때 강함 되시네",
+        "n": "업글",
+        "p": "32",
+        "url": "https://cafe.naver.com/banjupang/6321",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "가라 가라 세상을 향해",
+        "n": "주일학교",
+        "p": "34",
+        "url": "https://cafe.naver.com/banjupang/7054",
+        "board": "원포인트 · 리얼원포인트 (질문곡 위주)"
+      },
+      {
+        "s": "마지막 날에",
+        "n": "쉬알찬",
+        "p": "36",
+        "url": "https://cafe.naver.com/banjupang/6389",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "Roman 16:19",
+        "p": "39",
+        "url": "https://cafe.naver.com/banjupang/1757",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "불을 내려 주소서",
+        "p": "41",
+        "url": "https://cafe.naver.com/banjupang/6336",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "믿음과 삶",
+        "p": "49",
+        "url": "https://cafe.naver.com/banjupang/5873",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "십자가 그 사랑",
+        "n": "반주 ver",
+        "p": "51",
+        "url": "https://cafe.naver.com/banjupang/6217",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "십자가 그 사랑",
+        "n": "멜로디 ver",
+        "p": "53",
+        "url": "https://cafe.naver.com/banjupang/6217",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "아무것도 두려워 말라",
+        "n": "애드립 만드는 방법",
+        "p": "55",
+        "url": "https://cafe.naver.com/banjupang/4706",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "오늘 이곳에 계신 성령님",
+        "k": "F",
+        "n": "쉬알찬 · 근접 진행으로 안정감 있게",
+        "p": "57",
+        "url": "https://cafe.naver.com/banjupang/6184",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "오늘 이곳에 계신 성령님",
+        "k": "F",
+        "n": "어멋진 · 같은 탑노트 당기기",
+        "p": "59",
+        "url": "https://cafe.naver.com/banjupang/6184",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "오늘 이곳에 계신 성령님",
+        "k": "G",
+        "n": "쉬알찬 · 근접 진행으로 안정감 있게",
+        "p": "61",
+        "url": "https://cafe.naver.com/banjupang/6184",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "오늘 이곳에 계신 성령님",
+        "k": "G",
+        "n": "어멋진 · 같은 탑노트 당기기",
+        "p": "63",
+        "url": "https://cafe.naver.com/banjupang/6184",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "왕 되신 주께 감사하세",
+        "p": "65",
+        "url": "https://cafe.naver.com/banjupang/6161",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "우리는 주의 백성이오니",
+        "p": "68",
+        "url": "https://cafe.naver.com/banjupang/1923",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "내 모습 이대로",
+        "n": "쉬알찬",
+        "p": "72",
+        "url": "https://cafe.naver.com/banjupang/6183",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "내 모습 이대로",
+        "n": "어멋진 Band ver",
+        "p": "74",
+        "url": "https://cafe.naver.com/banjupang/6183",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "주의 손에 나의 손을 포개고",
+        "n": "탑노트로 라인 만들기, 오른손 보이싱",
+        "p": "76",
+        "url": "https://cafe.naver.com/banjupang/2901",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "주님을 보게 하소서",
+        "n": "슬로우곡인데 당김 주법 사용",
+        "p": "78",
+        "url": "https://cafe.naver.com/banjupang/5829",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "십자가의 전달자",
+        "n": "보이싱",
+        "p": "81",
+        "url": "https://cafe.naver.com/banjupang/8401",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "십자가의 전달자",
+        "n": "4차선 애드립",
+        "p": "83",
+        "url": "https://cafe.naver.com/banjupang/8401",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "오직 예수뿐이네",
+        "n": "쉬알찬",
+        "p": "85",
+        "url": "https://cafe.naver.com/banjupang/5034",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "오직 예수뿐이네",
+        "n": "어멋진",
+        "p": "87",
+        "url": "https://cafe.naver.com/banjupang/5034",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "말씀하시면",
+        "n": "쉬알찬, 보이싱",
+        "p": "90",
+        "url": "https://cafe.naver.com/banjupang/4902",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "선한 능력으로",
+        "n": "어멋진",
+        "p": "92",
+        "url": "https://cafe.naver.com/banjupang/8024",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "정말로",
+        "n": "주일학교",
+        "p": "95",
+        "url": "https://cafe.naver.com/banjupang/1848",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "그럼에도 불구하고",
+        "n": "베이스, 2-5-1, 애드립",
+        "p": "98",
+        "url": "https://cafe.naver.com/banjupang/5504",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "나로부터 시작되리",
+        "n": "핵심 포인트",
+        "p": "101",
+        "url": "https://cafe.naver.com/banjupang/4768",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "소원 (삶의 작은 일에도)",
+        "n": "엄지 신공",
+        "p": "105",
+        "url": "https://cafe.naver.com/banjupang/5532",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "주께서 내 길 예비하시네",
+        "n": "기도송",
+        "p": "109",
+        "url": "https://cafe.naver.com/banjupang/1847",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "예수 나의 좋은 치료",
+        "n": "쉬알찬, 보이싱",
+        "p": "110",
+        "url": "https://cafe.naver.com/banjupang/6149",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "예수 예수 (슬픈 마음 있는 자)",
+        "n": "쉬알찬, 오른손",
+        "p": "112",
+        "url": "https://cafe.naver.com/banjupang/5985",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "예수 예수 (슬픈 마음 있는 자)",
+        "n": "어멋진, 오른손",
+        "p": "116",
+        "url": "https://cafe.naver.com/banjupang/5985",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "아름답고 놀라운 주 예수",
+        "n": "쉬알찬",
+        "p": "120",
+        "url": "https://cafe.naver.com/banjupang/6424",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "나의 영혼이 잠잠히",
+        "n": "쉬알찬, 보이싱, 필인 리듬",
+        "p": "122",
+        "url": "https://cafe.naver.com/banjupang/6043",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "나의 영혼이 잠잠히",
+        "n": "어멋진, 오른손, 애드립",
+        "p": "124",
+        "url": "https://cafe.naver.com/banjupang/6043",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "예수 나의 첫 사랑 되시네",
+        "p": "126",
+        "url": "https://cafe.naver.com/banjupang/3470",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      }
+    ]
+  },
+  {
+    "id": "op-2",
+    "cat": "score",
+    "title": "원포인트 2집",
+    "desc": "예배에서 꾸준히 많이 부르는 CCM · 보이싱/리하모니/김밥요 김밥 리듬",
+    "articleId": 8736,
+    "guide": "2021년까지의 원포인트 강의 악보 2권입니다.",
+    "items": [
+      {
+        "s": "주는 완전합니다",
+        "n": "쉬알찬",
+        "p": "1",
+        "url": "https://cafe.naver.com/banjupang/5180",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "주는 완전합니다",
+        "n": "어멋진",
+        "p": "3",
+        "url": "https://cafe.naver.com/banjupang/5180",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "주께 가오니",
+        "n": "쉬알찬",
+        "p": "7",
+        "url": "https://cafe.naver.com/banjupang/5159",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "천국은 마치",
+        "p": "10",
+        "url": "https://cafe.naver.com/banjupang/6249",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "내 안에 부어 주소서",
+        "p": "13",
+        "url": "https://cafe.naver.com/banjupang/6258",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "전능하신 나의 주 하나님은",
+        "n": "보이싱 1",
+        "p": "15",
+        "url": "https://cafe.naver.com/banjupang/6561",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "전능하신 나의 주 하나님은",
+        "n": "보이싱 2 (애드립 추가)",
+        "p": "17",
+        "url": "https://cafe.naver.com/banjupang/6561",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "하나님 어린 양",
+        "p": "19",
+        "url": "https://cafe.naver.com/banjupang/2672",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "나의 힘이 되신 여호와여",
+        "n": "리하모니",
+        "p": "21",
+        "url": "https://cafe.naver.com/banjupang/6377",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "날마다 숨 쉬는 순간마다",
+        "n": "리하모니 반주 ver",
+        "p": "24",
+        "url": "https://cafe.naver.com/banjupang/6377",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "날마다 숨 쉬는 순간마다",
+        "n": "리하모니 멜로디 위주 ver",
+        "p": "26",
+        "url": "https://cafe.naver.com/banjupang/6377",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "시선",
+        "n": "쉬알찬",
+        "p": "28",
+        "url": "https://cafe.naver.com/banjupang/6203",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "시선",
+        "n": "어멋진",
+        "p": "29",
+        "url": "https://cafe.naver.com/banjupang/6203",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "주는 평화",
+        "n": "쉬알찬",
+        "p": "34",
+        "url": "https://cafe.naver.com/banjupang/699",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "주님 큰 영광 받으소서",
+        "n": "오른손",
+        "p": "36",
+        "url": "https://cafe.naver.com/banjupang/5219",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "진리",
+        "p": "40",
+        "url": "https://cafe.naver.com/banjupang/5265",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "나를 향한 주의 사랑",
+        "n": "오른손 보이싱",
+        "p": "43",
+        "url": "https://cafe.naver.com/banjupang/4601",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "이제 내가 살아도",
+        "p": "44",
+        "url": "https://cafe.naver.com/banjupang/700",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "십자가 (제이어스)",
+        "n": "피아노로 여러 악기 느낌 내기",
+        "p": "46",
+        "url": "https://cafe.naver.com/banjupang/8401",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "우리는 아는 것을 예배하노니",
+        "p": "52",
+        "url": "https://cafe.naver.com/banjupang/1858",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "비전 (어노인팅)",
+        "n": "텐션이 많은 반주 · 오른손",
+        "p": "56",
+        "url": "https://cafe.naver.com/banjupang/5940",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "요게벳의 노래",
+        "n": "반주 ver",
+        "p": "61",
+        "url": "https://cafe.naver.com/banjupang/5737",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "요게벳의 노래",
+        "n": "멜로디 ver",
+        "p": "66",
+        "url": "https://cafe.naver.com/banjupang/5737",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "이 리듬 꼭 배워야 해 (김밥요 김밥) 찬양하세",
+        "p": "70",
+        "url": "https://cafe.naver.com/banjupang/846",
+        "board": "세컨건반"
+      },
+      {
+        "s": "이 리듬 꼭 배워야 해 (김밥요 김밥) 왕의 왕 주의 주",
+        "n": "탑노트",
+        "p": "72"
+      },
+      {
+        "s": "찬양하세 (마커스 스타일)",
+        "k": "A, G",
+        "n": "김밥요 김밥 이용",
+        "p": "74",
+        "url": "https://cafe.naver.com/banjupang/4478",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "여호와께 돌아가자",
+        "n": "보이싱",
+        "p": "78",
+        "url": "https://cafe.naver.com/banjupang/4989",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "내 마음을 가득 채운 포인트",
+        "p": "81"
+      },
+      {
+        "s": "슬픈 마음 있는 사람",
+        "k": "G, A",
+        "n": "3가지 애드립 스타일",
+        "p": "84",
+        "url": "https://cafe.naver.com/banjupang/4731",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "우릴 사용하소서",
+        "k": "C, Bb",
+        "p": "88",
+        "url": "https://cafe.naver.com/banjupang/5689",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "큰 길을 만드시는 주",
+        "k": "G",
+        "n": "송폼별 포인트 (쉬알찬, 엄지 신공)",
+        "p": "94",
+        "url": "https://cafe.naver.com/banjupang/6404",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "큰 길을 만드시는 주",
+        "k": "G",
+        "n": "송폼별 포인트 (어멋진)",
+        "p": "97",
+        "url": "https://cafe.naver.com/banjupang/6404",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "큰 길을 만드시는 주",
+        "k": "A, Bb, C",
+        "p": "100~",
+        "url": "https://cafe.naver.com/banjupang/6404",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "태산을 넘어 험곡에 가도 (사랑의교회)",
+        "n": "쉬알찬 / 둘째 박 붓점 16비트 기본",
+        "p": "118",
+        "url": "https://cafe.naver.com/banjupang/6122",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "태산을 넘어 험곡에 가도",
+        "n": "좀 더 Funky한 스타일",
+        "p": "121",
+        "url": "https://cafe.naver.com/banjupang/6122",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "찬송하라 (셔플) 포인트",
+        "p": "124"
+      },
+      {
+        "s": "나의 주의 친구 포인트",
+        "p": "125"
+      },
+      {
+        "s": "새 힘 얻으리 포인트",
+        "p": "126"
+      },
+      {
+        "s": "주는 나를 기르시는 목자요 포인트",
+        "p": "127"
+      },
+      {
+        "s": "살아 계신 주",
+        "n": "멜로디 위주 보이싱",
+        "p": "128",
+        "url": "https://cafe.naver.com/banjupang/7506",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "온 땅의 주인",
+        "p": "130",
+        "url": "https://cafe.naver.com/banjupang/7584",
+        "board": "원포인트 · 리얼원포인트 (질문곡 위주)"
+      }
+    ]
+  },
+  {
+    "id": "op-3",
+    "cat": "score",
+    "title": "원포인트 3집 (ㄱ~ㅅ)",
+    "desc": "2022년 이후 업데이트된 원포인트 악보 · 가나다순 수록",
+    "articleId": 8737,
+    "guide": "2022년부터 업데이트된 강의를 중심으로 만든 3·4·5집 중 ㄱ~ㅅ 편입니다. 초급 필수 과정만 끝낸 분도 최신 강의부터 연습하셔도 좋아요.",
+    "items": [
+      {
+        "s": "감사 위에 감사 1",
+        "k": "C",
+        "n": "양손 · 마커스 코드",
+        "p": "1"
+      },
+      {
+        "s": "감사 위에 감사 2",
+        "k": "C",
+        "n": "양손 · 일반적인 하행",
+        "p": "5"
+      },
+      {
+        "s": "괴로울 때 주님의 얼굴 보라 1",
+        "k": "A",
+        "n": "양손 · 기본 코드 보이싱",
+        "p": "7",
+        "url": "https://cafe.naver.com/banjupang/5895",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "괴로울 때 주님의 얼굴 보라 2",
+        "k": "A",
+        "n": "양손 · 리하모니",
+        "p": "10"
+      },
+      {
+        "s": "기뻐하며 승리의 노래 부르리",
+        "k": "E",
+        "n": "양손 · 어노인팅",
+        "p": "13",
+        "url": "https://cafe.naver.com/banjupang/7855",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "나는 믿네",
+        "k": "A",
+        "n": "양손 · 많이 쓰는 라인",
+        "p": "18",
+        "url": "https://cafe.naver.com/banjupang/7410",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "나는 주님께 속한 자",
+        "k": "G",
+        "n": "양손 · 4비트가 가장 잘 어울리는 반주",
+        "p": "21",
+        "url": "https://cafe.naver.com/banjupang/8155",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "나는 주만 높이리",
+        "k": "G",
+        "n": "양손 · 인트로, 리듬 포인트",
+        "p": "24"
+      },
+      {
+        "s": "나는 주의 친구",
+        "k": "E",
+        "n": "양손 · 보이싱과 리듬 포인트",
+        "p": "25"
+      },
+      {
+        "s": "나를 향한 주의 사랑 1",
+        "k": "E",
+        "n": "양손 · 둘째 박 붓점 16비트",
+        "p": "26",
+        "url": "https://cafe.naver.com/banjupang/8172",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "나를 향한 주의 사랑 2",
+        "k": "E",
+        "n": "양손 · 첫째 박 붓점 16비트",
+        "p": "30"
+      },
+      {
+        "s": "나를 향한 주의 사랑 3",
+        "k": "E",
+        "n": "오른손 · 2번의 오른손, 왼손은 자유",
+        "p": "35"
+      },
+      {
+        "s": "나의 가는 길 1",
+        "k": "G",
+        "n": "양손 · 2/2박자 반주",
+        "p": "38"
+      },
+      {
+        "s": "나의 가는 길 2",
+        "k": "G",
+        "n": "오른손 · 4/4로 변환",
+        "p": "44"
+      },
+      {
+        "s": "나의 슬픔을",
+        "k": "G",
+        "n": "양손 · 삼바 느낌",
+        "p": "46"
+      },
+      {
+        "s": "날 구원하신 주 감사",
+        "k": "A",
+        "n": "양손 · 스트레이트와 바운스 차이",
+        "p": "51",
+        "url": "https://cafe.naver.com/banjupang/8723",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "내 삶의 이유라 1",
+        "k": "E",
+        "n": "양손 · 가족 코드, 세컨더리",
+        "p": "52",
+        "url": "https://cafe.naver.com/banjupang/7431",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "내 삶의 이유라 2",
+        "k": "E",
+        "n": "양손 · 라인 만들기",
+        "p": "56"
+      },
+      {
+        "s": "내 삶의 이유라 3",
+        "k": "E",
+        "n": "오른손 · 2번의 오른손, 왼손은 자유",
+        "p": "63"
+      },
+      {
+        "s": "당신은 영광의 왕 1",
+        "k": "G",
+        "n": "양손 · 라방 / 왼손이 빨리 움직이는 비법",
+        "p": "70"
+      },
+      {
+        "s": "당신은 영광의 왕 2",
+        "k": "G",
+        "n": "오른손 · 1번의 오른손, 왼손은 자유",
+        "p": "74"
+      },
+      {
+        "s": "말씀 앞에서 1",
+        "k": "D",
+        "n": "양손 · 길이가 긴 노래 변화 주기",
+        "p": "76"
+      },
+      {
+        "s": "말씀 앞에서 2",
+        "k": "D",
+        "n": "오른손 · 1번의 오른손, 왼손은 자유",
+        "p": "82"
+      },
+      {
+        "s": "말씀 앞에서 3",
+        "k": "D",
+        "n": "양손 · 초급 버전으로 더 쉽게",
+        "p": "85"
+      },
+      {
+        "s": "모든 능력과 모든 권세",
+        "k": "A",
+        "n": "양손 · New ver.",
+        "p": "89",
+        "url": "https://cafe.naver.com/banjupang/196",
+        "board": "세컨건반"
+      },
+      {
+        "s": "무덤 이기신 예수 1",
+        "k": "F",
+        "n": "양손 · 왼손을 페달 포인트로, 키업",
+        "p": "92"
+      },
+      {
+        "s": "무덤 이기신 예수 2",
+        "k": "G",
+        "n": "양손 · 왼손을 페달 포인트로, 키업",
+        "p": "95"
+      },
+      {
+        "s": "무덤 이기신 예수 3",
+        "k": "F",
+        "n": "양손 · 멜로디에 맞추어 당기기",
+        "p": "98"
+      },
+      {
+        "s": "무덤 이기신 예수 4",
+        "k": "G",
+        "n": "양손 · 멜로디에 맞추어 당기기",
+        "p": "102"
+      },
+      {
+        "s": "바다 같은 주의 사랑 1",
+        "k": "G",
+        "n": "양손 · 기도·축도송 추천 멜로디 연주",
+        "p": "106"
+      },
+      {
+        "s": "바다 같은 주의 사랑 2",
+        "k": "G",
+        "n": "양손 · 3/4박자 반주",
+        "p": "108"
+      },
+      {
+        "s": "밤이나 낮이나 1",
+        "k": "E",
+        "n": "양손 · 시범 연주, 강약 그루브",
+        "p": "111"
+      },
+      {
+        "s": "밤이나 낮이나 어멋진 2",
+        "k": "E",
+        "n": "오른손 · 1번의 오른손, 왼손은 자유",
+        "p": "117"
+      },
+      {
+        "s": "보라 너희는 두려워 말고 1",
+        "k": "G",
+        "n": "양손 · 멜로디 위주",
+        "p": "121"
+      },
+      {
+        "s": "보라 너희는 두려워 말고 2",
+        "k": "G",
+        "n": "양손 · 팁이 많으니 강의 참고",
+        "p": "125"
+      },
+      {
+        "s": "비 준비하시니 1",
+        "k": "Ab",
+        "n": "양손 · 송폼마다 변화 주면서 빌드업",
+        "p": "129",
+        "url": "https://cafe.naver.com/banjupang/7050",
+        "board": "원포인트 · 리얼원포인트 (질문곡 위주)"
+      },
+      {
+        "s": "비 준비하시니 2",
+        "k": "Ab",
+        "n": "오른손 · 1번의 오른손, 왼손은 자유",
+        "p": "136",
+        "url": "https://cafe.naver.com/banjupang/7051",
+        "board": "원포인트 · 리얼원포인트 (질문곡 위주)"
+      },
+      {
+        "s": "비 준비하시니 3",
+        "k": "G",
+        "n": "오른손 · G키 오른손",
+        "p": "139"
+      },
+      {
+        "s": "사람을 살리는 노래 1",
+        "k": "E",
+        "n": "양손 · 시범 연주, 강약 그루브",
+        "p": "143"
+      },
+      {
+        "s": "사람을 살리는 노래 2",
+        "k": "F",
+        "n": "양손 · 시범 연주, 강약 그루브",
+        "p": "148"
+      },
+      {
+        "s": "살아 계신 주 1",
+        "k": "A",
+        "n": "양손 · 라방 / 쉬운 반주 1",
+        "p": "153"
+      },
+      {
+        "s": "살아 계신 주 2",
+        "k": "A",
+        "n": "양손 · 라방 / 쉬운 반주 2 / 코드 변경",
+        "p": "156"
+      },
+      {
+        "s": "삶으로 (G)",
+        "k": "G",
+        "n": "양손 · 16분음표 많은 멜로디 팁",
+        "p": "159",
+        "url": "https://cafe.naver.com/banjupang/7356",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "새 힘 얻으리 1 (A)",
+        "k": "A",
+        "n": "양손 · 라방 / 당김 코드와 왼손 4비트",
+        "p": "162"
+      },
+      {
+        "s": "새 힘 얻으리 1 (Bb)",
+        "k": "Bb",
+        "n": "양손 · 당김 코드와 왼손 4비트",
+        "p": "168"
+      },
+      {
+        "s": "새 힘 얻으리 2 (A)",
+        "k": "A",
+        "n": "양손 · 오픈 보이싱과 첫째 박 붓점 16비트",
+        "p": "175"
+      },
+      {
+        "s": "새 힘 얻으리 2 (Bb)",
+        "k": "Bb",
+        "n": "양손 · 오픈 보이싱과 첫째 박 붓점 16비트",
+        "p": "178"
+      },
+      {
+        "s": "선한 능력으로 리듬 5가지 패턴",
+        "k": "E",
+        "n": "양손 · 12/8박자 치는 법",
+        "p": "182"
+      },
+      {
+        "s": "선한 능력으로 1",
+        "k": "E",
+        "n": "양손 · 리듬 적용",
+        "p": "183",
+        "url": "https://cafe.naver.com/banjupang/6312",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "선한 능력으로 2",
+        "k": "E",
+        "n": "오른손 · 1번의 오른손, 왼손은 자유",
+        "p": "185"
+      },
+      {
+        "s": "선한 능력으로 3",
+        "k": "E",
+        "n": "오른손 · 기존 어멋진의 오른손",
+        "p": "187"
+      }
+    ]
+  },
+  {
+    "id": "op-4",
+    "cat": "score",
+    "title": "원포인트 4집 (ㅅ~ㅇ)",
+    "desc": "2022년 이후 업데이트된 원포인트 악보 · ㅅ~ㅇ 편",
+    "articleId": 8737,
+    "guide": "송축해 내 영혼, 시편 139편, 은혜, 위대하신 주 등 인기 예배곡 수록!",
+    "items": [
+      {
+        "s": "성령 하나님 나를 만지소서 1",
+        "k": "Em",
+        "n": "양손 · 시범 연주 / 오른손 쪼개기",
+        "p": "1"
+      },
+      {
+        "s": "성령 하나님 나를 만지소서 2",
+        "k": "Em",
+        "n": "오른손 · 1번의 오른손, 왼손은 자유",
+        "p": "6"
+      },
+      {
+        "s": "소원_주님 내가 주의 장막을 1",
+        "k": "F",
+        "n": "양손 · 16비트 느낌의 반주",
+        "p": "9"
+      },
+      {
+        "s": "소원_주님 내가 주의 장막을 2",
+        "k": "G",
+        "n": "양손 · 16비트 느낌의 반주",
+        "p": "12"
+      },
+      {
+        "s": "손을 높이 들고 1",
+        "k": "E",
+        "n": "양손 · 기존 4번 보완 / 셔플, 블루노트",
+        "p": "15"
+      },
+      {
+        "s": "손을 높이 들고 2",
+        "k": "E",
+        "n": "양손 · 기존 4번 보완 / 셔플, 블루노트",
+        "p": "18"
+      },
+      {
+        "s": "송축해 내 영혼_만 가지 이유 1",
+        "k": "D",
+        "n": "양손 · 빌드업과 이완",
+        "p": "21"
+      },
+      {
+        "s": "송축해 내 영혼_만 가지 이유 2",
+        "k": "E",
+        "n": "양손 · 빌드업과 이완",
+        "p": "26"
+      },
+      {
+        "s": "송축해 내 영혼_만 가지 이유 3",
+        "k": "E",
+        "n": "오른손 · 2번의 오른손, 왼손은 자유",
+        "p": "31"
+      },
+      {
+        "s": "송축해 내 영혼_만 가지 이유 4",
+        "k": "F",
+        "n": "오른손 · F키 오른손 악보",
+        "p": "34"
+      },
+      {
+        "s": "시편 139편 1",
+        "k": "D",
+        "n": "양손 · 당김과 4비트, 하프타임",
+        "p": "37"
+      },
+      {
+        "s": "시편 139편 2",
+        "k": "D",
+        "n": "양손 · 제이어스 스타일",
+        "p": "41"
+      },
+      {
+        "s": "십자가의 길 순교자의 삶",
+        "k": "G",
+        "n": "양손 · 좀 더 치기 쉽게",
+        "p": "46",
+        "url": "https://cafe.naver.com/banjupang/185",
+        "board": "세컨건반"
+      },
+      {
+        "s": "십자가의 전달자 New",
+        "k": "G",
+        "n": "양손 · New ver.으로 보완",
+        "p": "50"
+      },
+      {
+        "s": "아버지 당신의 마음이 1",
+        "k": "C",
+        "n": "양손 · 베이스 진행 바꾸기",
+        "p": "55"
+      },
+      {
+        "s": "아버지 당신의 마음이 2",
+        "k": "C",
+        "n": "양손 · 2-5-1을 이용한 리하모니",
+        "p": "58"
+      },
+      {
+        "s": "I will run to you (주 앙망하는 자)",
+        "k": "G",
+        "n": "오른손 · 짜으짜와 첫 박 16비트 느낌으로",
+        "p": "61"
+      },
+      {
+        "s": "야곱의 축복 1",
+        "k": "C",
+        "n": "양손 · 당기는 스타일의 셔플",
+        "p": "63"
+      },
+      {
+        "s": "야곱의 축복 2",
+        "k": "C",
+        "n": "양손 · 기존 4번 보완",
+        "p": "67"
+      },
+      {
+        "s": "어둔 날 다 지나고",
+        "k": "D",
+        "n": "양손 · 16비트 셔플, 어노인팅",
+        "p": "71",
+        "url": "https://cafe.naver.com/banjupang/7831",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "라인클리셰",
+        "k": "C",
+        "n": "양손 · 라인 클리셰의 종류",
+        "p": "80"
+      },
+      {
+        "s": "어찌하여야",
+        "k": "C",
+        "n": "양손 · 틀린 코드 바로잡기, 라인 클리셰",
+        "p": "81",
+        "url": "https://cafe.naver.com/banjupang/7538",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "예수님 그의 희생 기억할 때",
+        "k": "E",
+        "n": "양손 · 공통음의 사용",
+        "p": "85",
+        "url": "https://cafe.naver.com/banjupang/7961",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "예수 살아 계신 주 1",
+        "k": "G",
+        "n": "양손 · 어노인팅, 주법의 변화",
+        "p": "89"
+      },
+      {
+        "s": "예수 살아 계신 주 2",
+        "k": "G",
+        "n": "오른손 · 1번의 오른손, 왼손은 자유",
+        "p": "99"
+      },
+      {
+        "s": "예수 이름 높이세 1",
+        "k": "G",
+        "n": "양손 · 멜로디는 복잡, 반주는 깔끔",
+        "p": "105"
+      },
+      {
+        "s": "예수 이름 높이세 2",
+        "k": "G",
+        "n": "양손 · 멜로디를 따라 하는 애드립",
+        "p": "109"
+      },
+      {
+        "s": "오직 예수 다른 이름은 없네",
+        "k": "D",
+        "n": "양손 · 후렴부터 시작하는 곡, 빌드업",
+        "p": "114",
+        "url": "https://cafe.naver.com/banjupang/6719",
+        "board": "원포인트 · 리얼원포인트 (질문곡 위주)"
+      },
+      {
+        "s": "우리 때문에 1",
+        "k": "A",
+        "n": "양손 · 어려운 코드 쉽게, 텐션으로 라인",
+        "p": "118"
+      },
+      {
+        "s": "우리 때문에 2",
+        "k": "A",
+        "n": "양손 · 고스트 노트로 쪼개기",
+        "p": "122"
+      },
+      {
+        "s": "우리 주 하나님 1",
+        "k": "C",
+        "n": "양손 · 빌드업과 이완",
+        "p": "126"
+      },
+      {
+        "s": "우리 주 하나님 2",
+        "k": "C",
+        "n": "오른손 · 빈 공간 리듬으로 채우기",
+        "p": "133"
+      },
+      {
+        "s": "우리 함께 기도해 1",
+        "k": "E",
+        "n": "양손 · 메이저, 마이너 주법의 변화",
+        "p": "137"
+      },
+      {
+        "s": "우리 함께 기도해 2",
+        "k": "E",
+        "n": "양손 · 초급이지만 주법은 변화 주기",
+        "p": "140"
+      },
+      {
+        "s": "우물가의 여인처럼 1",
+        "k": "A",
+        "n": "양손 · 6가지 패턴으로 3절까지 반주하기",
+        "p": "143"
+      },
+      {
+        "s": "우물가의 여인처럼 2",
+        "k": "A",
+        "n": "양손 · 시범 연주를 토대로 리하모니",
+        "p": "148"
+      },
+      {
+        "s": "우물가의 여인처럼 3",
+        "k": "A",
+        "n": "오른손 · 2번의 오른손, 왼손은 자유",
+        "p": "153"
+      },
+      {
+        "s": "원하고 바라고 기도합니다 1",
+        "k": "E",
+        "n": "양손 · 비화성음, 왼손 위치 잡는 법",
+        "p": "156"
+      },
+      {
+        "s": "원하고 바라고 기도합니다 2",
+        "k": "E",
+        "n": "오른손 · 탑노트 보이싱 먼저 잡기",
+        "p": "160"
+      },
+      {
+        "s": "위닝올 1 (멜로디 반주)",
+        "k": "A",
+        "n": "양손 · 빠른 곡 멜로디 위주로",
+        "p": "161"
+      },
+      {
+        "s": "위닝올 2 (리듬)",
+        "k": "A",
+        "n": "양손 · 짜으짜 리듬 반주로",
+        "p": "164",
+        "url": "https://cafe.naver.com/banjupang/6634",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "위닝올 3 (패턴 반주)",
+        "k": "A",
+        "n": "양손 · 반복적인 멜로디 패턴",
+        "p": "168",
+        "url": "https://cafe.naver.com/banjupang/6646",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "위대하신 주 1",
+        "k": "A",
+        "n": "양손 · 두 마디 한 패턴의 반주",
+        "p": "171",
+        "url": "https://cafe.naver.com/banjupang/7740",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "위대하신 주 2",
+        "k": "A",
+        "n": "양손 · 메아리 전주, 텐션, 두 마디 한 패턴",
+        "p": "174",
+        "url": "https://cafe.naver.com/banjupang/7755",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "은혜 1",
+        "k": "Bb",
+        "n": "양손 · 2번의 조옮김",
+        "p": "179"
+      },
+      {
+        "s": "은혜 2",
+        "k": "C",
+        "n": "양손 · 8비트로 쪼개기",
+        "p": "184"
+      },
+      {
+        "s": "은혜 3",
+        "k": "C",
+        "n": "양손 · 더 쉬운 초급 버전",
+        "p": "189"
+      }
+    ]
+  },
+  {
+    "id": "op-5",
+    "cat": "score",
+    "title": "원포인트 5집 (ㅇ~ㅎ)",
+    "desc": "2022년 이후 업데이트된 원포인트 악보 · ㅇ~ㅎ 편",
+    "articleId": 8737,
+    "guide": "주님 내가 여기 있사오니, 충만, 하나님의 부르심, 행복 등 수록!",
+    "items": [
+      {
+        "s": "이 땅 위에 오신",
+        "k": "G",
+        "n": "양손 · 4/4로 변경, 빌드업엔 8비트",
+        "p": "1"
+      },
+      {
+        "s": "정결한 마음 주시옵소서",
+        "k": "G",
+        "n": "양손 · 긴 박 채우는 법",
+        "p": "5"
+      },
+      {
+        "s": "주님 내가 여기 있사오니 1",
+        "k": "D",
+        "n": "양손 · 악보 보완 / 보이싱 윤곽",
+        "p": "10"
+      },
+      {
+        "s": "주님 내가 여기 있사오니 2",
+        "k": "D",
+        "n": "양손 · 꾸미기, 엔딩 멜로디 만드는 법",
+        "p": "12"
+      },
+      {
+        "s": "주님 다시 오실 때까지",
+        "k": "C",
+        "n": "양손 · 초급이지만 주법은 변화 주기",
+        "p": "15",
+        "url": "https://cafe.naver.com/banjupang/8585",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "주님여 이 손을",
+        "k": "G",
+        "n": "양손 · 3/4박자 반주 패턴",
+        "p": "18",
+        "url": "https://cafe.naver.com/banjupang/8452",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "주님은 산 같아서",
+        "k": "A",
+        "n": "양손 · 라방 / 많은 팁은 강의 참고",
+        "p": "21",
+        "url": "https://cafe.naver.com/banjupang/7777",
+        "board": "원포인트 · 리얼원포인트 (질문곡 위주)"
+      },
+      {
+        "s": "주 여호와는 광대하시도다",
+        "k": "A",
+        "n": "양손 · 4도를 4도 마이너로, 빌드업",
+        "p": "25",
+        "url": "https://cafe.naver.com/banjupang/7558",
+        "board": "원포인트 · 리얼원포인트 (질문곡 위주)"
+      },
+      {
+        "s": "주 예수 나의 산 소망 1",
+        "k": "C",
+        "n": "양손 · 시범 연주를 토대로 빌드업",
+        "p": "29"
+      },
+      {
+        "s": "주 예수 나의 산 소망 2",
+        "k": "C",
+        "n": "오른손 · 1번의 오른손, 왼손은 자유",
+        "p": "36"
+      },
+      {
+        "s": "주의 길을 가리",
+        "k": "C",
+        "n": "양손 · 코드 수정, 기승전결",
+        "p": "41"
+      },
+      {
+        "s": "주의 이름 높이며",
+        "k": "G",
+        "n": "양손 · 제이어스, 첫째 박 붓점 16비트, 텐션",
+        "p": "47",
+        "url": "https://cafe.naver.com/banjupang/1129",
+        "board": "세컨건반"
+      },
+      {
+        "s": "주의 이름 송축하리 1",
+        "k": "F",
+        "n": "양손 · 왼손을 4비트로, 하프타임",
+        "p": "54",
+        "url": "https://cafe.naver.com/banjupang/937",
+        "board": "세컨건반"
+      },
+      {
+        "s": "주의 이름 송축하리 2",
+        "k": "F",
+        "n": "양손 · 짜으짜로, 하프타임",
+        "p": "56",
+        "url": "https://cafe.naver.com/banjupang/937",
+        "board": "세컨건반"
+      },
+      {
+        "s": "주 이름 찬양 1",
+        "k": "A",
+        "n": "양손 · 기승전결, 16비트 느낌으로",
+        "p": "58"
+      },
+      {
+        "s": "주 이름 찬양 2",
+        "k": "A",
+        "n": "오른손 · 1번의 오른손, 왼손은 자유",
+        "p": "66"
+      },
+      {
+        "s": "찬양의 제사 드리며 인트로",
+        "k": "D",
+        "n": "양손 · 인트로 왼손 3가지 방법",
+        "p": "71"
+      },
+      {
+        "s": "축복송",
+        "k": "G",
+        "n": "양손 · 은근 어려운 반주",
+        "p": "74",
+        "url": "https://cafe.naver.com/banjupang/8643",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "충만 1",
+        "k": "G",
+        "n": "양손 · 라방, A파트 다양한 방법으로 치기",
+        "p": "78",
+        "url": "https://cafe.naver.com/banjupang/7619",
+        "board": "원포인트 · 리얼원포인트 (질문곡 위주)"
+      },
+      {
+        "s": "충만 2",
+        "k": "G",
+        "n": "오른손 · 1번의 오른손, 왼손은 자유",
+        "p": "83",
+        "url": "https://cafe.naver.com/banjupang/7622",
+        "board": "원포인트 · 리얼원포인트 (질문곡 위주)"
+      },
+      {
+        "s": "충만 3",
+        "k": "G",
+        "n": "오른손 · 초급, 왼손은 자유",
+        "p": "86",
+        "url": "https://cafe.naver.com/banjupang/7626",
+        "board": "원포인트 · 리얼원포인트 (질문곡 위주)"
+      },
+      {
+        "s": "충만 4",
+        "k": "A",
+        "n": "오른손 · 2번의 조옮김",
+        "p": "89"
+      },
+      {
+        "s": "푯대를 향하여 1",
+        "k": "A",
+        "n": "양손 · 탑노트 한 음만 바꿔도 / 강의 참고",
+        "p": "92"
+      },
+      {
+        "s": "푯대를 향하여 2",
+        "k": "A",
+        "n": "오른손 · 1번의 오른손, 왼손은 자유",
+        "p": "100"
+      },
+      {
+        "s": "푯대를 향하여 3",
+        "k": "A",
+        "n": "오른손 · 일사메세 / 강의 참고",
+        "p": "105"
+      },
+      {
+        "s": "푯대를 향하여 4",
+        "k": "G",
+        "n": "오른손 · 3번의 조옮김",
+        "p": "111"
+      },
+      {
+        "s": "하나님의 부르심 1",
+        "k": "A",
+        "n": "양손 · 다양한 리듬 패턴, 비화성음 등",
+        "p": "117"
+      },
+      {
+        "s": "하나님의 부르심 2",
+        "k": "A",
+        "n": "오른손 · 1번의 오른손, 왼손은 자유",
+        "p": "123"
+      },
+      {
+        "s": "하나님의 부르심 3",
+        "k": "A",
+        "n": "양손 · 16분음표 아르페지오 / 강의 참고",
+        "p": "127"
+      },
+      {
+        "s": "하나님의 부르심 4",
+        "k": "A",
+        "n": "오른손 · 3번의 오른손",
+        "p": "134"
+      },
+      {
+        "s": "하나님의 부르심 5",
+        "k": "A",
+        "n": "양손 · 더 쉬운 초급 버전",
+        "p": "138"
+      },
+      {
+        "s": "하나님의 은혜 1",
+        "k": "D",
+        "n": "양손 · 클리셰, 악보 보완",
+        "p": "141"
+      },
+      {
+        "s": "하나님의 은혜 2",
+        "k": "D",
+        "n": "오른손 · 1번의 오른손, 왼손은 자유",
+        "p": "145"
+      },
+      {
+        "s": "하나님 한 번도 나를",
+        "k": "C",
+        "n": "양손 · New ver. 강의 참고",
+        "p": "147",
+        "url": "https://cafe.naver.com/banjupang/8005",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "쪼개고 당기는 6/8 리듬",
+        "k": "G",
+        "n": "양손 · 따~뜻해 땀닦아라 / 강의 참고",
+        "p": "152"
+      },
+      {
+        "s": "하늘 문 여소서 (빈 들에 마른 풀)",
+        "k": "A",
+        "n": "양손 · 시범 연주 토대 6/8 반주",
+        "p": "154",
+        "url": "https://cafe.naver.com/banjupang/8065",
+        "board": "반주팁 · Intro 악보 (Free)"
+      },
+      {
+        "s": "한나의 노래 1",
+        "k": "G",
+        "n": "양손 · 시범 연주 토대 6/8 반주",
+        "p": "160"
+      },
+      {
+        "s": "한나의 노래 2",
+        "k": "G",
+        "n": "오른손 · 1번의 오른손, 왼손은 자유",
+        "p": "166"
+      },
+      {
+        "s": "하늘 위에 주님밖에 주 테마",
+        "k": "A",
+        "n": "양손 · 인트와 주 후렴 섹션 패턴",
+        "p": "169"
+      },
+      {
+        "s": "할렐루야 살아 계신 주",
+        "k": "D",
+        "n": "양손 · 두 마디 한 패턴의 반주, 당김 코드",
+        "p": "170",
+        "url": "https://cafe.naver.com/banjupang/7973",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "해 뜨는 데부터",
+        "k": "E",
+        "n": "양손 · 새로운 셔플 패턴",
+        "p": "174",
+        "url": "https://cafe.naver.com/banjupang/8386",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "행복 1",
+        "k": "C",
+        "n": "양손 · 쉬운 멜로디 연주",
+        "p": "178"
+      },
+      {
+        "s": "행복 2",
+        "k": "D",
+        "n": "양손 · 쉽고 깔끔한 멜로디 연주",
+        "p": "180"
+      },
+      {
+        "s": "행복 3",
+        "k": "D",
+        "n": "양손 · 고스트 노트로 쪼개는 멜로디 연주",
+        "p": "184"
+      },
+      {
+        "s": "멘트할 때와 A Verse",
+        "k": "D",
+        "n": "양손 · 반주 팁",
+        "p": "188"
+      }
+    ]
+  },
+  {
+    "id": "hymn-fast",
+    "cat": "score",
+    "title": "찬송가 교재 빠른 곡 편",
+    "desc": "빠른 찬송가 25곡 · 전곡 3가지 반주 스타일",
+    "articleId": 8739,
+    "guide": "1. 5부 멜로디(가장 쉽고 기본)  2. 멜로디 없는 리듬 반주  3. 리하모니(세련된 코드)\n※ 찬송가 느린곡 교재는 추후 새로 제작 예정입니다.",
+    "items": [
+      {
+        "s": "1. 갈 길을 밝히 보이시니",
+        "p": "1",
+        "url": "https://cafe.naver.com/banjupang/5068",
+        "board": "찬송가 · 찬송가/빠른곡 (교재있음)"
+      },
+      {
+        "s": "2. 곤한 내 영혼 편히 쉴 곳과",
+        "p": "7",
+        "url": "https://cafe.naver.com/banjupang/6061",
+        "board": "찬송가 · 찬송가/빠른곡 (교재있음)"
+      },
+      {
+        "s": "3. 구주 예수 의지함이",
+        "p": "14",
+        "url": "https://cafe.naver.com/banjupang/5102",
+        "board": "찬송가 · 찬송가/빠른곡 (교재있음)"
+      },
+      {
+        "s": "4. 구주의 십자가 보혈로",
+        "p": "20",
+        "url": "https://cafe.naver.com/banjupang/5200",
+        "board": "찬송가 · 찬송가/빠른곡 (교재있음)"
+      },
+      {
+        "s": "5. 내가 매일 기쁘게",
+        "p": "26",
+        "url": "https://cafe.naver.com/banjupang/5110",
+        "board": "찬송가 · 찬송가/빠른곡 (교재있음)"
+      },
+      {
+        "s": "6. 내 영혼에 햇빛 비치니",
+        "p": "32",
+        "url": "https://cafe.naver.com/banjupang/1640",
+        "board": "찬송가 · 찬송가반주법 (교재없음)"
+      },
+      {
+        "s": "7. 내 진정 사모하는",
+        "p": "38",
+        "url": "https://cafe.naver.com/banjupang/5013",
+        "board": "찬송가 · 찬송가/빠른곡 (교재있음)"
+      },
+      {
+        "s": "8. 마음 속에 근심 있는 사람",
+        "p": "44",
+        "url": "https://cafe.naver.com/banjupang/5040",
+        "board": "찬송가 · 찬송가/빠른곡 (교재있음)"
+      },
+      {
+        "s": "9. 마음에 가득한 의심을 깨치고",
+        "p": "50",
+        "url": "https://cafe.naver.com/banjupang/5132",
+        "board": "찬송가 · 찬송가/빠른곡 (교재있음)"
+      },
+      {
+        "s": "10. 목마른 내 영혼",
+        "p": "56",
+        "url": "https://cafe.naver.com/banjupang/5204",
+        "board": "찬송가 · 찬송가/빠른곡 (교재있음)"
+      },
+      {
+        "s": "11. 변찮는 주님의 사랑과",
+        "p": "62",
+        "url": "https://cafe.naver.com/banjupang/833",
+        "board": "찬송가 · 찬송가반주법 (교재없음)"
+      },
+      {
+        "s": "12. 빛의 사자들이여",
+        "p": "68",
+        "url": "https://cafe.naver.com/banjupang/5244",
+        "board": "찬송가 · 찬송가/빠른곡 (교재있음)"
+      },
+      {
+        "s": "13. 슬픈 마음 있는 사람",
+        "p": "74",
+        "url": "https://cafe.naver.com/banjupang/5340",
+        "board": "찬송가 · 찬송가/빠른곡 (교재있음)"
+      },
+      {
+        "s": "14. 예수 십자가에 흘린 피로써",
+        "p": "80",
+        "url": "https://cafe.naver.com/banjupang/3345",
+        "board": "찬송가 · 찬송가반주법 (교재없음)"
+      },
+      {
+        "s": "15. 우리를 죄에서 구하시려",
+        "p": "86",
+        "url": "https://cafe.naver.com/banjupang/144",
+        "board": "찬송가 · 찬송가반주법 (교재없음)"
+      },
+      {
+        "s": "16. 은혜가 풍성한 하나님은",
+        "p": "92",
+        "url": "https://cafe.naver.com/banjupang/5470",
+        "board": "찬송가 · 찬송가/빠른곡 (교재있음)"
+      },
+      {
+        "s": "17. 이 세상의 모든 죄를",
+        "p": "99",
+        "url": "https://cafe.naver.com/banjupang/5425",
+        "board": "찬송가 · 찬송가/빠른곡 (교재있음)"
+      },
+      {
+        "s": "18. 죄에서 자유를 얻게 함은",
+        "p": "108",
+        "url": "https://cafe.naver.com/banjupang/926",
+        "board": "세컨건반"
+      },
+      {
+        "s": "19. 주를 앙모하는 자",
+        "p": "114",
+        "url": "https://cafe.naver.com/banjupang/143",
+        "board": "찬송가 · 찬송가반주법 (교재없음)"
+      },
+      {
+        "s": "20. 주 없이 살 수 없네",
+        "p": "121",
+        "url": "https://cafe.naver.com/banjupang/5721",
+        "board": "찬송가 · 찬송가/빠른곡 (교재있음)"
+      },
+      {
+        "s": "21. 주 예수 내 맘에 들어와 계신 후",
+        "p": "127",
+        "url": "https://cafe.naver.com/banjupang/5270",
+        "board": "찬송가 · 찬송가/빠른곡 (교재있음)"
+      },
+      {
+        "s": "22. 주와 같이 길 가는 것",
+        "p": "133",
+        "url": "https://cafe.naver.com/banjupang/5769",
+        "board": "찬송가 · 찬송가/빠른곡 (교재있음)"
+      },
+      {
+        "s": "23. 주의 음성을 내가 들으니",
+        "p": "139",
+        "url": "https://cafe.naver.com/banjupang/7863",
+        "board": "찬송가 · 찬송가/빠른곡 (교재있음)"
+      },
+      {
+        "s": "24. 주의 진리 위해 십자가 군기",
+        "p": "145",
+        "url": "https://cafe.naver.com/banjupang/2111",
+        "board": "찬송가 · 찬송가반주법 (교재없음)"
+      },
+      {
+        "s": "25. 주의 친절한 팔에 안기세",
+        "p": "151",
+        "url": "https://cafe.naver.com/banjupang/152",
+        "board": "찬송가 · 찬송가반주법 (교재없음)"
+      }
+    ]
+  },
+  {
+    "id": "xmas",
+    "cat": "special",
+    "title": "성탄 · 크리스마스 특집 교재",
+    "desc": "성탄절 예배 찬송가부터 캐럴까지 24곡 · 곡당 2~4가지 스타일",
+    "articleId": 8742,
+    "guide": "1. 찬송가 얌전 버전(5부)  2. 아르페지오  3. 리듬 반주  4. 쉬운 반주  5. 리하모니\n예배에서는 수준에 맞는 버전부터 연습하고 절마다 스타일을 바꿔 보세요.",
+    "items": [
+      {
+        "s": "1. 거룩한 밤 (Oh Holy Night) · 찬송가 622장",
+        "k": "C",
+        "n": "셋잇단음표 리듬으로 멜로디가 나오도록 연주하기",
+        "p": "1"
+      },
+      {
+        "s": "2. 고요한 밤 거룩한 밤 · 찬송가 109장",
+        "k": "Bb/C",
+        "n": "얌전(5) · 아르페지오(6) · 재즈 리하모니(9) · 쉬운 반주 C(11)",
+        "p": "5"
+      },
+      {
+        "s": "3. 귀중한 보배합을 · 찬송가 111장",
+        "k": "F",
+        "n": "얌전(12) · 긴 박 아르페지오(14)",
+        "p": "12"
+      },
+      {
+        "s": "4. 그 맑고 환한 밤 중에 · 찬송가 112장",
+        "k": "Bb",
+        "n": "깔끔 버전(16) · 부드러운 아르페지오(18)",
+        "p": "16"
+      },
+      {
+        "s": "5. 그 어린 주 예수 · 찬송가 114장",
+        "k": "F",
+        "n": "보이싱 아르페지오(21) · 리하모니(23)",
+        "p": "21"
+      },
+      {
+        "s": "6. 그 어린 주 예수 · 찬송가 108장",
+        "k": "Ab",
+        "n": "보이싱 아르페지오(25) · 리하모니(27)",
+        "p": "25"
+      },
+      {
+        "s": "7. 기쁘다 구주 오셨네 · 찬송가 115장",
+        "k": "D",
+        "n": "신나는 반주(29) · 순차 리하모니(31) · 밴드 스타일(33)",
+        "p": "29"
+      },
+      {
+        "s": "8. 동방에서 박사들 · 찬송가 116장",
+        "k": "Em",
+        "n": "얌전(35) · 빠른 아르페지오(37)",
+        "p": "35"
+      },
+      {
+        "s": "9. 오랫동안 기다리던 · 찬송가 105장",
+        "k": "F",
+        "n": "얌전(39) · 어프로치 코드 리하모니(42)",
+        "p": "39"
+      },
+      {
+        "s": "10. 오 베들레헴 작은 골 · 찬송가 120장",
+        "k": "G",
+        "n": "찬송가 화성(45) · 리하모니(48)",
+        "p": "45"
+      },
+      {
+        "s": "11. 저 들 밖에 한밤중에 · 찬송가 123장",
+        "k": "D/C",
+        "n": "반주 스타일(51) · 쉬운 멜로디 C(54) · 얌전(56) · 아르페지오(58)",
+        "p": "51"
+      },
+      {
+        "s": "12. 참 반가운 성도여 · 찬송가 122장",
+        "k": "A",
+        "n": "얌전(61) · 리듬 반주(63) · 리하모니 밴드(65)",
+        "p": "61"
+      },
+      {
+        "s": "13. 천사들의 노래가 · 찬송가 125장",
+        "k": "F",
+        "n": "멜로디+리듬(67) · 순차 리하모니(69) · 쉬운 반주(71)",
+        "p": "67"
+      },
+      {
+        "s": "14. 천사 찬송하기를 · 찬송가 126장",
+        "k": "F",
+        "n": "얌전(73) · 순차 진행 리하모니(75)",
+        "p": "73"
+      },
+      {
+        "s": "15. 루돌프 사슴코",
+        "k": "C",
+        "n": "짜으짜+멜로디(77) · 멜로디+쉬운 반주(80)",
+        "p": "77",
+        "url": "https://cafe.naver.com/banjupang/205",
+        "board": "성탄·가요 · 가요등 (구 강의)"
+      },
+      {
+        "s": "16. 북치는 소년",
+        "k": "C",
+        "n": "멜로디와 리듬 반주",
+        "p": "82",
+        "url": "https://cafe.naver.com/banjupang/6177",
+        "board": "성탄·가요 · 성탄 크리스마스"
+      },
+      {
+        "s": "17. 실버벨",
+        "k": "C",
+        "n": "멜로디 연주 스타일",
+        "p": "84",
+        "url": "https://cafe.naver.com/banjupang/3874",
+        "board": "성탄·가요 · 성탄 크리스마스"
+      },
+      {
+        "s": "18. 울면 안 돼",
+        "k": "C",
+        "n": "셔플 멜로디(87) · 셔플 리듬 반주(90)",
+        "p": "87",
+        "url": "https://cafe.naver.com/banjupang/207",
+        "board": "성탄·가요 · 가요등 (구 강의)"
+      },
+      {
+        "s": "19. 징글벨 (흰 눈 사이로)",
+        "k": "F",
+        "n": "멜로디+쉬운 반주(94) · 스윙 워킹 베이스(96)",
+        "p": "94",
+        "url": "https://cafe.naver.com/banjupang/7314",
+        "board": "성탄·가요 · 성탄 크리스마스"
+      },
+      {
+        "s": "20. 창밖을 보라",
+        "k": "C",
+        "n": "신나는 폴카 반주",
+        "p": "99",
+        "url": "https://cafe.naver.com/banjupang/8300",
+        "board": "성탄·가요 · 성탄 크리스마스"
+      },
+      {
+        "s": "21. 축하하오 기쁜 성탄 (We Wish You a Merry Christmas)",
+        "k": "A/G",
+        "n": "쉬운 왈츠 A(102) · 멜로디와 리듬 G(104)",
+        "p": "102"
+      },
+      {
+        "s": "22. 크리스마스에는 축복을",
+        "k": "G~Ab",
+        "n": "반주(106) · 쉬운 멜로디 반주(111) · 멜로디 연주(115)",
+        "p": "106",
+        "url": "https://cafe.naver.com/banjupang/208",
+        "board": "성탄·가요 · 가요등 (구 강의)"
+      },
+      {
+        "s": "23. 펠리즈 나비다 (Feliz Navidad)",
+        "k": "F",
+        "n": "칼립소 리듬으로 반주하기",
+        "p": "120",
+        "url": "https://cafe.naver.com/banjupang/7824",
+        "board": "성탄·가요 · 성탄 크리스마스"
+      },
+      {
+        "s": "24. White Christmas",
+        "k": "C",
+        "n": "고급스럽고 쉬운 반주(124) · 스윙 리하모니 멜로디(126)",
+        "p": "124"
+      }
+    ]
+  },
+  {
+    "id": "pop-1",
+    "cat": "special",
+    "title": "하나뿐인 가요 1권",
+    "desc": "지쌤 반주법으로 편곡한 가요 연습곡 · 큰 악보(110%)",
+    "articleId": 8742,
+    "guide": "가족 모임이나 카페에서 혼자 연주하기에도 좋은 가요들입니다. 멜로디를 뺀 2단 악보에 가사가 표기되어 있으며 110% 큰 글씨로 제작했습니다.",
+    "items": [
+      {
+        "s": "10월의 어느 멋진 날에",
+        "k": "C",
+        "n": "연주",
+        "p": "1",
+        "url": "https://cafe.naver.com/banjupang/664",
+        "board": "성탄·가요 · 가요등 (구 강의)"
+      },
+      {
+        "s": "J에게",
+        "k": "C",
+        "n": "연주",
+        "p": "6",
+        "url": "https://cafe.naver.com/banjupang/5079",
+        "board": "성탄·가요 · 가요등 (구 강의)"
+      },
+      {
+        "s": "거리에서",
+        "k": "Gm",
+        "n": "반주",
+        "p": "11",
+        "url": "https://cafe.naver.com/banjupang/212",
+        "board": "성탄·가요 · 가요등 (구 강의)"
+      },
+      {
+        "s": "거위의 꿈",
+        "k": "C",
+        "n": "반주",
+        "p": "14",
+        "url": "https://cafe.naver.com/banjupang/1043",
+        "board": "성탄·가요 · 가요등 (구 강의)"
+      },
+      {
+        "s": "걱정 말아요 그대",
+        "k": "A,C,D,E 전조",
+        "n": "반주",
+        "p": "20",
+        "url": "https://cafe.naver.com/banjupang/7789",
+        "board": "성탄·가요 · 가요등 (구 강의)"
+      },
+      {
+        "s": "그 겨울의 찻집",
+        "k": "Am",
+        "n": "연주",
+        "p": "26",
+        "url": "https://cafe.naver.com/banjupang/4197",
+        "board": "성탄·가요 · 가요등 (구 강의)"
+      },
+      {
+        "s": "그 겨울의 찻집",
+        "k": "Am",
+        "n": "반주",
+        "p": "30",
+        "url": "https://cafe.naver.com/banjupang/4197",
+        "board": "성탄·가요 · 가요등 (구 강의)"
+      },
+      {
+        "s": "그런 사람 또 없습니다",
+        "k": "C",
+        "n": "반주",
+        "p": "34"
+      },
+      {
+        "s": "꽃반지 끼고",
+        "k": "C",
+        "n": "연주 · 158910 연습",
+        "p": "40"
+      },
+      {
+        "s": "꽃밭에서",
+        "k": "F",
+        "n": "연주",
+        "p": "43",
+        "url": "https://cafe.naver.com/banjupang/799",
+        "board": "성탄·가요 · 가요등 (구 강의)"
+      },
+      {
+        "s": "내일이 찾아오면",
+        "k": "C",
+        "n": "폴카 리듬 반주",
+        "p": "48",
+        "url": "https://cafe.naver.com/banjupang/6984",
+        "board": "성탄·가요 · 가요등 (구 강의)"
+      },
+      {
+        "s": "너를 만나",
+        "k": "C",
+        "n": "연주",
+        "p": "51"
+      },
+      {
+        "s": "네버엔딩스토리",
+        "k": "F",
+        "n": "반주",
+        "p": "58"
+      },
+      {
+        "s": "다행이다",
+        "k": "E",
+        "n": "반주",
+        "p": "63"
+      },
+      {
+        "s": "또 만났네요",
+        "k": "G",
+        "n": "비긴 리듬 반주",
+        "p": "67",
+        "url": "https://cafe.naver.com/banjupang/202",
+        "board": "성탄·가요 · 가요등 (구 강의)"
+      },
+      {
+        "s": "로망스 1",
+        "k": "Em",
+        "n": "왼손 셋잇단음표 연습곡",
+        "p": "70"
+      },
+      {
+        "s": "로망스 2",
+        "k": "Em",
+        "n": "오른손 셋잇단음표 연습곡",
+        "p": "73"
+      },
+      {
+        "s": "마법의 성",
+        "k": "G",
+        "n": "연주",
+        "p": "76",
+        "url": "https://cafe.naver.com/banjupang/2130",
+        "board": "성탄·가요 · 가요등 (구 강의)"
+      },
+      {
+        "s": "먼지가 되어",
+        "k": "Am",
+        "n": "둘째 박 붓점 16비트 반주",
+        "p": "80"
+      },
+      {
+        "s": "무조건",
+        "k": "Em",
+        "n": "칼립소 & 비긴 리듬 반주",
+        "p": "84",
+        "url": "https://cafe.naver.com/banjupang/203",
+        "board": "성탄·가요 · 가요등 (구 강의)"
+      },
+      {
+        "s": "바위섬",
+        "k": "C",
+        "n": "멜로디 위주의 반주",
+        "p": "89",
+        "url": "https://cafe.naver.com/banjupang/7365",
+        "board": "성탄·가요 · 가요등 (구 강의)"
+      },
+      {
+        "s": "버터플라이",
+        "k": "D",
+        "n": "힘 있는 연주 · 왼손 달리기",
+        "p": "93"
+      },
+      {
+        "s": "벚꽃 엔딩",
+        "k": "A",
+        "n": "텐션 사운드의 셔플 반주",
+        "p": "100"
+      },
+      {
+        "s": "보고 싶다",
+        "k": "F",
+        "n": "연주",
+        "p": "107"
+      },
+      {
+        "s": "보고 싶다",
+        "k": "F",
+        "n": "반주",
+        "p": "111"
+      },
+      {
+        "s": "붉은 노을",
+        "k": "E",
+        "n": "칼립소 반주",
+        "p": "115"
+      },
+      {
+        "s": "사랑 Two",
+        "k": "D",
+        "n": "4비트와 간주 멜로디 연주",
+        "p": "121"
+      },
+      {
+        "s": "사랑이 지나가면",
+        "k": "C",
+        "n": "6/8 반주",
+        "p": "127",
+        "url": "https://cafe.naver.com/banjupang/469",
+        "board": "성탄·가요 · 가요등 (구 강의)"
+      },
+      {
+        "s": "사랑의 배터리",
+        "k": "Dm",
+        "n": "두 마디 한 패턴 반주",
+        "p": "134",
+        "url": "https://cafe.naver.com/banjupang/5025",
+        "board": "성탄·가요 · 가요등 (구 강의)"
+      }
+    ]
+  },
+  {
+    "id": "pop-2",
+    "cat": "special",
+    "title": "하나뿐인 가요 2권",
+    "desc": "국내 명곡부터 팝·OST 명곡까지 28곡 수록",
+    "articleId": 8742,
+    "guide": "1권에 이어 국내 가요와 팝 명곡을 연주/반주 버전으로 수록했습니다.",
+    "items": [
+      {
+        "s": "사랑하기 때문에",
+        "k": "A",
+        "n": "연주",
+        "p": "1"
+      },
+      {
+        "s": "사랑하기 때문에",
+        "k": "A",
+        "n": "반주",
+        "p": "5"
+      },
+      {
+        "s": "새들처럼",
+        "k": "G",
+        "n": "멜로디 위주의 칼립소 반주",
+        "p": "11"
+      },
+      {
+        "s": "생일 축하 합니다",
+        "n": "3/4 셔플",
+        "p": "17",
+        "url": "https://cafe.naver.com/banjupang/659",
+        "board": "성탄·가요 · 가요등 (구 강의)"
+      },
+      {
+        "s": "생일 축하 합니다",
+        "n": "4/4 셔플",
+        "p": "18",
+        "url": "https://cafe.naver.com/banjupang/659",
+        "board": "성탄·가요 · 가요등 (구 강의)"
+      },
+      {
+        "s": "서른 즈음에",
+        "k": "A",
+        "n": "반주 & 연주",
+        "p": "20"
+      },
+      {
+        "s": "슬픈 인연",
+        "k": "A",
+        "n": "멜로디 위주의 반주",
+        "p": "24",
+        "url": "https://cafe.naver.com/banjupang/2826",
+        "board": "성탄·가요 · 가요등 (구 강의)"
+      },
+      {
+        "s": "아침 이슬",
+        "k": "C",
+        "n": "멜로디 위주의 리듬 반주",
+        "p": "29",
+        "url": "https://cafe.naver.com/banjupang/7365",
+        "board": "성탄·가요 · 가요등 (구 강의)"
+      },
+      {
+        "s": "아름다운 이별",
+        "k": "Bb",
+        "n": "16분음표가 계속 흐르는 반주",
+        "p": "34",
+        "url": "https://cafe.naver.com/banjupang/6807",
+        "board": "성탄·가요 · 가요등 (구 강의)"
+      },
+      {
+        "s": "어느 60대 노부부 이야기",
+        "k": "C",
+        "n": "연주",
+        "p": "38",
+        "url": "https://cafe.naver.com/banjupang/6343",
+        "board": "성탄·가요 · 가요등 (구 강의)"
+      },
+      {
+        "s": "어느 60대 노부부 이야기",
+        "k": "C",
+        "n": "반주",
+        "p": "45",
+        "url": "https://cafe.naver.com/banjupang/6343",
+        "board": "성탄·가요 · 가요등 (구 강의)"
+      },
+      {
+        "s": "어머니의 마음 (낳실제 괴로움)",
+        "k": "F",
+        "n": "리하모니 연주",
+        "p": "52"
+      },
+      {
+        "s": "원하고 원망하죠",
+        "k": "Eb",
+        "n": "4비트 발라드 반주",
+        "p": "55"
+      },
+      {
+        "s": "여행을 떠나요",
+        "k": "E",
+        "n": "블루노트를 이용한 패턴 반주",
+        "p": "62"
+      },
+      {
+        "s": "잊혀진 계절",
+        "k": "C",
+        "n": "연주",
+        "p": "66",
+        "url": "https://cafe.naver.com/banjupang/1953",
+        "board": "성탄·가요 · 가요등 (구 강의)"
+      },
+      {
+        "s": "제주도의 푸른밤",
+        "k": "C",
+        "n": "보사노바 스타일의 연주",
+        "p": "70"
+      },
+      {
+        "s": "창밖의 여자",
+        "k": "Em",
+        "n": "8비트 반주, 16분음표 애드립",
+        "p": "75",
+        "url": "https://cafe.naver.com/banjupang/3555",
+        "board": "성탄·가요 · 가요등 (구 강의)"
+      },
+      {
+        "s": "편지 1",
+        "k": "F",
+        "n": "연주",
+        "p": "76"
+      },
+      {
+        "s": "편지 2",
+        "k": "F",
+        "n": "쉬운 리듬 반주",
+        "p": "81"
+      },
+      {
+        "s": "편지 3",
+        "k": "F",
+        "n": "부드러운 반주",
+        "p": "85"
+      },
+      {
+        "s": "Can't Help Falling In Love",
+        "k": "D",
+        "n": "12비트 슬로우락 반주",
+        "p": "91",
+        "url": "https://cafe.naver.com/banjupang/7814",
+        "board": "성탄·가요 · 가요등 (구 강의)"
+      },
+      {
+        "s": "Falling Slowly",
+        "k": "C",
+        "n": "연주",
+        "p": "94"
+      },
+      {
+        "s": "Falling Slowly",
+        "k": "C",
+        "n": "반주 (후렴에 멜로디와 왼손 반주)",
+        "p": "98"
+      },
+      {
+        "s": "I.O.U",
+        "k": "F",
+        "n": "반주 & 연주",
+        "p": "102"
+      },
+      {
+        "s": "Let it be",
+        "k": "C",
+        "n": "반주",
+        "p": "106",
+        "url": "https://cafe.naver.com/banjupang/971",
+        "board": "성탄·가요 · 가요등 (구 강의)"
+      },
+      {
+        "s": "Let it be",
+        "k": "C",
+        "n": "연주",
+        "p": "111",
+        "url": "https://cafe.naver.com/banjupang/971",
+        "board": "성탄·가요 · 가요등 (구 강의)"
+      },
+      {
+        "s": "Ob La Di Ob La Da",
+        "k": "C",
+        "n": "폴카 느낌의 연주",
+        "p": "117"
+      },
+      {
+        "s": "Yesterday Once More",
+        "k": "E",
+        "n": "반주 & 연주",
+        "p": "120"
+      }
+    ]
+  },
+  {
+    "id": "sec-1",
+    "cat": "second",
+    "title": "세컨 1집 (S 교재 · 구 세컨)",
+    "desc": "세컨건반 핵심 158곡 이상 · 스트링·브라스·오르간 등 실전 라인",
+    "articleId": 8740,
+    "guide": "예배 현장에서 바로 쓰는 세컨건반(S) 악보 모음입니다. (하이브리드 활용법은 카페 별도 안내 참고)",
+    "items": [
+      {
+        "s": "감사함으로",
+        "k": "D",
+        "p": "1",
+        "url": "https://cafe.naver.com/banjupang/6133",
+        "board": "세컨건반"
+      },
+      {
+        "s": "경배하리 내 온 맘 다해",
+        "k": "E",
+        "p": "2"
+      },
+      {
+        "s": "고통의 멍에 벗으려고 (찬 272)",
+        "k": "F",
+        "p": "3"
+      },
+      {
+        "s": "구름과 같이 허다한",
+        "k": "C",
+        "p": "4"
+      },
+      {
+        "s": "구원하심이 보좌에 앉으신",
+        "k": "F",
+        "p": "5"
+      },
+      {
+        "s": "구주의 십자가 보혈로 (찬 250)",
+        "k": "Ab",
+        "p": "6",
+        "url": "https://cafe.naver.com/banjupang/193",
+        "board": "세컨건반"
+      },
+      {
+        "s": "그 사랑 (아버지 사랑)",
+        "k": "G",
+        "p": "7"
+      },
+      {
+        "s": "그 사랑 얼마나",
+        "k": "C",
+        "p": "9"
+      },
+      {
+        "s": "그 크신 하나님의 사랑 (찬 304)",
+        "k": "Eb",
+        "p": "10"
+      },
+      {
+        "s": "그가 오신 이유",
+        "k": "G",
+        "p": "11",
+        "url": "https://cafe.naver.com/banjupang/5059",
+        "board": "세컨건반"
+      },
+      {
+        "s": "그날이 도적같이",
+        "k": "D",
+        "p": "13",
+        "url": "https://cafe.naver.com/banjupang/622",
+        "board": "세컨건반"
+      },
+      {
+        "s": "그리스도의 계절",
+        "k": "D",
+        "p": "14"
+      },
+      {
+        "s": "그이름 예수",
+        "k": "F",
+        "p": "16"
+      },
+      {
+        "s": "기도할 수 있는데",
+        "k": "Eb",
+        "p": "18",
+        "url": "https://cafe.naver.com/banjupang/8718",
+        "board": "세컨건반"
+      },
+      {
+        "s": "기뻐하며 왕께",
+        "k": "D",
+        "p": "20",
+        "url": "https://cafe.naver.com/banjupang/198",
+        "board": "세컨건반"
+      },
+      {
+        "s": "기쁘다 구주 오셨네 (찬 115)",
+        "k": "D",
+        "p": "21",
+        "url": "https://cafe.naver.com/banjupang/2147",
+        "board": "성탄·가요 · 성탄 크리스마스"
+      },
+      {
+        "s": "깊어진 삶을 주께",
+        "k": "C",
+        "p": "22"
+      },
+      {
+        "s": "꽃들도",
+        "k": "G",
+        "p": "24",
+        "url": "https://cafe.naver.com/banjupang/5552",
+        "board": "세컨건반"
+      },
+      {
+        "s": "나 가나안 땅 귀한 성에 (찬 246)",
+        "k": "G",
+        "p": "26"
+      },
+      {
+        "s": "나 기뻐하리",
+        "k": "A",
+        "p": "27",
+        "url": "https://cafe.naver.com/banjupang/170",
+        "board": "세컨건반"
+      },
+      {
+        "s": "나 같은 죄인 살리신 (찬 305)",
+        "k": "G",
+        "p": "28",
+        "url": "https://cafe.naver.com/banjupang/391",
+        "board": "찬송가 · 찬송가반주법 (교재없음)"
+      },
+      {
+        "s": "나 무엇과도 주님을",
+        "k": "E",
+        "p": "29",
+        "url": "https://cafe.naver.com/banjupang/199",
+        "board": "세컨건반"
+      },
+      {
+        "s": "나 주님의 기쁨되기 원하네",
+        "k": "F",
+        "p": "30",
+        "url": "https://cafe.naver.com/banjupang/2364",
+        "board": "세컨건반"
+      },
+      {
+        "s": "나는 믿네",
+        "k": "A",
+        "p": "31",
+        "url": "https://cafe.naver.com/banjupang/6281",
+        "board": "세컨건반"
+      },
+      {
+        "s": "나는 예배자입니다",
+        "k": "F",
+        "p": "32",
+        "url": "https://cafe.naver.com/banjupang/6215",
+        "board": "세컨건반"
+      },
+      {
+        "s": "나는 주만 높이리",
+        "k": "G",
+        "p": "34"
+      },
+      {
+        "s": "나는 주의 친구",
+        "k": "E",
+        "p": "35"
+      },
+      {
+        "s": "나를 지으신 주님",
+        "k": "G",
+        "p": "36"
+      },
+      {
+        "s": "나의 갈 길 다 가도록 (찬 384)",
+        "k": "Ab",
+        "p": "38"
+      },
+      {
+        "s": "나의 등 뒤에서",
+        "k": "F",
+        "p": "39"
+      },
+      {
+        "s": "나의 만족과 유익을 위해",
+        "k": "F",
+        "p": "40"
+      },
+      {
+        "s": "나의 반석이신 하나님",
+        "k": "A",
+        "p": "42",
+        "url": "https://cafe.naver.com/banjupang/5139",
+        "board": "세컨건반"
+      },
+      {
+        "s": "나의 백성이 다 겸비하여",
+        "k": "G",
+        "p": "43"
+      },
+      {
+        "s": "나의 영혼이 잠잠히",
+        "k": "A",
+        "p": "45",
+        "url": "https://cafe.naver.com/banjupang/5404",
+        "board": "세컨건반"
+      },
+      {
+        "s": "나의 힘이 되신 여호와여",
+        "k": "D",
+        "p": "47",
+        "url": "https://cafe.naver.com/banjupang/5594",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "날 구원하신 주 감사 (찬 307)",
+        "k": "A",
+        "p": "49",
+        "url": "https://cafe.naver.com/banjupang/8723",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "날 세우시네",
+        "k": "Eb",
+        "p": "50",
+        "url": "https://cafe.naver.com/banjupang/1073",
+        "board": "난이도별 · 난이도별 슬로우곡(N2)"
+      },
+      {
+        "s": "날마다 숨 쉬는 순간마다",
+        "k": "D",
+        "p": "51",
+        "url": "https://cafe.naver.com/banjupang/6377",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "내 구주 예수를 더욱 사랑 (찬 314)",
+        "k": "Ab",
+        "p": "52"
+      },
+      {
+        "s": "내 눈 주의 영광을 보네",
+        "k": "E",
+        "p": "53"
+      },
+      {
+        "s": "내 모든 시험 무거운 짐을 (찬 337)",
+        "k": "G",
+        "p": "55"
+      },
+      {
+        "s": "내 백성이 나를 떠나",
+        "k": "G",
+        "p": "56"
+      },
+      {
+        "s": "내 안에 부어 주소서",
+        "k": "E",
+        "p": "57",
+        "url": "https://cafe.naver.com/banjupang/6006",
+        "board": "세컨건반"
+      },
+      {
+        "s": "내 영혼에 햇빛 비치니 (찬 428)",
+        "k": "Ab",
+        "p": "58",
+        "url": "https://cafe.naver.com/banjupang/1593",
+        "board": "세컨건반"
+      },
+      {
+        "s": "내 영혼이 은총 입어 (찬 438)",
+        "k": "Ab",
+        "p": "59"
+      },
+      {
+        "s": "내 주를 가까이 하게 함은 (찬 338)",
+        "k": "F",
+        "p": "61",
+        "url": "https://cafe.naver.com/banjupang/1998",
+        "board": "찬송가 · 찬송가반주법 (교재없음)"
+      },
+      {
+        "s": "내 주의 보혈은 (찬 254)",
+        "k": "Eb",
+        "p": "62",
+        "url": "https://cafe.naver.com/banjupang/6102",
+        "board": "찬송가 · 찬송가반주법 (교재없음)"
+      },
+      {
+        "s": "내 진정 사모하는 (찬 88)",
+        "k": "F",
+        "p": "63",
+        "url": "https://cafe.naver.com/banjupang/5013",
+        "board": "찬송가 · 찬송가/빠른곡 (교재있음)"
+      },
+      {
+        "s": "내가 매일 기쁘게 (찬 191)",
+        "k": "Eb",
+        "p": "64",
+        "url": "https://cafe.naver.com/banjupang/192",
+        "board": "세컨건반"
+      },
+      {
+        "s": "내가 주인 삼은",
+        "k": "G",
+        "p": "65",
+        "url": "https://cafe.naver.com/banjupang/8663",
+        "board": "세컨건반"
+      },
+      {
+        "s": "너는 내 아들이라",
+        "k": "F",
+        "p": "66"
+      },
+      {
+        "s": "너의 하나님 여호와가",
+        "k": "F",
+        "p": "67"
+      },
+      {
+        "s": "너희는 먼저",
+        "k": "D",
+        "p": "68",
+        "url": "https://cafe.naver.com/banjupang/4216",
+        "board": "초급 강의 · 키별연습곡 ( C~E키) 5"
+      },
+      {
+        "s": "놀라운 주의 사랑",
+        "k": "C",
+        "p": "69"
+      },
+      {
+        "s": "누군가 널 위해 기도하네",
+        "k": "G",
+        "p": "70",
+        "url": "https://cafe.naver.com/banjupang/6347",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "다 와서 찬양해",
+        "k": "G",
+        "p": "72",
+        "url": "https://cafe.naver.com/banjupang/2218",
+        "board": "세컨건반"
+      },
+      {
+        "s": "당신은 사랑받기 위해",
+        "k": "D",
+        "p": "73",
+        "url": "https://cafe.naver.com/banjupang/4269",
+        "board": "초급 강의 · 키별연습곡 ( C~E키) 5"
+      },
+      {
+        "s": "당신의 그 섬김이",
+        "k": "D",
+        "p": "74"
+      },
+      {
+        "s": "또 하나의 열매를 바라시며",
+        "k": "F",
+        "p": "75"
+      },
+      {
+        "s": "마귀들과 싸울지라 (찬 348)",
+        "k": "Ab",
+        "p": "76"
+      },
+      {
+        "s": "마음이 상한 자를",
+        "k": "E",
+        "p": "77",
+        "url": "https://cafe.naver.com/banjupang/6339",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "만복의 근원 하나님 (찬 1)",
+        "k": "G",
+        "p": "78"
+      },
+      {
+        "s": "만왕의 왕 내 주께서 (찬 151)",
+        "k": "E",
+        "p": "79",
+        "url": "https://cafe.naver.com/banjupang/6901",
+        "board": "세컨건반"
+      },
+      {
+        "s": "만입이 내게 있으면 (찬 23)",
+        "k": "G",
+        "p": "80"
+      },
+      {
+        "s": "많은 사람들",
+        "k": "A",
+        "p": "81"
+      },
+      {
+        "s": "목마른 사슴이",
+        "k": "C",
+        "p": "82"
+      },
+      {
+        "s": "모든 능력과 모든 권세",
+        "k": "A",
+        "p": "83",
+        "url": "https://cafe.naver.com/banjupang/196",
+        "board": "세컨건반"
+      },
+      {
+        "s": "무덤에 머물러 (찬 160)",
+        "k": "Bb",
+        "p": "85",
+        "url": "https://cafe.naver.com/banjupang/141",
+        "board": "찬송가 · 찬송가반주법 (교재없음)"
+      },
+      {
+        "s": "물가로 나오라",
+        "k": "A",
+        "p": "86"
+      },
+      {
+        "s": "물이 바다 덮음같이",
+        "k": "G",
+        "p": "87",
+        "url": "https://cafe.naver.com/banjupang/4146",
+        "board": "초급 강의 · 키별연습곡 ( C~E키) 5"
+      },
+      {
+        "s": "미쁘신 하나님",
+        "k": "F",
+        "p": "88"
+      },
+      {
+        "s": "밀알",
+        "k": "C",
+        "p": "89"
+      },
+      {
+        "s": "밤이나 낮이나",
+        "k": "E",
+        "p": "90",
+        "url": "https://cafe.naver.com/banjupang/5455",
+        "board": "세컨건반"
+      },
+      {
+        "s": "변찮는 주님의 사랑과 (찬 270)",
+        "k": "Ab",
+        "p": "92",
+        "url": "https://cafe.naver.com/banjupang/164",
+        "board": "세컨건반"
+      },
+      {
+        "s": "보라 너희는 두려워 말고",
+        "k": "G",
+        "p": "93",
+        "url": "https://cafe.naver.com/banjupang/7792",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "보혈을 지나",
+        "k": "G",
+        "p": "94",
+        "url": "https://cafe.naver.com/banjupang/3773",
+        "board": "초급 강의 · 키별연습곡 ( C~E키) 5"
+      },
+      {
+        "s": "부르신 곳에서",
+        "k": "G",
+        "p": "95",
+        "url": "https://cafe.naver.com/banjupang/165",
+        "board": "세컨건반"
+      },
+      {
+        "s": "불을 내려 주소서",
+        "k": "E",
+        "p": "97",
+        "url": "https://cafe.naver.com/banjupang/1402",
+        "board": "세컨건반"
+      },
+      {
+        "s": "비전",
+        "k": "A",
+        "p": "99"
+      },
+      {
+        "s": "빛 되신 주",
+        "k": "E",
+        "p": "100"
+      },
+      {
+        "s": "사막에 샘이 넘쳐",
+        "k": "F",
+        "p": "102",
+        "url": "https://cafe.naver.com/banjupang/4479",
+        "board": "초급 강의 · 키별연습곡 ( C~E키) 5"
+      },
+      {
+        "s": "사랑의 노래 드리네",
+        "k": "E",
+        "p": "103"
+      },
+      {
+        "s": "사랑합니다 나의 예수님",
+        "k": "D",
+        "p": "104"
+      },
+      {
+        "s": "새 힘 얻으리",
+        "k": "G",
+        "p": "105",
+        "url": "https://cafe.naver.com/banjupang/7689",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "생명 주께 있네",
+        "k": "G",
+        "p": "107",
+        "url": "https://cafe.naver.com/banjupang/2261",
+        "board": "세컨건반"
+      },
+      {
+        "s": "성도여 다 함께 (찬 28)",
+        "k": "G",
+        "p": "108",
+        "url": "https://cafe.naver.com/banjupang/6239",
+        "board": "세컨건반"
+      },
+      {
+        "s": "성령이 오셨네",
+        "k": "F",
+        "p": "109",
+        "url": "https://cafe.naver.com/banjupang/6451",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "세상의 유혹 시험이",
+        "k": "G",
+        "p": "110",
+        "url": "https://cafe.naver.com/banjupang/3802",
+        "board": "초급 강의 · 키별연습곡 ( C~E키) 5"
+      },
+      {
+        "s": "소원",
+        "k": "C",
+        "p": "111"
+      },
+      {
+        "s": "송축해 내 영혼",
+        "k": "G",
+        "p": "112",
+        "url": "https://cafe.naver.com/banjupang/8131",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "슬픈 마음 있는 사람 (찬 91)",
+        "k": "G",
+        "p": "114",
+        "url": "https://cafe.naver.com/banjupang/5340",
+        "board": "찬송가 · 찬송가/빠른곡 (교재있음)"
+      },
+      {
+        "s": "시간을 뚫고",
+        "k": "G",
+        "p": "115"
+      },
+      {
+        "s": "시선",
+        "k": "E",
+        "p": "116",
+        "url": "https://cafe.naver.com/banjupang/6197",
+        "board": "세컨건반"
+      },
+      {
+        "s": "실로암",
+        "k": "E",
+        "p": "117"
+      },
+      {
+        "s": "십자가의 전달자",
+        "k": "G",
+        "p": "118",
+        "url": "https://cafe.naver.com/banjupang/8401",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "아 하나님의 은혜로 (찬 310)",
+        "k": "Eb",
+        "p": "120",
+        "url": "https://cafe.naver.com/banjupang/4226",
+        "board": "초급 강의 · 키별연습곡 ( C~E키) 5"
+      },
+      {
+        "s": "아무것도 두려워 말라",
+        "k": "G",
+        "p": "121",
+        "url": "https://cafe.naver.com/banjupang/5858",
+        "board": "세컨건반"
+      },
+      {
+        "s": "약할 때 강함 되시네",
+        "k": "F",
+        "p": "122",
+        "url": "https://cafe.naver.com/banjupang/168",
+        "board": "세컨건반"
+      },
+      {
+        "s": "어둔 날 다 지나고",
+        "k": "D",
+        "p": "123",
+        "url": "https://cafe.naver.com/banjupang/7831",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "여기에 모인 우리 (찬 620)",
+        "k": "G",
+        "p": "125",
+        "url": "https://cafe.naver.com/banjupang/4152",
+        "board": "초급 강의 · 키별연습곡 ( C~E키) 5"
+      },
+      {
+        "s": "여호와께 돌아가자",
+        "k": "Bb",
+        "p": "126",
+        "url": "https://cafe.naver.com/banjupang/4993",
+        "board": "세컨건반"
+      },
+      {
+        "s": "예배합니다",
+        "k": "F",
+        "p": "128",
+        "url": "https://cafe.naver.com/banjupang/171",
+        "board": "세컨건반"
+      },
+      {
+        "s": "예수 나의 치료자",
+        "k": "D",
+        "p": "129"
+      },
+      {
+        "s": "예수 늘 함께 하시네",
+        "k": "G",
+        "p": "130",
+        "url": "https://cafe.naver.com/banjupang/5099",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "예수 사랑해요",
+        "k": "C",
+        "p": "131",
+        "url": "https://cafe.naver.com/banjupang/3588",
+        "board": "초급 강의 · 키별연습곡 ( C~E키) 5"
+      },
+      {
+        "s": "예수 사랑하심은 (찬 563)",
+        "k": "Eb",
+        "p": "132",
+        "url": "https://cafe.naver.com/banjupang/178",
+        "board": "세컨건반"
+      },
+      {
+        "s": "예수 우리 왕이여",
+        "k": "D",
+        "p": "133",
+        "url": "https://cafe.naver.com/banjupang/882",
+        "board": "세컨건반"
+      },
+      {
+        "s": "예수 이름이 온 땅에",
+        "k": "D",
+        "p": "134",
+        "url": "https://cafe.naver.com/banjupang/4296",
+        "board": "초급 강의 · 키별연습곡 ( C~E키) 5"
+      },
+      {
+        "s": "예수를 나의 구주 삼고 (찬 288)",
+        "k": "D",
+        "p": "135"
+      },
+      {
+        "s": "예수님의 보혈로",
+        "k": "C",
+        "p": "136"
+      },
+      {
+        "s": "오늘 집을 나서기 전 (찬 387)",
+        "k": "Eb",
+        "p": "137"
+      },
+      {
+        "s": "오직 주만이",
+        "k": "G",
+        "p": "138"
+      },
+      {
+        "s": "온 맘 다해",
+        "k": "G",
+        "p": "139",
+        "url": "https://cafe.naver.com/banjupang/6056",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "온 땅의 주인",
+        "k": "G",
+        "p": "140",
+        "url": "https://cafe.naver.com/banjupang/7584",
+        "board": "원포인트 · 리얼원포인트 (질문곡 위주)"
+      },
+      {
+        "s": "왕 되신 주께 감사하세",
+        "k": "G",
+        "p": "142",
+        "url": "https://cafe.naver.com/banjupang/6161",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "왕이신 나의 하나님",
+        "k": "F",
+        "p": "143",
+        "url": "https://cafe.naver.com/banjupang/4326",
+        "board": "초급 강의 · 키별연습곡 ( C~E키) 5"
+      },
+      {
+        "s": "우리 주 하나님",
+        "k": "C",
+        "p": "144",
+        "url": "https://cafe.naver.com/banjupang/8229",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "우리는 주의 움직이는 교회",
+        "k": "D",
+        "p": "146"
+      },
+      {
+        "s": "우물가의 여인처럼",
+        "k": "A",
+        "p": "147",
+        "url": "https://cafe.naver.com/banjupang/8042",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "원하고 바라고 기도합니다",
+        "k": "E",
+        "p": "149",
+        "url": "https://cafe.naver.com/banjupang/6173",
+        "board": "세컨건반"
+      },
+      {
+        "s": "위대하신 주",
+        "k": "A",
+        "p": "151",
+        "url": "https://cafe.naver.com/banjupang/7755",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "은혜 아니면",
+        "k": "G",
+        "p": "152"
+      },
+      {
+        "s": "이 산지를 내게 주소서",
+        "k": "G",
+        "p": "154"
+      },
+      {
+        "s": "이와 같은 때엔",
+        "k": "F",
+        "p": "156"
+      },
+      {
+        "s": "전능하신 나의 주 하나님은",
+        "k": "G",
+        "p": "157",
+        "url": "https://cafe.naver.com/banjupang/2209",
+        "board": "세컨건반"
+      },
+      {
+        "s": "정결한 마음 주시옵소서",
+        "k": "G",
+        "p": "158"
+      },
+      {
+        "s": "주 하나님 지으신 모든 세계 (찬 79)",
+        "k": "Bb",
+        "p": "159",
+        "url": "https://cafe.naver.com/banjupang/6233",
+        "board": "찬송가 · 찬송가반주법 (교재없음)"
+      },
+      {
+        "s": "주 품에",
+        "k": "C",
+        "p": "160"
+      },
+      {
+        "s": "주가 일 하시네",
+        "k": "F",
+        "p": "161",
+        "url": "https://cafe.naver.com/banjupang/4970",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "주께 가오니",
+        "k": "G",
+        "p": "163",
+        "url": "https://cafe.naver.com/banjupang/197",
+        "board": "세컨건반"
+      },
+      {
+        "s": "주는 나를 기르시는 목자요",
+        "k": "F",
+        "p": "165",
+        "url": "https://cafe.naver.com/banjupang/140",
+        "board": "찬송가 · 찬송가반주법 (교재없음)"
+      },
+      {
+        "s": "주는 완전합니다",
+        "k": "A",
+        "p": "166",
+        "url": "https://cafe.naver.com/banjupang/3647",
+        "board": "세컨건반"
+      },
+      {
+        "s": "주님 내가 여기 있사오니",
+        "k": "D",
+        "p": "168"
+      },
+      {
+        "s": "주님 다시 오실 때까지",
+        "k": "C",
+        "p": "169",
+        "url": "https://cafe.naver.com/banjupang/8585",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "주님 말씀하시면",
+        "k": "G",
+        "p": "171"
+      },
+      {
+        "s": "주님 보좌 앞에 나아가",
+        "k": "E",
+        "p": "172",
+        "url": "https://cafe.naver.com/banjupang/4591",
+        "board": "세컨건반"
+      },
+      {
+        "s": "주님여 이 손을 (찬 545)",
+        "k": "G",
+        "p": "173",
+        "url": "https://cafe.naver.com/banjupang/8452",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "주님은 내 호흡",
+        "k": "G",
+        "p": "174"
+      },
+      {
+        "s": "주님의 사랑이 이곳에",
+        "k": "E",
+        "p": "175"
+      },
+      {
+        "s": "주만 바라볼지라",
+        "k": "G",
+        "p": "176"
+      },
+      {
+        "s": "주의 보혈 능력 있도다 (찬 268)",
+        "k": "Bb",
+        "p": "177"
+      },
+      {
+        "s": "주의 손에 나의 손을 포개고",
+        "k": "G",
+        "p": "178",
+        "url": "https://cafe.naver.com/banjupang/2901",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "주의 음성을 내가 들으니 (찬 540)",
+        "k": "Ab",
+        "p": "180",
+        "url": "https://cafe.naver.com/banjupang/7863",
+        "board": "찬송가 · 찬송가/빠른곡 (교재있음)"
+      },
+      {
+        "s": "주의 이름 높이며",
+        "k": "G",
+        "p": "181",
+        "url": "https://cafe.naver.com/banjupang/1129",
+        "board": "세컨건반"
+      },
+      {
+        "s": "주의 친절한 팔에 안기세 (찬 405)",
+        "k": "A",
+        "p": "182",
+        "url": "https://cafe.naver.com/banjupang/177",
+        "board": "세컨건반"
+      },
+      {
+        "s": "주일",
+        "k": "D",
+        "p": "183"
+      },
+      {
+        "s": "찬양하라 내 영혼아",
+        "k": "G",
+        "p": "184",
+        "url": "https://cafe.naver.com/banjupang/8613",
+        "board": "원포인트 · 리얼원포인트 (질문곡 위주)"
+      },
+      {
+        "s": "찬양하세",
+        "k": "A",
+        "p": "185",
+        "url": "https://cafe.naver.com/banjupang/846",
+        "board": "세컨건반"
+      },
+      {
+        "s": "천국은 마치",
+        "k": "G",
+        "p": "187",
+        "url": "https://cafe.naver.com/banjupang/6249",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "태산을 넘어 험곡에 가도 (찬 445)",
+        "k": "A",
+        "p": "189",
+        "url": "https://cafe.naver.com/banjupang/3272",
+        "board": "찬송가 · 찬송가반주법 (교재없음)"
+      },
+      {
+        "s": "하늘 가는 밝은 길이 (찬 493)",
+        "k": "F",
+        "p": "190"
+      },
+      {
+        "s": "하늘에 계신 아버지",
+        "k": "E",
+        "p": "191"
+      },
+      {
+        "s": "하늘의 문을 여소서",
+        "k": "A",
+        "p": "192"
+      },
+      {
+        "s": "하나님은 너를 지키시는 자",
+        "k": "G",
+        "p": "194"
+      },
+      {
+        "s": "하나님의 은혜",
+        "k": "D",
+        "p": "195",
+        "url": "https://cafe.naver.com/banjupang/4226",
+        "board": "초급 강의 · 키별연습곡 ( C~E키) 5"
+      },
+      {
+        "s": "하나님의 진리 등대 (찬 510)",
+        "k": "G",
+        "p": "197"
+      },
+      {
+        "s": "해 뜨는 데부터",
+        "k": "E",
+        "p": "198",
+        "url": "https://cafe.naver.com/banjupang/8386",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "호산나",
+        "k": "G",
+        "p": "200"
+      }
+    ]
+  },
+  {
+    "id": "sec-2",
+    "cat": "second",
+    "title": "세컨 2집 (ㄱ~ㅅ)",
+    "desc": "세컨건반 2권 · ㄱ~ㅅ 최신 예배곡 및 찬송가",
+    "articleId": 8740,
+    "guide": "세컨 1집 이후 추가된 예배곡들 중 ㄱ~ㅅ 편입니다.",
+    "items": [
+      {
+        "s": "갈급한 내 맘",
+        "k": "G",
+        "p": "1"
+      },
+      {
+        "s": "감사 위에 감사",
+        "k": "C",
+        "p": "3",
+        "url": "https://cafe.naver.com/banjupang/7808",
+        "board": "원포인트 · 리얼원포인트 (질문곡 위주)"
+      },
+      {
+        "s": "감사하세",
+        "k": "F",
+        "p": "5",
+        "url": "https://cafe.naver.com/banjupang/6161",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "강하신 주",
+        "k": "G",
+        "p": "7",
+        "url": "https://cafe.naver.com/banjupang/4717",
+        "board": "초급 강의 · 키별연습곡 ( C~E키) 5"
+      },
+      {
+        "s": "거친 주의 길",
+        "k": "G",
+        "p": "10"
+      },
+      {
+        "s": "고통의 멍에 벗으려고 (찬 272)",
+        "k": "F",
+        "p": "12"
+      },
+      {
+        "s": "구주 예수 의지함이 (찬 542)",
+        "k": "Ab",
+        "p": "13",
+        "url": "https://cafe.naver.com/banjupang/195",
+        "board": "세컨건반"
+      },
+      {
+        "s": "기대 (주 안에 우린 하나)",
+        "k": "C",
+        "p": "14"
+      },
+      {
+        "s": "기뻐하며 승리의 노래 부르리",
+        "k": "E",
+        "p": "16",
+        "url": "https://cafe.naver.com/banjupang/2192",
+        "board": "세컨건반"
+      },
+      {
+        "s": "기쁨의 날 주시네",
+        "k": "G",
+        "p": "18"
+      },
+      {
+        "s": "길",
+        "k": "D",
+        "p": "20"
+      },
+      {
+        "s": "나 주의 믿음 갖고",
+        "k": "G",
+        "p": "22",
+        "url": "https://cafe.naver.com/banjupang/4687",
+        "board": "난이도별 · 난이도별빠른곡(N1)"
+      },
+      {
+        "s": "나는 아무것도 아닙니다",
+        "k": "F",
+        "p": "24"
+      },
+      {
+        "s": "나는 주님께 속한 자",
+        "k": "G",
+        "p": "26",
+        "url": "https://cafe.naver.com/banjupang/8155",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "나를 향한 주의 사랑",
+        "k": "E",
+        "p": "28",
+        "url": "https://cafe.naver.com/banjupang/7906",
+        "board": "세컨건반"
+      },
+      {
+        "s": "나의 갈 길 다 가도록 (찬 384)",
+        "k": "G",
+        "p": "30"
+      },
+      {
+        "s": "나의 가는 길",
+        "k": "G",
+        "p": "32",
+        "url": "https://cafe.naver.com/banjupang/5803",
+        "board": "원포인트 · 리얼원포인트 (질문곡 위주)"
+      },
+      {
+        "s": "나의 슬픔을",
+        "k": "G",
+        "p": "34"
+      },
+      {
+        "s": "나의 영혼이 잠잠히",
+        "k": "G",
+        "p": "36",
+        "url": "https://cafe.naver.com/banjupang/5404",
+        "board": "세컨건반"
+      },
+      {
+        "s": "나의 예수님",
+        "k": "G",
+        "p": "38"
+      },
+      {
+        "s": "나의 평생에",
+        "k": "E",
+        "p": "40"
+      },
+      {
+        "s": "날 구원하신 주 감사 (찬 307)",
+        "k": "G",
+        "p": "42",
+        "url": "https://cafe.naver.com/banjupang/8723",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "낮엔 해처럼 밤엔 달처럼",
+        "k": "G",
+        "p": "43",
+        "url": "https://cafe.naver.com/banjupang/4190",
+        "board": "초급 강의 · 키별연습곡 ( C~E키) 5"
+      },
+      {
+        "s": "내 구주 예수를 더욱 사랑 (찬 314)",
+        "k": "G",
+        "p": "45"
+      },
+      {
+        "s": "내 눈 주의 영광을 보네",
+        "k": "D",
+        "p": "46"
+      },
+      {
+        "s": "내 마음 다해",
+        "k": "E",
+        "p": "48"
+      },
+      {
+        "s": "내 마음에 주를 향한 사랑이",
+        "k": "D",
+        "p": "50"
+      },
+      {
+        "s": "내 모든 삶의 행동",
+        "k": "A",
+        "p": "52",
+        "url": "https://cafe.naver.com/banjupang/3601",
+        "board": "난이도별 · 난이도별빠른곡(N1)"
+      },
+      {
+        "s": "내 삶의 이유라",
+        "k": "E",
+        "p": "54",
+        "url": "https://cafe.naver.com/banjupang/7439",
+        "board": "세컨건반"
+      },
+      {
+        "s": "내 진정 사모하는 (찬 88)",
+        "k": "F",
+        "p": "56",
+        "url": "https://cafe.naver.com/banjupang/5013",
+        "board": "찬송가 · 찬송가/빠른곡 (교재있음)"
+      },
+      {
+        "s": "내가 매일 기쁘게 (찬 191)",
+        "k": "D",
+        "p": "57",
+        "url": "https://cafe.naver.com/banjupang/192",
+        "board": "세컨건반"
+      },
+      {
+        "s": "내게 강 같은 평화",
+        "k": "F",
+        "p": "58",
+        "url": "https://cafe.naver.com/banjupang/5466",
+        "board": "세컨건반"
+      },
+      {
+        "s": "내게 있는 향유 옥합 (찬 211)",
+        "k": "G",
+        "p": "60"
+      },
+      {
+        "s": "내려놓음",
+        "k": "C",
+        "p": "62"
+      },
+      {
+        "s": "너 근심 걱정 말아라 (찬 382)",
+        "k": "Bb",
+        "p": "64"
+      },
+      {
+        "s": "너 예수께 조용히 나가 (찬 539)",
+        "k": "Ab",
+        "p": "65"
+      },
+      {
+        "s": "다 표현 못해도",
+        "k": "G",
+        "p": "66"
+      },
+      {
+        "s": "당신은 영광의 왕",
+        "k": "G",
+        "p": "68",
+        "url": "https://cafe.naver.com/banjupang/7913",
+        "board": "원포인트 · 리얼원포인트 (질문곡 위주)"
+      },
+      {
+        "s": "더 원합니다",
+        "k": "C",
+        "p": "70"
+      },
+      {
+        "s": "동행",
+        "k": "F",
+        "p": "72"
+      },
+      {
+        "s": "마라나타",
+        "k": "A",
+        "p": "74",
+        "url": "https://cafe.naver.com/banjupang/2280",
+        "board": "난이도별 · 난이도별 슬로우곡(N2)"
+      },
+      {
+        "s": "마음의 예배",
+        "k": "G",
+        "p": "76"
+      },
+      {
+        "s": "만왕의 왕 내 주께서 (찬 151)",
+        "k": "E",
+        "p": "78",
+        "url": "https://cafe.naver.com/banjupang/6901",
+        "board": "세컨건반"
+      },
+      {
+        "s": "말씀 앞에서",
+        "k": "D",
+        "p": "80",
+        "url": "https://cafe.naver.com/banjupang/6732",
+        "board": "원포인트 · 리얼원포인트 (질문곡 위주)"
+      },
+      {
+        "s": "모든 상황 속에서",
+        "k": "G",
+        "p": "82",
+        "url": "https://cafe.naver.com/banjupang/3254",
+        "board": "세컨건반"
+      },
+      {
+        "s": "무덤 이기신 예수",
+        "k": "F",
+        "p": "84",
+        "url": "https://cafe.naver.com/banjupang/7512",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "무화과 나뭇잎이 마르고",
+        "k": "G",
+        "p": "86"
+      },
+      {
+        "s": "물가로 나오라",
+        "k": "A",
+        "p": "88"
+      },
+      {
+        "s": "바다 같은 주의 사랑",
+        "k": "G",
+        "p": "90",
+        "url": "https://cafe.naver.com/banjupang/8485",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "반석 위에",
+        "k": "G",
+        "p": "92"
+      },
+      {
+        "s": "보라 너희는 두려워 말고",
+        "k": "F",
+        "p": "94",
+        "url": "https://cafe.naver.com/banjupang/7792",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "보혈을 지나",
+        "k": "F",
+        "p": "96",
+        "url": "https://cafe.naver.com/banjupang/3773",
+        "board": "초급 강의 · 키별연습곡 ( C~E키) 5"
+      },
+      {
+        "s": "복의 근원 강림하사 (찬 28)",
+        "k": "D",
+        "p": "98"
+      },
+      {
+        "s": "비 준비하시니",
+        "k": "Ab",
+        "p": "99",
+        "url": "https://cafe.naver.com/banjupang/8710",
+        "board": "세컨건반"
+      },
+      {
+        "s": "빛으로",
+        "k": "E",
+        "p": "101"
+      },
+      {
+        "s": "사람을 살리는 노래",
+        "k": "E",
+        "p": "103"
+      },
+      {
+        "s": "사랑의 주님이",
+        "k": "F",
+        "p": "105"
+      },
+      {
+        "s": "사랑하는 나의 아버지",
+        "k": "C",
+        "p": "107",
+        "url": "https://cafe.naver.com/banjupang/3632",
+        "board": "초급 강의 · 키별연습곡 ( C~E키) 5"
+      },
+      {
+        "s": "살아 계신 주",
+        "k": "A",
+        "p": "109",
+        "url": "https://cafe.naver.com/banjupang/6307",
+        "board": "세컨건반"
+      },
+      {
+        "s": "삶으로",
+        "k": "G",
+        "p": "111"
+      },
+      {
+        "s": "새 힘 얻으리",
+        "k": "Bb",
+        "p": "113",
+        "url": "https://cafe.naver.com/banjupang/7689",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "생명의 주",
+        "k": "G",
+        "p": "115"
+      },
+      {
+        "s": "선한 목자 되신 우리 주 (찬 569)",
+        "k": "D",
+        "p": "117",
+        "url": "https://cafe.naver.com/banjupang/964",
+        "board": "찬송가 · 찬송가반주법 (교재없음)"
+      },
+      {
+        "s": "선한 능력으로",
+        "k": "E",
+        "p": "118",
+        "url": "https://cafe.naver.com/banjupang/8024",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "성령 하나님 나를 만지소서",
+        "k": "Em",
+        "p": "120"
+      },
+      {
+        "s": "성령이여 임하소서",
+        "k": "D",
+        "p": "122",
+        "url": "https://cafe.naver.com/banjupang/6225",
+        "board": "세컨건반"
+      },
+      {
+        "s": "세상 모든 민족이",
+        "k": "G",
+        "p": "124"
+      },
+      {
+        "s": "소원 (주님 내가 주의 장막을)",
+        "k": "G",
+        "p": "126"
+      },
+      {
+        "s": "손을 높이 들고",
+        "k": "E",
+        "p": "128",
+        "url": "https://cafe.naver.com/banjupang/8559",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "송축해 내 영혼",
+        "k": "D",
+        "p": "130",
+        "url": "https://cafe.naver.com/banjupang/8131",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "송축해 내 영혼",
+        "k": "E",
+        "p": "132",
+        "url": "https://cafe.naver.com/banjupang/8131",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "수많은 무리들 줄지어",
+        "k": "D",
+        "p": "134"
+      },
+      {
+        "s": "시편 139편",
+        "k": "D",
+        "p": "136",
+        "url": "https://cafe.naver.com/banjupang/6127",
+        "board": "세컨건반"
+      },
+      {
+        "s": "시편 23편",
+        "k": "A",
+        "p": "138"
+      },
+      {
+        "s": "신실하게 진실하게",
+        "k": "C",
+        "p": "140"
+      },
+      {
+        "s": "십자가 그 사랑",
+        "k": "G",
+        "p": "142",
+        "url": "https://cafe.naver.com/banjupang/6217",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "십자가의 길 순교자의 삶",
+        "k": "G",
+        "p": "144",
+        "url": "https://cafe.naver.com/banjupang/185",
+        "board": "세컨건반"
+      }
+    ]
+  },
+  {
+    "id": "sec-3",
+    "cat": "second",
+    "title": "세컨 3집 (ㅇ~ㅎ)",
+    "desc": "세컨건반 3권 · ㅇ~ㅎ 최신 예배곡 및 찬송가",
+    "articleId": 8740,
+    "guide": "세컨 2집에 이어 ㅇ~ㅎ 곡들을 수록했습니다.",
+    "items": [
+      {
+        "s": "아바 아버지",
+        "k": "D",
+        "p": "1",
+        "url": "https://cafe.naver.com/banjupang/2116",
+        "board": "난이도별 · 난이도별 슬로우곡(N2)"
+      },
+      {
+        "s": "아버지 당신의 마음이",
+        "k": "C",
+        "p": "3",
+        "url": "https://cafe.naver.com/banjupang/5462",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "아버지 사랑 내가 노래해",
+        "k": "F",
+        "p": "5"
+      },
+      {
+        "s": "아버지 품으로",
+        "k": "G",
+        "p": "7"
+      },
+      {
+        "s": "아침 안개 눈 앞 가리듯",
+        "k": "G",
+        "p": "9"
+      },
+      {
+        "s": "야곱의 축복",
+        "k": "C",
+        "p": "11",
+        "url": "https://cafe.naver.com/banjupang/8354",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "어린 양 찬양해",
+        "k": "G",
+        "p": "13"
+      },
+      {
+        "s": "어찌하여야",
+        "k": "C",
+        "p": "15",
+        "url": "https://cafe.naver.com/banjupang/7538",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "어허",
+        "k": "G",
+        "p": "17"
+      },
+      {
+        "s": "여호와 주님",
+        "k": "G",
+        "p": "19"
+      },
+      {
+        "s": "여호와의 유월절",
+        "k": "E",
+        "p": "21",
+        "url": "https://cafe.naver.com/banjupang/8682",
+        "board": "반주팁 · 실전꿀반주팁 (4)"
+      },
+      {
+        "s": "영광의 주님 찬양하세",
+        "k": "A",
+        "p": "23",
+        "url": "https://cafe.naver.com/banjupang/846",
+        "board": "세컨건반"
+      },
+      {
+        "s": "예배자 (아무도 예배하지 않는)",
+        "k": "A",
+        "p": "25",
+        "url": "https://cafe.naver.com/banjupang/6215",
+        "board": "세컨건반"
+      },
+      {
+        "s": "예수 닮기를",
+        "k": "C",
+        "p": "27"
+      },
+      {
+        "s": "예수 사랑하심은 (찬 563)",
+        "k": "D",
+        "p": "29",
+        "url": "https://cafe.naver.com/banjupang/178",
+        "board": "세컨건반"
+      },
+      {
+        "s": "예수 살아 계신 주",
+        "k": "G",
+        "p": "30",
+        "url": "https://cafe.naver.com/banjupang/6307",
+        "board": "세컨건반"
+      },
+      {
+        "s": "예수 안에 소망 있네",
+        "k": "C",
+        "p": "32"
+      },
+      {
+        "s": "예수 예수 (슬픈 마음 있는 자)",
+        "k": "G",
+        "p": "34",
+        "url": "https://cafe.naver.com/banjupang/8567",
+        "board": "세컨건반"
+      },
+      {
+        "s": "예수 이름 높이세",
+        "k": "G",
+        "p": "36",
+        "url": "https://cafe.naver.com/banjupang/7501",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "예수님 그의 희생 기억할 때",
+        "k": "E",
+        "p": "38",
+        "url": "https://cafe.naver.com/banjupang/7961",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "오 신실하신 주 (찬 393)",
+        "k": "D",
+        "p": "40",
+        "url": "https://cafe.naver.com/banjupang/150",
+        "board": "찬송가 · 찬송가반주법 (교재없음)"
+      },
+      {
+        "s": "오 주여 나의 마음이",
+        "k": "G",
+        "p": "41",
+        "url": "https://cafe.naver.com/banjupang/4163",
+        "board": "초급 강의 · 키별연습곡 ( C~E키) 5"
+      },
+      {
+        "s": "오직 예수 다른 이름은 없네",
+        "k": "D",
+        "p": "43",
+        "url": "https://cafe.naver.com/banjupang/6719",
+        "board": "원포인트 · 리얼원포인트 (질문곡 위주)"
+      },
+      {
+        "s": "오직 예수뿐이네",
+        "k": "D",
+        "p": "45",
+        "url": "https://cafe.naver.com/banjupang/5032",
+        "board": "세컨건반"
+      },
+      {
+        "s": "요게벳의 노래",
+        "k": "C",
+        "p": "47",
+        "url": "https://cafe.naver.com/banjupang/5737",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "우리 때문에",
+        "k": "A",
+        "p": "49",
+        "url": "https://cafe.naver.com/banjupang/7496",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "우리 함께 기도해",
+        "k": "E",
+        "p": "51",
+        "url": "https://cafe.naver.com/banjupang/7120",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "우리의 어두운 눈이",
+        "k": "G",
+        "p": "53"
+      },
+      {
+        "s": "우리를 죄에서 구하시려 (찬 259)",
+        "k": "G",
+        "p": "55",
+        "url": "https://cafe.naver.com/banjupang/144",
+        "board": "찬송가 · 찬송가반주법 (교재없음)"
+      },
+      {
+        "s": "우릴 사용하소서",
+        "k": "C",
+        "p": "56",
+        "url": "https://cafe.naver.com/banjupang/5689",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "위대하신 주",
+        "k": "G",
+        "p": "58",
+        "url": "https://cafe.naver.com/banjupang/7755",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "은혜",
+        "k": "C",
+        "p": "60",
+        "url": "https://cafe.naver.com/banjupang/6700",
+        "board": "세컨건반"
+      },
+      {
+        "s": "은혜 아니면",
+        "k": "F",
+        "p": "62"
+      },
+      {
+        "s": "이 땅 위에 오신",
+        "k": "G",
+        "p": "64"
+      },
+      {
+        "s": "이 시간 너의 맘속에",
+        "k": "G",
+        "p": "66"
+      },
+      {
+        "s": "임재",
+        "k": "A",
+        "p": "68",
+        "url": "https://cafe.naver.com/banjupang/8213",
+        "board": "세컨건반"
+      },
+      {
+        "s": "전능하신 나의 주 하나님은",
+        "k": "F",
+        "p": "70",
+        "url": "https://cafe.naver.com/banjupang/2209",
+        "board": "세컨건반"
+      },
+      {
+        "s": "주 예수 나의 산 소망",
+        "k": "C",
+        "p": "72",
+        "url": "https://cafe.naver.com/banjupang/8152",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "주 여호와는 광대하시도다",
+        "k": "A",
+        "p": "74",
+        "url": "https://cafe.naver.com/banjupang/8031",
+        "board": "반주팁 · Intro 악보 (Free)"
+      },
+      {
+        "s": "주 은혜임을",
+        "k": "F",
+        "p": "76",
+        "url": "https://cafe.naver.com/banjupang/2967",
+        "board": "난이도별 · 난이도별 슬로우곡(N2)"
+      },
+      {
+        "s": "주 하나님 독생자 예수 (찬 171)",
+        "k": "Ab",
+        "p": "78"
+      },
+      {
+        "s": "주가 보이신 생명의 길",
+        "k": "G",
+        "p": "79",
+        "url": "https://cafe.naver.com/banjupang/2047",
+        "board": "난이도별 · 난이도별 슬로우곡(N2)"
+      },
+      {
+        "s": "주께 가까이 날 이끄소서",
+        "k": "A",
+        "p": "81"
+      },
+      {
+        "s": "주는 나의 힘이요",
+        "k": "E",
+        "p": "83"
+      },
+      {
+        "s": "주는 평화",
+        "k": "D",
+        "p": "85",
+        "url": "https://cafe.naver.com/banjupang/699",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "주님 고대가",
+        "k": "Eb",
+        "p": "87"
+      },
+      {
+        "s": "주님 내 맘에 오시면",
+        "k": "G",
+        "p": "89"
+      },
+      {
+        "s": "주님 내 곁에 계시네",
+        "k": "G",
+        "p": "91"
+      },
+      {
+        "s": "주님 말씀하시면",
+        "k": "F",
+        "p": "93"
+      },
+      {
+        "s": "주님 사랑해요",
+        "k": "G",
+        "p": "95"
+      },
+      {
+        "s": "주님 손에 맡겨 드리리",
+        "k": "F",
+        "p": "97"
+      },
+      {
+        "s": "주님 큰 영광 받으소서",
+        "k": "G",
+        "p": "99",
+        "url": "https://cafe.naver.com/banjupang/8556",
+        "board": "세컨건반"
+      },
+      {
+        "s": "주님은 산 같아서",
+        "k": "A",
+        "p": "101",
+        "url": "https://cafe.naver.com/banjupang/7777",
+        "board": "원포인트 · 리얼원포인트 (질문곡 위주)"
+      },
+      {
+        "s": "주님의 임재 앞에서",
+        "k": "G",
+        "p": "103",
+        "url": "https://cafe.naver.com/banjupang/6326",
+        "board": "세컨건반"
+      },
+      {
+        "s": "주의 곁에 있을 때",
+        "k": "E",
+        "p": "105"
+      },
+      {
+        "s": "주의 길을 가리",
+        "k": "C",
+        "p": "107"
+      },
+      {
+        "s": "주의 이름 송축하리",
+        "k": "F",
+        "p": "109",
+        "url": "https://cafe.naver.com/banjupang/937",
+        "board": "세컨건반"
+      },
+      {
+        "s": "주의 자비가 내려와",
+        "k": "D",
+        "p": "111",
+        "url": "https://cafe.naver.com/banjupang/4302",
+        "board": "초급 강의 · 키별연습곡 ( C~E키) 5"
+      },
+      {
+        "s": "주 이름 찬양",
+        "k": "A",
+        "p": "113"
+      },
+      {
+        "s": "찬양의 제사 드리며",
+        "k": "D",
+        "p": "115",
+        "url": "https://cafe.naver.com/banjupang/8699",
+        "board": "세컨건반"
+      },
+      {
+        "s": "천년이 두 번 지나도",
+        "k": "G",
+        "p": "117"
+      },
+      {
+        "s": "축복송",
+        "k": "G",
+        "p": "119"
+      },
+      {
+        "s": "충만",
+        "k": "G",
+        "p": "121"
+      },
+      {
+        "s": "크신 내 주님",
+        "k": "A",
+        "p": "123"
+      },
+      {
+        "s": "큰 길을 만드시는 주",
+        "k": "G",
+        "p": "125",
+        "url": "https://cafe.naver.com/banjupang/6404",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "태산을 넘어 험곡에 가도 (찬 445)",
+        "k": "G",
+        "p": "127",
+        "url": "https://cafe.naver.com/banjupang/3272",
+        "board": "찬송가 · 찬송가반주법 (교재없음)"
+      },
+      {
+        "s": "푯대를 향하여",
+        "k": "A",
+        "p": "128",
+        "url": "https://cafe.naver.com/banjupang/7966",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "하늘 소망",
+        "k": "C",
+        "p": "130"
+      },
+      {
+        "s": "하늘 위에 주님밖에",
+        "k": "A",
+        "p": "132"
+      },
+      {
+        "s": "하나님 한 번도 나를",
+        "k": "C",
+        "p": "134",
+        "url": "https://cafe.naver.com/banjupang/8644",
+        "board": "세컨건반"
+      },
+      {
+        "s": "하나님의 부르심",
+        "k": "A",
+        "p": "136",
+        "url": "https://cafe.naver.com/banjupang/7900",
+        "board": "원포인트 · 원포인트 (쉬알찬)"
+      },
+      {
+        "s": "한나의 노래",
+        "k": "G",
+        "p": "138",
+        "url": "https://cafe.naver.com/banjupang/8443",
+        "board": "원포인트 · 원포인트 (어멋진)"
+      },
+      {
+        "s": "할렐루야 살아 계신 주",
+        "k": "D",
+        "p": "140",
+        "url": "https://cafe.naver.com/banjupang/4170",
+        "board": "세컨건반"
+      },
+      {
+        "s": "행복",
+        "k": "C",
+        "p": "142"
+      },
+      {
+        "s": "행복",
+        "k": "D",
+        "p": "144"
+      },
+      {
+        "s": "험한 십자가 능력 있네",
+        "k": "C",
+        "p": "146"
+      }
+    ]
+  }
+];
+
+var SHORT_LABELS = {
+  "basic-set": "초급 코드와 리듬 1·2",
+  "tip-4": "4번 반주팁",
+  "key-5": "5번 키별 연습곡",
+  "n3": "N3 하싫연",
+  "n4": "N4 리듬레시피 2",
+  "n1": "N1 난이도별 빠른곡",
+  "n2": "N2 난이도별 슬로우곡",
+  "hymn-fast": "찬송가 빠른곡",
+  "xmas": "성탄특강",
+  "pop-1": "가요 1권",
+  "pop-2": "가요 2권",
+  "op-1": "원포인트 1집",
+  "op-2": "원포인트 2집",
+  "op-3": "원포인트 3집",
+  "op-4": "원포인트 4집",
+  "op-5": "원포인트 5집",
+  "sec-1": "세컨 1집",
+  "sec-2": "세컨 2집",
+  "sec-3": "세컨 3집"
+};
+
+var currentCat = "all";
+var currentBook = "all";
+var onlyMissing = false;
+var missingToggle = document.getElementById("missingToggle");
+var qEl = document.getElementById("q");
+var clearBtn = document.getElementById("clearBtn");
+var tabsEl = document.getElementById("tabs");
+var subtabsEl = document.getElementById("subtabs");
+var statusBar = document.getElementById("statusBar");
+var searchResults = document.getElementById("searchResults");
+var bookList = document.getElementById("bookList");
+
+var BOOK_COLORS = {
+  "basic-set": "subtab-pink-soft",
+  "tip-4": "subtab-pink-deep",
+  "key-5": "subtab-blue",
+  "n3": "subtab-c1",
+  "n4": "subtab-brown-deep",
+  "n1": "subtab-yellow",
+  "n2": "subtab-sky",
+  "hymn-fast": "subtab-c8",
+  "xmas": "subtab-red",
+  "pop-1": "subtab-c4",
+  "pop-2": "subtab-c4",
+  "op-1": "subtab-green",
+  "op-2": "subtab-green",
+  "op-3": "subtab-orange",
+  "op-4": "subtab-orange",
+  "op-5": "subtab-orange",
+  "sec-1": "subtab-black",
+  "sec-2": "subtab-black",
+  "sec-3": "subtab-black"
+};
+
+function renderSubtabs() {
+  if (currentCat === "all") {
+    subtabsEl.style.display = "none";
+    subtabsEl.innerHTML = "";
+    return;
+  }
+  subtabsEl.style.display = "flex";
+  var catBooks = BOOKS.filter(function(b) {
+    return b.cat === currentCat;
+  });
+  var html = '<button type="button" class="subtab subtab-c0' + (currentBook === "all" ? ' active' : '') + '" data-book="all">전체 (' + catBooks.length + ')</button>';
+  var addedBasicSet = false;
+  var colorIdx = 1;
+  catBooks.forEach(function(b) {
+    if (b.id === "basic-1" || b.id === "basic-2") {
+      if (!addedBasicSet) {
+        addedBasicSet = true;
+        var cls0 = BOOK_COLORS["basic-set"];
+        html += '<button type="button" class="subtab ' + cls0 + (currentBook === "basic-set" ? ' active' : '') + '" data-book="basic-set">초급 코드와 리듬 1·2</button>';
+      }
+      return;
+    }
+    var label = SHORT_LABELS[b.id] || b.title;
+    var cls = BOOK_COLORS[b.id] || ("subtab-c" + colorIdx);
+    colorIdx = (colorIdx % 8) + 1;
+    html += '<button type="button" class="subtab ' + cls + (currentBook === b.id ? ' active' : '') + '" data-book="' + b.id + '">' + esc(label) + '</button>';
+  });
+  subtabsEl.innerHTML = html;
+  Array.prototype.forEach.call(subtabsEl.querySelectorAll(".subtab"), function(st) {
+    st.addEventListener("click", function() {
+      currentBook = st.getAttribute("data-book");
+      renderSubtabs();
+      renderBooks();
+    });
+  });
+}
+
+function esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function highlight(text, q) {
+  if (!q) return esc(text);
+  var idx = text.toLowerCase().indexOf(q.toLowerCase());
+  if (idx === -1) return esc(text);
+  return esc(text.slice(0, idx)) + "<mark>" + esc(text.slice(idx, idx + q.length)) + "</mark>" + esc(text.slice(idx + q.length));
+}
+
+function renderBooks() {
+  var q = qEl.value.trim();
+  clearBtn.style.display = q ? "inline-block" : "none";
+
+  var filteredBooks = BOOKS.filter(function(b) {
+    var catOk = currentCat === "all" || b.cat === currentCat;
+    var bookOk = currentBook === "all" ||
+      (currentBook === "basic-set" ? (b.id === "basic-1" || b.id === "basic-2") : b.id === currentBook);
+    return catOk && bookOk;
+  });
+
+  if (q) {
+    var ql = q.toLowerCase();
+    var hits = [];
+    filteredBooks.forEach(function(b) {
+      b.items.forEach(function(it) {
+        var hay = [it.s, it.k || "", it.n || "", b.title].join(" ").toLowerCase();
+        if (hay.indexOf(ql) !== -1) {
+          hits.push({ book: b, item: it });
+        }
+      });
+    });
+
+    statusBar.textContent = "검색 결과 " + hits.length + "건";
+    bookList.style.display = "none";
+    searchResults.style.display = "flex";
+
+    if (!hits.length) {
+      searchResults.innerHTML = '<div class="empty">일치하는 곡이나 항목이 없어요.<br>다른 키워드(예: 찬송가 장수, 리듬 이름)로 검색해 보세요.</div>';
+      return;
+    }
+
+    searchResults.innerHTML = hits.slice(0, 120).map(function(h) {
+      var subParts = [];
+      if (h.item.k) subParts.push(h.item.k + "키");
+      if (h.item.n) subParts.push(h.item.n);
+      var pageLabel = h.item.p ? (String(h.item.p).indexOf("권") !== -1 ? h.item.p : h.item.p + "쪽") : "";
+      return '<div class="hit" data-book="' + h.book.id + '">' +
+        '<div class="hit-main">' +
+          '<div class="hit-title">' + highlight(h.item.s, q) + '</div>' +
+          (subParts.length ? '<div class="hit-sub">' + highlight(subParts.join(" · "), q) + '</div>' : '') +
+        '</div>' +
+        '<div class="hit-book">' + esc(h.book.title) + (pageLabel ? '<br>' + esc(pageLabel) : '') + (h.item.url ? '<br><a class="lec-link" style="margin-top:4px;" href="' + esc(h.item.url) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()">강의 보기 →</a>' : '') + '</div>' +
+      '</div>';
+    }).join("");
+
+    Array.prototype.forEach.call(searchResults.querySelectorAll(".hit"), function(el) {
+      el.addEventListener("click", function() {
+        var bid = el.getAttribute("data-book");
+        qEl.value = "";
+        renderBooks();
+        var target = document.getElementById("book-" + bid);
+        if (target) {
+          target.classList.add("open");
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    });
+    return;
+  }
+
+  searchResults.style.display = "none";
+  bookList.style.display = "flex";
+  var totalItems = filteredBooks.reduce(function(acc, b) { return acc + b.items.length; }, 0);
+  var linkedCount = filteredBooks.reduce(function(acc, b) { return acc + b.items.filter(function(it) { return !!it.url; }).length; }, 0);
+  var missingCount = totalItems - linkedCount;
+  statusBar.textContent = onlyMissing
+    ? ("영상 미등록 " + missingCount + "개 항목")
+    : ("교재 " + filteredBooks.length + "종 · " + totalItems + "항목 (강의 연결 " + linkedCount + "개)");
+
+  bookList.innerHTML = filteredBooks.map(function(b) {
+    var cm = CAT_META[b.cat];
+    var itemsToShow = onlyMissing ? b.items.filter(function(it) { return !it.url; }) : b.items;
+    if (onlyMissing && !itemsToShow.length) return '';
+    var rows = itemsToShow.map(function(it) {
+      var rightParts = [];
+      if (it.k) rightParts.push(it.k);
+      if (it.p) rightParts.push(String(it.p).indexOf("권") !== -1 ? it.p : it.p + "쪽");
+      var lecHtml = it.url
+        ? '<a class="lec-link" href="' + esc(it.url) + '" target="_blank" rel="noopener">강의 보기 →</a>'
+        : '<span class="lec-none">미등록</span>';
+      return '<div class="toc-row">' +
+        '<div class="toc-left">' +
+          '<div class="toc-name">' + esc(it.s) + '</div>' +
+          (it.n ? '<div class="toc-note">' + esc(it.n) + '</div>' : '') +
+        '</div>' +
+        '<div class="toc-right">' + (rightParts.length ? '<span>' + esc(rightParts.join(" · ")) + '</span>' : '') + lecHtml + '</div>' +
+      '</div>';
+    }).join("");
+
+    var autoOpen = (filteredBooks.length === 1 || currentBook === "basic-set") ? " open" : "";
+    return '<div class="book' + autoOpen + '" id="book-' + b.id + '">' +
+      '<button type="button" class="book-head">' +
+        '<div class="book-meta">' +
+          '<div class="book-badges">' +
+            '<span class="badge ' + cm.cls + '">' + cm.label + '</span>' +
+            '<span class="count-pill">' + b.items.length + '항목</span>' +
+          '</div>' +
+          '<div class="book-title">' + esc(b.title) + '</div>' +
+          '<div class="book-desc">' + esc(b.desc) + '</div>' +
+        '</div>' +
+        '<span class="chev">▾</span>' +
+      '</button>' +
+      '<div class="book-body">' +
+        (b.guide ? '<div class="guide-box">' + esc(b.guide) + '</div>' : '') +
+        '<div class="toc-list">' + rows + '</div>' +
+        '<a class="cafe-btn" href="https://m.cafe.naver.com/ca-fe/web/cafes/27366181/articles/' + b.articleId + '" target="_blank" rel="noopener">카페에서 교재 안내·상세 보기 →</a>' +
+      '</div>' +
+    '</div>';
+  }).join("");
+
+  Array.prototype.forEach.call(bookList.querySelectorAll(".book-head"), function(btn) {
+    btn.addEventListener("click", function() {
+      btn.parentElement.classList.toggle("open");
+    });
+  });
+}
+
+Array.prototype.forEach.call(tabsEl.querySelectorAll(".tab"), function(t) {
+  t.addEventListener("click", function() {
+    Array.prototype.forEach.call(tabsEl.querySelectorAll(".tab"), function(x) { x.classList.remove("active"); });
+    t.classList.add("active");
+    currentCat = t.getAttribute("data-cat");
+    currentBook = "all";
+    renderSubtabs();
+    renderBooks();
+  });
+});
+
+missingToggle.addEventListener("click", function() {
+  onlyMissing = !onlyMissing;
+  missingToggle.classList.toggle("active", onlyMissing);
+  renderBooks();
+});
+qEl.addEventListener("input", renderBooks);
+clearBtn.addEventListener("click", function() {
+  qEl.value = "";
+  renderBooks();
+  qEl.focus();
+});
+
+renderSubtabs();
+renderBooks();
+</script>
+</body>
+</html>
