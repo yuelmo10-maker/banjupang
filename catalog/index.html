@@ -6,29 +6,33 @@
 <title>지쌤 반주팡팡 전체 강의 목차</title>
 <style>
   :root {
-    --bg: #FAF7F2;
+    --bg: #F6F1EC;
     --surface: #FFFFFF;
-    --surface-2: #F2ECE3;
-    --text: #221D1A;
-    --muted: #766B63;
-    --border: #E7DFD4;
-    --accent: #C75D2C;
-    --accent-soft: #FCECE4;
-    --chip-bg: #EFE9E0;
-    --shadow: 0 2px 10px rgba(34,29,26,0.05);
+    --surface-2: #EFE6DD;
+    --espresso: #2B1911;
+    --espresso-2: #4A2C1D;
+    --text: #1F140E;
+    --muted: #6B5549;
+    --border: #DFD2C5;
+    --accent: #2B1911;
+    --accent-soft: #EFE4D8;
+    --chip-bg: #FFFFFF;
+    --shadow: 0 2px 10px rgba(43,25,17,0.08);
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #151210;
-      --surface: #1F1B18;
-      --surface-2: #2A2420;
-      --text: #F4EFE9;
-      --muted: #A79C93;
-      --border: #332C27;
-      --accent: #E88254;
-      --accent-soft: #382319;
-      --chip-bg: #29231F;
-      --shadow: 0 2px 10px rgba(0,0,0,0.3);
+      --bg: #140D09;
+      --surface: #1F1510;
+      --surface-2: #2B1D16;
+      --espresso: #22130D;
+      --espresso-2: #3A2217;
+      --text: #F6EFE9;
+      --muted: #B8A396;
+      --border: #3D2B22;
+      --accent: #C88A55;
+      --accent-soft: #332117;
+      --chip-bg: #1F1510;
+      --shadow: 0 2px 12px rgba(0,0,0,0.4);
     }
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -41,11 +45,11 @@
     padding-bottom: calc(28px + env(safe-area-inset-bottom));
   }
   .wrap { max-width: 900px; margin: 0 auto; padding: 0 16px; }
-  header { padding: 20px 0 12px; }
+  header { margin: 12px 0 4px; padding: 18px 18px 16px; border-radius: 16px; background: linear-gradient(135deg, #24140D 0%, #4A2C1D 100%); color: #FFFFFF; box-shadow: 0 4px 14px rgba(36,20,13,0.22); }
   .title-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   h1 { margin: 0; font-family: Jua, Pretendard, sans-serif; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
-  .badge { flex-shrink: 0; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; padding: 5px 11px; border-radius: 999px; }
-  .sub { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
+  .badge { flex-shrink: 0; background: rgba(212,168,106,0.22); color: #F5D7A4; border: 1px solid rgba(212,168,106,0.45); font-weight: 700; font-size: 13px; padding: 5px 11px; border-radius: 999px; }
+  .sub { margin: 6px 0 0; font-size: 13px; color: rgba(255,255,255,0.84); }
   .sticky-bar { position: sticky; top: 0; z-index: 20; background: var(--bg); padding: 10px 0; border-bottom: 1px solid var(--border); }
   .search-box { position: relative; display: flex; align-items: center; }
   .search-box input {
@@ -64,15 +68,15 @@
   .chips { display: flex; gap: 7px; overflow-x: auto; padding-top: 10px; scrollbar-width: none; min-width: 0; }
   .chips::-webkit-scrollbar { display: none; }
   .chip {
-    flex-shrink: 0; border: 0; background: var(--chip-bg); color: var(--text);
+    flex-shrink: 0; border: 1px solid var(--border); background: var(--chip-bg); color: var(--text);
     padding: 7px 13px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer;
   }
-  .chip.active { background: var(--accent); color: #fff; }
+  .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
   .chip span { opacity: 0.78; font-weight: 500; margin-left: 3px; }
   .status-line { margin: 12px 0 8px; font-size: 13px; color: var(--muted); }
   .board { margin-bottom: 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); }
-  .board-head { padding: 12px 15px; background: var(--surface-2); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; font-weight: 700; font-size: 15px; }
-  .board-count { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .board-head { padding: 12px 15px; background: var(--espresso); color: #FFFFFF; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; font-weight: 700; font-size: 15px; }
+  .board-count { font-size: 12px; color: #E6CFAF; font-weight: 600; }
   .list { list-style: none; margin: 0; padding: 0; }
   .item { border-bottom: 1px solid var(--border); }
   .item:last-child { border-bottom: 0; }
