@@ -58,25 +58,22 @@
     color: #e6d9c8;
   }
   .hero-links {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    display: flex;
+    flex-wrap: wrap;
     gap: 8px;
     margin-top: 14px;
   }
   .hero-link {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    justify-content: center;
-    gap: 5px;
-    padding: 11px 8px;
-    border-radius: 12px;
-    font-size: 13px;
+    gap: 6px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 13.5px;
     font-weight: 800;
-    text-align: center;
     background: rgba(255, 250, 243, 0.14);
     border: 1px solid rgba(255, 250, 243, 0.22);
     color: #ffffff;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
     border: 1px solid rgba(243, 210, 155, 0.35);
     color: #fffaf3;
     font-size: 13px;
@@ -564,10 +561,9 @@
   <h1>📚 반주팡팡 교재 목차 검색</h1>
   <p>곡명·찬송가 장수·키·주법으로 어느 교재 몇 쪽인지 바로 찾아보세요.</p>
   <div class="hero-links">
-    <a class="hero-link" href="https://m.cafe.naver.com/ca-fe/web/cafes/27366181/articles/8752" target="_blank" rel="noopener">📢 교재 신청 안내</a>
-    <a class="hero-link primary" href="https://naver.me/xKyA9Q86" target="_blank" rel="noopener">🛒 다누림 클래스 전용 주문</a>
+    <a class="hero-link primary" href="https://m.cafe.naver.com/ca-fe/web/cafes/27366181/articles/8752" target="_blank" rel="noopener">📢 교재 신청 안내 (다누림 클래스 전용) →</a>
   </div>
-  <p style="margin-top:8px; font-size:12px; color:#fde68a;">※ 교재는 다누림 클래스 회원만 구입하실 수 있습니다.</p>
+  <p style="margin-top:8px; font-size:12.5px; color:#fde68a;">🔒 수강생(다누림 클래스)만 구입할 수 있습니다.</p>
 </div>
 
 <div class="search-wrap">
@@ -7058,7 +7054,7 @@ function renderBooks() {
       '<div class="book-body">' +
         (b.guide ? '<div class="guide-box">' + esc(b.guide) + '</div>' : '') +
         '<div class="toc-list">' + rows + '</div>' +
-        '<a class="cafe-btn" href="https://naver.me/xKyA9Q86" target="_blank" rel="noopener">🛒 교재 주문하기 (다누림 클래스 전용) →</a>' +
+        '<a class="cafe-btn" href="https://m.cafe.naver.com/ca-fe/web/cafes/27366181/articles/8752" target="_blank" rel="noopener">🔒 교재 신청하기 (다누림 클래스 전용) →</a>' +
       '</div>' +
     '</div>';
   }).join("");
