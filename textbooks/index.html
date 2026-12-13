@@ -6975,6 +6975,27 @@ function renderBooks() {
 
   bookList.innerHTML = filteredBooks.map(function(b) {
     var cm = CAT_META[b.cat];
+    var itemsToShow = onlyMissing ? b.items.filter(function(it) { return !it.group && !it.url; }) : b.items;
+    if (onlyMissing && !itemsToShow.length) return '';
+    var rows = itemsToShow.map(function(it) {
+      if (it.group) {
+        var gp = it.p ? (String(it.p).indexOf("권") !== -1 ? it.p : it.p + "쪽") : "";
+        return '<div class="toc-group"><span>' + esc(it.s) + '</span>' + (gp ? '<span class="toc-group-page">' + esc(gp) + '</span>' : '') + '</div>';
+      }
+      var rightParts = [];
+      if (it.k) rightParts.push(it.k);
+      if (it.p) rightParts.push(String(it.p).indexOf("권") !== -1 ? it.p : it.p + "쪽");
+      var lecHtml = it.url
+        ? '<a class="lec-link" href="' + esc(it.url) + '" target="_blank" rel="noopener">강의 보기 →</a>'
+        : '<span class="lec-none">미등록</span>';
+      return '<div class="toc-row' + (it.sub ? ' sub-item' : '') + '">' +
+        '<div class="toc-left">' +
+          '<div class="toc-name">' + esc(it.s) + '</div>' +
+          (it.n ? '<div class="toc-note">' + esc(it.n) + '</div>' : '') +
+        '</div>' +
+        '<div class="toc-right">' + (rightParts.length ? '<span>' + esc(rightParts.join(" · ")) + '</span>' : '') + lecHtml + '</div>' +
+      '</div>';
+    }).join("");
     var autoOpen = (filteredBooks.length === 1 || currentBook === "basic-set") ? " open" : "";
     var footerBtn = '';
     if (b.cat === "basic") {
