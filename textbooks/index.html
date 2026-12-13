@@ -6973,73 +6973,18 @@ function renderBooks() {
     ? ("영상 미등록 " + missingCount + "개 항목")
     : ("교재 " + filteredBooks.length + "종 · " + totalItems + "항목 (강의 연결 " + linkedCount + "개)");
 
-  var shownGuide = { basic: false, op: false, sec: false };
   bookList.innerHTML = filteredBooks.map(function(b) {
     var cm = CAT_META[b.cat];
-    var guideBannerHtml = '';
-    if (!onlyMissing) {
-      if (b.cat === "basic" && !shownGuide.basic) {
-        shownGuide.basic = true;
-        guideBannerHtml = '<a class="cat-guide-banner guide-basic" href="https://m.cafe.naver.com/ca-fe/web/cafes/27366181/articles/8733" target="_blank" rel="noopener">' +
-          '<div class="cat-guide-left">' +
-            '<span class="cat-guide-icon">🌱</span>' +
-            '<div class="cat-guide-text">' +
-              '<div class="cat-guide-title">초급 & 기본기 편 교재 선택 안내</div>' +
-              '<div class="cat-guide-desc">내게 맞는 기본기 교재·커리큘럼 추천 순서 보기</div>' +
-            '</div>' +
-          '</div>' +
-          '<div class="cat-guide-arrow">안내 보기 →</div>' +
-        '</a>';
-      } else if (b.id.indexOf("op-") === 0 && !shownGuide.op) {
-        shownGuide.op = true;
-        guideBannerHtml = '<a class="cat-guide-banner guide-op" href="https://m.cafe.naver.com/ca-fe/web/cafes/27366181/articles/8738" target="_blank" rel="noopener">' +
-          '<div class="cat-guide-left">' +
-            '<span class="cat-guide-icon">🍽️</span>' +
-            '<div class="cat-guide-text">' +
-              '<div class="cat-guide-title">원포인트 교재, 이 곡부터 연습하세요</div>' +
-              '<div class="cat-guide-desc">쉬알찬(쉬운데 알찬) 추천 곡부터 차근차근 시작하기</div>' +
-            '</div>' +
-          '</div>' +
-          '<div class="cat-guide-arrow">활용법 보기 →</div>' +
-        '</a>';
-      } else if (b.id.indexOf("sec-") === 0 && !shownGuide.sec) {
-        shownGuide.sec = true;
-        guideBannerHtml = '<a class="cat-guide-banner guide-sec" href="https://m.cafe.naver.com/ca-fe/web/cafes/27366181/articles/8741" target="_blank" rel="noopener">' +
-          '<div class="cat-guide-left">' +
-            '<span class="cat-guide-icon">🎹</span>' +
-            '<div class="cat-guide-text">' +
-              '<div class="cat-guide-title">세컨건반 하이브리드 활용법</div>' +
-              '<div class="cat-guide-desc">메인 ↔ 세컨 건반 역할 바꾸기 실전 노하우</div>' +
-            '</div>' +
-          '</div>' +
-          '<div class="cat-guide-arrow">활용법 보기 →</div>' +
-        '</a>';
-      }
-    }
-    var itemsToShow = onlyMissing ? b.items.filter(function(it) { return !it.group && !it.url; }) : b.items;
-    if (onlyMissing && !itemsToShow.length) return '';
-    var rows = itemsToShow.map(function(it) {
-      if (it.group) {
-        var gp = it.p ? (String(it.p).indexOf("권") !== -1 ? it.p : it.p + "쪽") : "";
-        return '<div class="toc-group"><span>' + esc(it.s) + '</span>' + (gp ? '<span class="toc-group-page">' + esc(gp) + '</span>' : '') + '</div>';
-      }
-      var rightParts = [];
-      if (it.k) rightParts.push(it.k);
-      if (it.p) rightParts.push(String(it.p).indexOf("권") !== -1 ? it.p : it.p + "쪽");
-      var lecHtml = it.url
-        ? '<a class="lec-link" href="' + esc(it.url) + '" target="_blank" rel="noopener">강의 보기 →</a>'
-        : '<span class="lec-none">미등록</span>';
-      return '<div class="toc-row' + (it.sub ? ' sub-item' : '') + '">' +
-        '<div class="toc-left">' +
-          '<div class="toc-name">' + esc(it.s) + '</div>' +
-          (it.n ? '<div class="toc-note">' + esc(it.n) + '</div>' : '') +
-        '</div>' +
-        '<div class="toc-right">' + (rightParts.length ? '<span>' + esc(rightParts.join(" · ")) + '</span>' : '') + lecHtml + '</div>' +
-      '</div>';
-    }).join("");
-
     var autoOpen = (filteredBooks.length === 1 || currentBook === "basic-set") ? " open" : "";
-    return guideBannerHtml + '<div class="book' + autoOpen + '" id="book-' + b.id + '">' +
+    var footerBtn = '';
+    if (b.cat === "basic") {
+      footerBtn = '<a class="cafe-btn" href="https://m.cafe.naver.com/ca-fe/web/cafes/27366181/articles/8733" target="_blank" rel="noopener">🌱 초급 & 기본기 편 교재 안내 보기 →</a>';
+    } else if (b.id.indexOf("op-") === 0) {
+      footerBtn = '<a class="cafe-btn" href="https://m.cafe.naver.com/ca-fe/web/cafes/27366181/articles/8738" target="_blank" rel="noopener">🍽️ 원포인트 교재, 이 곡부터 연습하세요 →</a>';
+    } else if (b.id.indexOf("sec-") === 0) {
+      footerBtn = '<a class="cafe-btn" href="https://m.cafe.naver.com/ca-fe/web/cafes/27366181/articles/8741" target="_blank" rel="noopener">🎹 세컨-메인 하이브리드 활용법 →</a>';
+    }
+    return '<div class="book' + autoOpen + '" id="book-' + b.id + '">' +
       '<button type="button" class="book-head">' +
         '<div class="book-meta">' +
           '<div class="book-badges">' +
@@ -7054,7 +6999,7 @@ function renderBooks() {
       '<div class="book-body">' +
         (b.guide ? '<div class="guide-box">' + esc(b.guide) + '</div>' : '') +
         '<div class="toc-list">' + rows + '</div>' +
-        '<div class="cafe-btn" style="cursor:default;">🔒 수강생(다누림 클래스)만 구입할 수 있습니다.</div>' +
+        footerBtn +
       '</div>' +
     '</div>';
   }).join("");
