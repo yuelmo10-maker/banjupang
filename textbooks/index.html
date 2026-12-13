@@ -58,19 +58,17 @@
     color: #e6d9c8;
   }
   .hero-links {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    display: flex;
+    flex-wrap: wrap;
     gap: 8px;
     margin-top: 14px;
   }
   .hero-link {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    justify-content: center;
-    gap: 4px;
-    padding: 9px 8px;
-    border-radius: 12px;
-    white-space: nowrap;
+    gap: 6px;
+    padding: 9px 16px;
+    border-radius: 999px;
     background: rgba(255, 250, 243, 0.14);
     border: 1px solid rgba(243, 210, 155, 0.35);
     color: #fffaf3;
@@ -484,6 +482,72 @@
     flex-shrink: 0;
   }
 
+  .cat-guide-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 13px 16px;
+    margin-bottom: 12px;
+    text-decoration: none;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    transition: transform 0.1s ease;
+  }
+  .cat-guide-banner:active {
+    transform: scale(0.98);
+  }
+  .cat-guide-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .cat-guide-icon {
+    font-size: 20px;
+    line-height: 1;
+  }
+  .cat-guide-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .cat-guide-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.3px;
+  }
+  .cat-guide-desc {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .cat-guide-arrow {
+    font-size: 13px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .cat-guide-banner.guide-basic {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+  }
+  .cat-guide-banner.guide-basic .cat-guide-title { color: #166534; }
+  .cat-guide-banner.guide-basic .cat-guide-arrow { color: #16a34a; }
+
+  .cat-guide-banner.guide-op {
+    background: #fff7ed;
+    border-color: #fed7aa;
+  }
+  .cat-guide-banner.guide-op .cat-guide-title { color: #9a3412; }
+  .cat-guide-banner.guide-op .cat-guide-arrow { color: #ea580c; }
+
+  .cat-guide-banner.guide-sec {
+    background: #f0f9ff;
+    border-color: #bae6fd;
+  }
+  .cat-guide-banner.guide-sec .cat-guide-title { color: #075985; }
+  .cat-guide-banner.guide-sec .cat-guide-arrow { color: #0284c7; }
 </style>
 </head>
 <body>
@@ -493,10 +557,7 @@
   <h1>📚 반주팡팡 교재 목차 검색</h1>
   <p>곡명·찬송가 장수·키·주법으로 어느 교재 몇 쪽인지 바로 찾아보세요.</p>
   <div class="hero-links">
-    <a class="hero-link primary" href="https://m.cafe.naver.com/ca-fe/web/cafes/27366181/articles/8752" target="_blank" rel="noopener">📢 교재 신청 (설명·폼)</a>
-    <a class="hero-link" href="https://m.cafe.naver.com/ca-fe/web/cafes/27366181/articles/8733" target="_blank" rel="noopener">🌱 초급·기본기 안내</a>
-    <a class="hero-link" href="https://m.cafe.naver.com/ca-fe/web/cafes/27366181/articles/8738" target="_blank" rel="noopener">🍽️ 원포인트 활용</a>
-    <a class="hero-link" href="https://m.cafe.naver.com/ca-fe/web/cafes/27366181/articles/8741" target="_blank" rel="noopener">🎹 세컨-메인 하이브리드</a>
+    <a class="hero-link primary" href="https://m.cafe.naver.com/ca-fe/web/cafes/27366181/articles/8752" target="_blank" rel="noopener">📢 교재 신청 안내 (설명·폼) →</a>
   </div>
 </div>
 
@@ -6904,8 +6965,49 @@ function renderBooks() {
     ? ("영상 미등록 " + missingCount + "개 항목")
     : ("교재 " + filteredBooks.length + "종 · " + totalItems + "항목 (강의 연결 " + linkedCount + "개)");
 
+  var shownGuide = { basic: false, op: false, sec: false };
   bookList.innerHTML = filteredBooks.map(function(b) {
     var cm = CAT_META[b.cat];
+    var guideBannerHtml = '';
+    if (!onlyMissing) {
+      if (b.cat === "basic" && !shownGuide.basic) {
+        shownGuide.basic = true;
+        guideBannerHtml = '<a class="cat-guide-banner guide-basic" href="https://m.cafe.naver.com/ca-fe/web/cafes/27366181/articles/8733" target="_blank" rel="noopener">' +
+          '<div class="cat-guide-left">' +
+            '<span class="cat-guide-icon">🌱</span>' +
+            '<div class="cat-guide-text">' +
+              '<div class="cat-guide-title">초급 & 기본기 편 교재 선택 안내</div>' +
+              '<div class="cat-guide-desc">내게 맞는 기본기 교재·커리큘럼 추천 순서 보기</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="cat-guide-arrow">안내 보기 →</div>' +
+        '</a>';
+      } else if (b.id.indexOf("op-") === 0 && !shownGuide.op) {
+        shownGuide.op = true;
+        guideBannerHtml = '<a class="cat-guide-banner guide-op" href="https://m.cafe.naver.com/ca-fe/web/cafes/27366181/articles/8738" target="_blank" rel="noopener">' +
+          '<div class="cat-guide-left">' +
+            '<span class="cat-guide-icon">🍽️</span>' +
+            '<div class="cat-guide-text">' +
+              '<div class="cat-guide-title">원포인트 교재, 이 곡부터 연습하세요</div>' +
+              '<div class="cat-guide-desc">쉬알찬(쉬운데 알찬) 추천 곡부터 차근차근 시작하기</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="cat-guide-arrow">활용법 보기 →</div>' +
+        '</a>';
+      } else if (b.id.indexOf("sec-") === 0 && !shownGuide.sec) {
+        shownGuide.sec = true;
+        guideBannerHtml = '<a class="cat-guide-banner guide-sec" href="https://m.cafe.naver.com/ca-fe/web/cafes/27366181/articles/8741" target="_blank" rel="noopener">' +
+          '<div class="cat-guide-left">' +
+            '<span class="cat-guide-icon">🎹</span>' +
+            '<div class="cat-guide-text">' +
+              '<div class="cat-guide-title">세컨건반 하이브리드 활용법</div>' +
+              '<div class="cat-guide-desc">메인 ↔ 세컨 건반 역할 바꾸기 실전 노하우</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="cat-guide-arrow">활용법 보기 →</div>' +
+        '</a>';
+      }
+    }
     var itemsToShow = onlyMissing ? b.items.filter(function(it) { return !it.group && !it.url; }) : b.items;
     if (onlyMissing && !itemsToShow.length) return '';
     var rows = itemsToShow.map(function(it) {
@@ -6929,7 +7031,7 @@ function renderBooks() {
     }).join("");
 
     var autoOpen = (filteredBooks.length === 1 || currentBook === "basic-set") ? " open" : "";
-    return '<div class="book' + autoOpen + '" id="book-' + b.id + '">' +
+    return guideBannerHtml + '<div class="book' + autoOpen + '" id="book-' + b.id + '">' +
       '<button type="button" class="book-head">' +
         '<div class="book-meta">' +
           '<div class="book-badges">' +
