@@ -58,18 +58,25 @@
     color: #e6d9c8;
   }
   .hero-links {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: 8px;
     margin-top: 14px;
   }
   .hero-link {
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    gap: 6px;
-    padding: 9px 16px;
-    border-radius: 999px;
+    justify-content: center;
+    gap: 5px;
+    padding: 11px 8px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 800;
+    text-align: center;
     background: rgba(255, 250, 243, 0.14);
+    border: 1px solid rgba(255, 250, 243, 0.22);
+    color: #ffffff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
     border: 1px solid rgba(243, 210, 155, 0.35);
     color: #fffaf3;
     font-size: 13px;
@@ -557,7 +564,8 @@
   <h1>📚 반주팡팡 교재 목차 검색</h1>
   <p>곡명·찬송가 장수·키·주법으로 어느 교재 몇 쪽인지 바로 찾아보세요.</p>
   <div class="hero-links">
-    <a class="hero-link primary" href="https://m.cafe.naver.com/ca-fe/web/cafes/27366181/articles/8752" target="_blank" rel="noopener">📢 교재 신청 안내 (설명·폼) →</a>
+    <a class="hero-link" href="https://m.cafe.naver.com/ca-fe/web/cafes/27366181/articles/8752" target="_blank" rel="noopener">📢 교재 신청 안내</a>
+    <a class="hero-link primary" href="https://naver.me/xKyA9Q86" target="_blank" rel="noopener">🛒 바로 주문하기 (다누림)</a>
   </div>
 </div>
 
