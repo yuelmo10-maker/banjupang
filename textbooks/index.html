@@ -586,7 +586,7 @@
 </div>
 
 <div class="container">
-  <div class="filter-row"><div class="status-bar" id="statusBar"></div><button type="button" class="missing-toggle" id="missingToggle">영상 미등록만 보기</button></div>
+  <div class="filter-row"><div class="status-bar" id="statusBar"></div></div>
   <div class="search-results" id="searchResults" style="display:none;"></div>
   <div class="book-list" id="bookList"></div>
   <div class="notice-card">
@@ -595,6 +595,9 @@
     • <strong>슬로우·빠른곡 1·2권</strong>은 현재 리뉴얼 중입니다.<br>
     • <strong>찬송가 느린곡</strong> 교재는 새로 제작 예정입니다.<br>
     • 카페 공지에서 교재 설명 영상을 시청하신 후 신청 폼을 열면 교재별 금액을 확인하실 수 있어요.
+  </div>
+  <div style="margin-top: 12px; display: flex; justify-content: flex-end;">
+    <button type="button" class="missing-toggle" id="missingToggle">영상 미등록만 보기</button>
   </div>
 </div>
 
@@ -7081,6 +7084,7 @@ missingToggle.addEventListener("click", function() {
   onlyMissing = !onlyMissing;
   missingToggle.classList.toggle("active", onlyMissing);
   renderBooks();
+  if (onlyMissing) window.scrollTo({ top: 0, behavior: "smooth" });
 });
 qEl.addEventListener("input", renderBooks);
 clearBtn.addEventListener("click", function() {
