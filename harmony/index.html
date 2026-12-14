@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#381420">
+<title>화성학 &amp; 텐션 전체 강의 · 반주팡팡</title>
+<meta name="description" content="다이아토닉코드부터 리하모니, 모드·코드스케일, 대리코드, N4 텐션 실전까지 반주팡팡 화성학·텐션 강의 34개를 배우는 순서대로 한눈에 보세요.">
+<style>
+  :root{
+    --bg:#F8F1F2;
+    --card:#FFFFFF;
+    --ink:#2A141C;
+    --muted:#7A5F66;
+    --line:#EADADF;
+    --wine:#381420;
+    --wine-2:#4E1C2D;
+    --wine-3:#7A243C;
+    --gold:#F5DFA0;
+    --gold-deep:#C9A45C;
+    --false:#FFFFFF;
+    --rose:#FDF4F6;
+    --rose-2:#F9EBEF;
+    --rose-line:#E0B4C2;
+    --rose-ink:#6E1B33;
+    --shadow:0 1px 3px rgba(56,20,32,.06);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
+    font-size:16px;line-height:1.55;padding-bottom:24px;
+  }
+  .hero{background:linear-gradient(150deg,#2B0F19 0%,#381420 48%,#4E1C2D 100%);color:#FDF4F6;padding:16px 16px 14px}
+  .hero-inner{max-width:820px;margin:0 auto}
+  .hero-badge{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.02em;color:var(--gold);border:1px solid rgba(245,223,160,.45);border-radius:999px;padding:3px 10px;margin-bottom:8px}
+  .hero h1{margin:0 0 5px;font-size:22px;line-height:1.28;font-weight:800;letter-spacing:-.02em}
+  .hero-sub{margin:0;font-size:14px;color:#EDD6DC;line-height:1.55}
+  .hero-stat{margin:8px 0 0;font-size:12.5px;font-weight:800;color:var(--gold);line-height:1.5}
+  .sticky{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0 8px}
+  .sticky-inner{max-width:820px;margin:0 auto;padding:0 14px}
+  .search-box{display:flex;align-items:center;background:#fff;border:2px solid #DCC4CB;border-radius:14px;padding:0 10px}
+  .search-box:focus-within{border-color:var(--wine-3)}
+  .search-icon{font-size:16px;flex:0 0 auto;margin-right:6px}
+  #q{flex:1 1 auto;min-width:0;border:none;outline:none;background:transparent;font-size:16px;padding:12px 2px;color:var(--ink);font-family:inherit}
+  #q::-webkit-search-cancel-button{-webkit-appearance:none}
+  #clearBtn{display:none;flex:0 0 auto;border:none;background:#F1DDE3;color:var(--wine);width:28px;height:28px;border-radius:50%;font-size:14px;font-weight:800;cursor:pointer;line-height:1}
+  #clearBtn.show{display:block}
+  .pillbox{position:relative}
+  .pills{display:flex;gap:7px;overflow-x:auto;overflow-y:hidden;padding:9px 2px 5px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;overscroll-behavior-x:contain}
+  .pills::-webkit-scrollbar{display:none}
+  .pill{flex:0 0 auto;min-height:42px;display:inline-flex;align-items:center;border:1.5px solid #E2C9D0;background:#fff;color:#5C3644;border-radius:999px;padding:9px 14px;font-size:14px;font-weight:800;cursor:pointer;white-space:nowrap;font-family:inherit;letter-spacing:-.02em;scroll-snap-align:start}
+  .pill.active{background:var(--wine-3);border-color:var(--wine-3);color:#FFF6F8}
+  .pillbox::after{content:"";position:absolute;top:0;right:-14px;bottom:0;width:30px;pointer-events:none;background:linear-gradient(90deg,rgba(248,241,242,0),var(--bg) 78%);transition:opacity .18s;border-radius:0 6px 6px 0}
+  .pillbox.at-end::after{opacity:0}
+  main{max-width:820px;margin:0 auto;padding:14px 14px 0}
+  .summary{font-size:13.5px;color:var(--muted);margin:0 2px 12px;font-weight:700;line-height:1.5}
+  .summary b{color:var(--wine-3)}
+  .board{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:14px;overflow:hidden;box-shadow:var(--shadow)}
+  .board-head{display:flex;gap:11px;align-items:center;padding:13px 15px;background:linear-gradient(135deg,#381420,#4E1C2D);color:#FDF4F6}
+  .board-num{flex:0 0 auto;min-width:36px;height:36px;padding:0 7px;border-radius:10px;background:rgba(245,223,160,.16);border:1px solid rgba(245,223,160,.42);display:inline-flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:var(--gold)}
+  .board-head h2{margin:0;font-size:17px;line-height:1.35;font-weight:800;letter-spacing:-.01em;color:#FFF8F3}
+  .board-meta{margin:4px 0 0;font-size:12.5px;font-weight:700;color:#E3C3CC}
+  .sec{padding:13px 14px 9px}
+  .item{padding:12px;border:1px solid #EFE1E5;border-radius:13px;background:#fff;margin-bottom:9px}
+  .item:last-child{margin-bottom:4px}
+  .it-top{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}
+  .ord{flex:0 0 auto;min-width:27px;height:24px;padding:0 6px;border-radius:8px;background:#FBF0D6;border:1px solid #EBCF92;color:#7A4A12;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;line-height:1;margin-top:2px}
+  .it-title{margin:0;font-size:16px;font-weight:800;color:#2A141C;line-height:1.45;flex:1 1 auto;letter-spacing:-.01em}
+  .cno{flex:0 0 auto;font-size:11.5px;font-weight:700;color:#B79AA3;padding-top:4px;letter-spacing:-.01em}
+  .links{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:3px;padding:4px 10px;border-radius:8px;background:var(--rose-2);border:1px solid var(--rose-line);color:var(--rose-ink);font-size:12.5px;font-weight:800;line-height:1.4;text-decoration:none;font-family:inherit;white-space:nowrap;letter-spacing:-.01em}
+  .btn:hover{background:#F4DEE5}
+  .btn:active{transform:translateY(1px)}
+  .foot{margin:10px 0 2px;font-size:13px;color:#755C64;background:var(--rose);border-radius:10px;padding:9px 11px;line-height:1.65}
+  .empty{max-width:820px;margin:0 auto;padding:34px 18px;text-align:center;color:var(--muted)}
+  .empty b{display:block;font-size:16px;color:var(--wine-3);margin-bottom:8px}
+  .empty span{font-size:14px}
+  footer{max-width:820px;margin:0 auto;padding:22px 16px 34px;text-align:center;color:#755C64;font-size:13px;line-height:1.7}
+  footer .made{font-weight:800;color:var(--wine-2);font-size:14px}
+  .other-links{display:flex;flex-direction:column;gap:9px;margin:16px auto 0;max-width:430px;text-align:left}
+  .other{display:block;padding:12px 14px;border-radius:12px;background:#fff;border:1px solid var(--line);color:var(--wine-2);font-weight:800;font-size:14.5px;text-decoration:none}
+  .other span{display:block;font-weight:600;font-size:12.5px;color:#7D636A;margin-top:3px}
+  #toTop{position:fixed;right:14px;bottom:18px;width:48px;height:48px;border:none;border-radius:50%;background:#4E1C2D;color:#fff;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(56,20,32,.3);opacity:0;pointer-events:none;transition:opacity .2s;font-family:inherit}
+  #toTop.show{opacity:1;pointer-events:auto}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">반주팡팡 · 지쌤반주법</div>
+    <h1>🔢 화성학 &amp; 텐션 전체 강의</h1>
+    <p class="hero-sub">기초 이론부터 N4 텐션 실전까지 34강 순서대로</p>
+    <p class="hero-stat" id="heroStat">…</p>
+  </div>
+</header>
+
+<div class="sticky">
+  <div class="sticky-inner">
+    <div class="search-box">
+      <span class="search-icon" aria-hidden="true">🔍</span>
+      <input id="q" type="search" autocomplete="off" placeholder="강의명·코드·스케일 검색 (예: 도리안, 세컨더리, 텐션)">
+      <button id="clearBtn" type="button" aria-label="검색어 지우기">✕</button>
+    </div>
+    <div class="pillbox">
+      <div class="pills" id="pills" role="tablist" aria-label="학습 단계"></div>
+    </div>
+  </div>
+</div>
+
+<main>
+  <p class="summary" id="summary"></p>
+  <div id="app"></div>
+  <div class="empty" id="empty" hidden>
+    <b>검색 결과가 없습니다</b>
+    <span>다른 말로 찾아보세요. 예: 도리안, 리디안, 세컨더리, 대리코드, 텐션</span>
+  </div>
+</main>
+
+<footer>
+  <div class="made">지쌤반주법 · 반주팡팡</div>
+  <div>강의를 누르면 네이버 카페 반주팡팡의 해당 글이 새 창으로 열립니다.</div>
+  <div class="other-links">
+    <a class="other" href="../rhythm/" target="_blank" rel="noopener">🎹 빠르기·장르별 모음집<span>리듬 강의 &amp; 추천 곡연습</span></a>
+    <a class="other" href="../textbooks/" target="_blank" rel="noopener">📚 교재에서 강의 바로 연결<span>교재 페이지별 강의 찾기</span></a>
+    <a class="other" href="../catalog/" target="_blank" rel="noopener">🗂 1,027강 전체 강의 찾기<span>게시판별 전체 목차</span></a>
+  </div>
+  <div style="margin-top:16px">업데이트 2026.12.14</div>
+</footer>
+
+<button id="toTop" type="button" aria-label="맨 위로">↑</button>
+
+<script>
+(function(){
+  "use strict";
+  var STAGES = [
+    {id:"s1", num:"1", title:"1단계 · 코드와 진행의 기초", short:"1단계 · 기초 (6)", items:[
+      {n:1, c:"561", t:"다이아토닉코드 (일명 가족코드)"},
+      {n:2, c:"562", t:"트라이톤 (3온음)"},
+      {n:3, c:"563", t:"코드진행 (코드가 가고싶어하는 방향)"},
+      {n:4, c:"566", t:"다이아토닉 코드 진행만으로 리하모니 해보기 '작은별'"},
+      {n:5, c:"567", t:"1-6-2-5-1 진행으로 만들기 (예제곡: 구주예수의지함이)"},
+      {n:6, c:"576", t:"코드 분석 표기 방법"}
+    ]},
+    {id:"s2", num:"2", title:"2단계 · 도미넌트 & 리하모니", short:"2단계 · 도미넌트·리하모니 (7)", items:[
+      {n:7, c:"564", t:"리하모니의 기초 '세컨더리 도미넌트'"},
+      {n:8, c:"568", t:"서브 세컨더리 도미넌트 (Sub of Sec.D)"},
+      {n:9, c:"569", t:"익스텐디드 도미넌트 (Ex.D)"},
+      {n:10, c:"570", t:"도미넌트의 종류 총 정리편 (코드진행 분석해보기)"},
+      {n:11, c:"571", t:"Rel.IIm7 (투파이브원)"},
+      {n:12, c:"572", t:"주와 같이 길 가는 것 리하모니"},
+      {n:13, c:"573", t:"패싱 디미니쉬코드 언제 넣을까? (passing dim7)"}
+    ]},
+    {id:"s3", num:"3", title:"3단계 · 모드 · 코드스케일 · 텐션 원리", short:"3단계 · 모드·코드스케일 (11)", items:[
+      {n:14, c:"574", t:"모드(Mode)란?"},
+      {n:15, c:"575", t:"모드 (Mode) 2 : C 중심 선법으로 만들어보기"},
+      {n:16, c:"577", t:"코드스케일 (1) IM7 이오니안 = 9, 13"},
+      {n:17, c:"578", t:"코드스케일 (2) IIm7 도리안 = 9, 11"},
+      {n:18, c:"579", t:"코드스케일 (3) IIIm7 프리지안 = 11, (b13)"},
+      {n:19, c:"580", t:"코드스케일 (4) IVM7 리디안 = 9, #11, 13"},
+      {n:20, c:"581", t:"코드스케일 (5) V7 믹소리디안 = 9, 13"},
+      {n:21, c:"582", t:"코드스케일 (6) VIm7 에올리안 = 9, 11"},
+      {n:22, c:"583", t:"코드스케일 (7) VIIm7(b5) 로크리안 = 11, b13"},
+      {n:23, c:"584", t:"코드스케일 텐션 총 정리"},
+      {n:24, c:"585", t:"가이드 톤 (Guide Tone)"}
+    ]},
+    {id:"s4", num:"4", title:"4단계 · 대리코드 & 심화 스케일", short:"4단계 · 대리코드·심화 (3)", items:[
+      {n:25, c:"911", t:"대리코드 (토닉·서브도미넌트·도미넌트·마이너 대리코드들)"},
+      {n:26, c:"951", t:"세컨더리 도미넌트 스케일 중 Hmp5↓와 텐션"},
+      {n:27, c:"1243", t:"리디안b7 스케일 (서브세컨더리 스케일)"}
+    ]},
+    {id:"s5", num:"5", title:"5단계 · 텐션 실전 적용 (N4 교재)", short:"5단계 · N4 텐션 실전 (7)", items:[
+      {n:28, c:"225", t:"Maj7(9) = Maj9 보이싱"},
+      {n:29, c:"2239", t:"[텐션] Dm7-G7-CM7 (N4교재 42p)"},
+      {n:30, c:"2240", t:"[텐션] Am7-D7-GM7 (N4교재 43p)"},
+      {n:31, c:"2241", t:"[텐션] Em7-A7-DM7 (N4교재 44p)"},
+      {n:32, c:"2260", t:"[텐션] Bm7-E7-AM7 (N4교재 45p)"},
+      {n:33, c:"5559", t:"텐션 F#m7-B7-EM7 (N4교재 46페이지)"},
+      {n:34, c:"5475", t:"어디다 써먹니? [텐션] Gm7-C7-FM7 (N4교재 48페이지)"}
+    ]}
+  ];
+
+  var ESC = {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"};
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return ESC[c];}); }
+  function compact(s){ return String(s==null?"":s).toLowerCase().replace(/\s+/g,""); }
+
+  var TOT = {items:0, links:0};
+  STAGES.forEach(function(st){
+    st.items.forEach(function(it){
+      it.h = compact([st.title, st.short, it.t, it.c].join(" "));
+      TOT.items++; TOT.links++;
+    });
+  });
+
+  var app=document.getElementById("app");
+  var pillsEl=document.getElementById("pills");
+  var qEl=document.getElementById("q");
+  var clearBtn=document.getElementById("clearBtn");
+  var summaryEl=document.getElementById("summary");
+  var emptyEl=document.getElementById("empty");
+  var heroStat=document.getElementById("heroStat");
+
+  heroStat.textContent = "5단계 · " + TOT.items + "강 · " + TOT.links + "개 링크 · 배우는 순서대로";
+
+  var curCat="all", curQ="";
+
+  // ---- pills
+  var pillDefs=[{id:"all",label:"전체 34"}].concat(STAGES.map(function(b){return {id:b.id,label:b.short};}));
+  pillsEl.innerHTML = pillDefs.map(function(p){
+    return '<button type="button" class="pill'+(p.id==="all"?" active":"")+'" data-cat="'+esc(p.id)+'" role="tab">'+esc(p.label)+"</button>";
+  }).join("");
+
+  var pillbox=pillsEl.parentElement;
+  function updPillEdge(){
+    var more = pillsEl.scrollLeft + pillsEl.clientWidth < pillsEl.scrollWidth - 2;
+    pillbox.classList.toggle("at-end", !more);
+  }
+  pillsEl.addEventListener("scroll",updPillEdge,{passive:true});
+  window.addEventListener("resize",updPillEdge);
+  updPillEdge();
+
+  pillsEl.addEventListener("click",function(e){
+    var btn=e.target.closest(".pill"); if(!btn) return;
+    curCat=btn.getAttribute("data-cat");
+    Array.prototype.forEach.call(pillsEl.children,function(el){
+      el.classList.toggle("active", el===btn);
+    });
+    try{ btn.scrollIntoView({block:"nearest",inline:"nearest",behavior:"smooth"}); }catch(_e){}
+    render();
+    window.scrollTo({top:document.querySelector(".sticky").offsetTop,behavior:"smooth"});
+  });
+
+  // ---- item html
+  function itemHtml(it){
+    var h='<div class="item">';
+    h+='<div class="it-top"><span class="ord">'+it.n+'</span>';
+    h+='<h4 class="it-title">'+esc(it.t)+'</h4>';
+    h+='<span class="cno">#'+esc(it.c)+'</span></div>';
+    h+='<div class="links"><a class="btn" href="https://cafe.naver.com/banjupang/'+esc(it.c)
+      +'" target="_blank" rel="noopener noreferrer">강의 보기 →</a></div>';
+    return h+"</div>";
+  }
+
+  // ---- render
+  function render(){
+    var tokens=compact(curQ).split(/\s+/).filter(Boolean);
+    var html="", shown=0;
+
+    STAGES.forEach(function(st){
+      if(curCat!=="all" && curCat!==st.id) return;
+      var items = tokens.length
+        ? st.items.filter(function(it){ return tokens.every(function(t){return it.h.indexOf(t)>=0;}); })
+        : st.items;
+      if(!items.length) return;
+
+      shown+=items.length;
+      html+='<section class="board" id="'+esc(st.id)+'">';
+      html+='<div class="board-head"><span class="board-num">'+esc(st.num)+"</span><div>";
+      html+="<h2>"+esc(st.title)+"</h2>";
+      html+='<p class="board-meta">'+(tokens.length||curCat!=="all"
+        ? items.length+"강 표시 · 전체 "+st.items.length+"강"
+        : st.items.length+"강 · 링크 "+items.length)+"</p></div></div>";
+      html+='<div class="sec">'+items.map(itemHtml).join("")+"</div></section>";
+    });
+
+    app.innerHTML=html;
+    emptyEl.hidden = shown>0;
+
+    if(tokens.length){
+      summaryEl.hidden=false;
+      summaryEl.innerHTML = "‘"+esc(curQ)+"’ 검색 결과 <b>"+shown+"개</b> 강의";
+    } else if(curCat!=="all"){
+      summaryEl.hidden=false;
+      var st=STAGES.filter(function(s){return s.id===curCat;})[0];
+      summaryEl.innerHTML = esc(st.title)+" <b>"+st.items.length+"개</b> 강의";
+    } else {
+      summaryEl.hidden=false;
+      summaryEl.innerHTML = "전체 <b>"+TOT.items+"개</b> 강의 · 5단계 · 배우는 순서대로";
+    }
+    clearBtn.classList.toggle("show", !!curQ);
+  }
+
+  // ---- events
+  var tId=null;
+  qEl.addEventListener("input",function(){
+    clearTimeout(tId);
+    tId=setTimeout(function(){ curQ=qEl.value; render(); },90);
+  });
+  clearBtn.addEventListener("click",function(){
+    qEl.value=""; curQ=""; render(); qEl.focus();
+  });
+
+  // ---- back to top
+  var toTop=document.getElementById("toTop");
+  window.addEventListener("scroll",function(){
+    toTop.classList.toggle("show", window.scrollY>600);
+  },{passive:true});
+  toTop.addEventListener("click",function(){ window.scrollTo({top:0,behavior:"smooth"}); });
+
+  render();
+})();
+</script>
+</body>
+</html>
