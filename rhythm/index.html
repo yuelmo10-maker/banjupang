@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#143628">
+<title>빠르기·장르별 필수 추천 강의 · 반주팡팡</title>
+<meta name="description" content="곡의 빠르기와 리듬(4/4 슬로우, 3/4, 칼립소, 16비트, 셔플, 6/8, 슬로우락, 보사노바)에 맞는 반주팡팡 강의를 한눈에 찾아보세요.">
+<style>
+  :root{
+    --bg:#F2F5F0;
+    --card:#FFFFFF;
+    --ink:#14231A;
+    --muted:#5C6B61;
+    --line:#DDE6DC;
+    --forest:#143628;
+    --forest-2:#1E4D38;
+    --forest-3:#2C6A4E;
+    --gold:#C99A55;
+    --gold-bright:#E6C081;
+    --cream:#FBF6EA;
+    --cream-2:#F3EAD6;
+    --star-bg:#FBEFD4;
+    --star-ink:#8A5A0B;
+    --shadow:0 1px 3px rgba(20,54,40,.06);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+    font-size:16px;line-height:1.55;padding-bottom:24px;
+  }
+  .hero{background:linear-gradient(150deg,#0F2A1E 0%,#143628 48%,#1E4D38 100%);color:#F7F2E6;padding:22px 16px 20px}
+  .hero-inner{max-width:820px;margin:0 auto}
+  .hero-badge{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.02em;color:var(--gold-bright);border:1px solid rgba(230,192,129,.45);border-radius:999px;padding:4px 11px;margin-bottom:11px}
+  .hero h1{margin:0 0 8px;font-size:24px;line-height:1.3;font-weight:800;letter-spacing:-.02em}
+  .hero-sub{margin:0;font-size:14.5px;color:#D9E4DA;line-height:1.6}
+  .hero-help{margin:12px 0 0;font-size:13px;color:#BFD3C3;line-height:1.65;background:rgba(255,255,255,.06);border:1px solid rgba(230,192,129,.18);border-radius:11px;padding:10px 12px}
+  .hero-help b{color:var(--gold-bright);font-weight:800}
+  .hero-stat{margin:12px 0 0;font-size:13px;font-weight:800;color:var(--gold-bright)}
+  .sticky{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0 8px}
+  .sticky-inner{max-width:820px;margin:0 auto;padding:0 14px}
+  .search-box{display:flex;align-items:center;background:#fff;border:2px solid #C9D8CB;border-radius:14px;padding:0 10px}
+  .search-box:focus-within{border-color:var(--forest-2)}
+  .search-icon{font-size:16px;flex:0 0 auto;margin-right:6px}
+  #q{flex:1 1 auto;min-width:0;border:none;outline:none;background:transparent;font-size:16px;padding:12px 2px;color:var(--ink);font-family:inherit}
+  #q::-webkit-search-cancel-button{-webkit-appearance:none}
+  #clearBtn{display:none;flex:0 0 auto;border:none;background:#E4EDE4;color:var(--forest);width:28px;height:28px;border-radius:50%;font-size:14px;font-weight:800;cursor:pointer;line-height:1}
+  #clearBtn.show{display:block}
+  .pills{display:flex;gap:7px;overflow-x:auto;padding:9px 0 3px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .pills::-webkit-scrollbar{display:none}
+  .pill{flex:0 0 auto;min-height:42px;display:inline-flex;align-items:center;border:1.5px solid #CBD9CD;background:#fff;color:#3F5346;border-radius:999px;padding:9px 14px;font-size:14px;font-weight:800;cursor:pointer;white-space:nowrap;font-family:inherit}
+  .pill.active{background:var(--forest-2);border-color:var(--forest-2);color:#fff}
+  main{max-width:820px;margin:0 auto;padding:14px 14px 0}
+  .summary{font-size:13.5px;color:var(--muted);margin:0 2px 12px;font-weight:700;line-height:1.5}
+  .summary b{color:var(--forest-2)}
+  .board{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:14px;overflow:hidden;box-shadow:var(--shadow)}
+  .board-head{display:flex;gap:11px;align-items:center;padding:13px 15px;background:linear-gradient(135deg,#143628,#1E4D38);color:#F6F1E4}
+  .board-num{flex:0 0 auto;min-width:36px;height:36px;padding:0 7px;border-radius:10px;background:rgba(230,192,129,.16);border:1px solid rgba(230,192,129,.4);display:inline-flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#F2D9A8}
+  .board-head h2{margin:0;font-size:17px;line-height:1.35;font-weight:800;letter-spacing:-.01em;color:#FFFDF6}
+  .board-meta{margin:4px 0 0;font-size:12.5px;font-weight:700;color:#C7DCCE}
+  .sec{padding:13px 14px 9px;border-top:1px solid #EDF2EC}
+  .sec:first-of-type{border-top:none}
+  .sec-title{margin:0 0 9px;font-size:15px;font-weight:800;color:#1E4D38;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;line-height:1.45}
+  .sec-count{font-size:12px;font-weight:800;color:#6E8274;background:#F1F5F0;border-radius:999px;padding:2px 9px}
+  .intro{margin:0 0 11px;border:1px solid #E3EBE2;border-radius:12px;background:#F8FAF7;overflow:hidden}
+  .intro summary{cursor:pointer;list-style:none;padding:11px 12px;font-size:14px;font-weight:800;color:#2F5540;display:flex;justify-content:space-between;gap:8px;align-items:center}
+  .intro summary::-webkit-details-marker{display:none}
+  .intro summary .chev{font-size:11px;color:#7A8C7E;transition:transform .18s}
+  .intro[open] summary .chev{transform:rotate(180deg)}
+  .intro-body{padding:0 13px 13px;font-size:14.5px;color:#3A4B40;line-height:1.75}
+  .intro-body p{margin:0 0 9px}
+  .intro-body p:last-child{margin-bottom:0}
+  .group-label{display:flex;align-items:center;gap:9px;margin:16px 0 10px;font-size:13.5px;font-weight:800;color:#456B52}
+  .group-label::before,.group-label::after{content:"";height:1px;background:#DFE8DE;flex:1}
+  .item{padding:12px;border:1px solid #E6EDE5;border-radius:13px;background:#fff;margin-bottom:9px}
+  .item.hl{background:#FFFCF3;border-color:#EFD9AC}
+  .it-top{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+  .it-title{margin:0;font-size:16px;font-weight:800;color:#16281D;line-height:1.45;flex:1 1 auto}
+  .star{flex:0 0 auto;font-size:11.5px;font-weight:800;color:var(--star-ink);background:var(--star-bg);border:1px solid #EBCF92;border-radius:999px;padding:3px 9px;white-space:nowrap}
+  .it-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .chip{font-size:12.5px;font-weight:800;border-radius:8px;padding:4px 9px;background:#EDF3EE;color:#2C5B44;line-height:1.45}
+  .room{font-size:12.5px;font-weight:600;color:#5F7268;background:#F5F8F4;border:1px dashed #D6E2D6;border-radius:8px;padding:4px 9px;line-height:1.45}
+  .it-note{margin:9px 0 0;font-size:13.5px;color:#54665B;background:#F7FAF6;border-left:3px solid #C9DCCB;padding:8px 10px;border-radius:0 8px 8px 0;line-height:1.65}
+  .links{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:10px 16px;border-radius:11px;background:var(--forest-2);border:1px solid var(--forest-2);color:#fff;font-size:15px;font-weight:800;text-decoration:none;font-family:inherit}
+  .btn:active{transform:translateY(1px)}
+  .soon{display:inline-block;margin-top:9px;font-size:13px;font-weight:700;color:#8A9A8F;background:#F4F7F3;border:1px dashed #D6E2D6;border-radius:9px;padding:6px 10px}
+  .foot{margin:10px 0 2px;font-size:13px;color:#63756A;background:#F6F9F5;border-radius:10px;padding:9px 11px;line-height:1.65}
+  .empty{max-width:820px;margin:0 auto;padding:34px 18px;text-align:center;color:var(--muted)}
+  .empty b{display:block;font-size:16px;color:var(--forest-2);margin-bottom:8px}
+  .empty span{font-size:14px}
+  footer{max-width:820px;margin:0 auto;padding:22px 16px 34px;text-align:center;color:#63756A;font-size:13px;line-height:1.7}
+  footer .made{font-weight:800;color:#1E4D38;font-size:14px}
+  .other-links{display:flex;flex-direction:column;gap:9px;margin:16px auto 0;max-width:430px;text-align:left}
+  .other{display:block;padding:12px 14px;border-radius:12px;background:#fff;border:1px solid var(--line);color:#1E4D38;font-weight:800;font-size:14.5px;text-decoration:none}
+  .other span{display:block;font-weight:600;font-size:12.5px;color:#6B7D71;margin-top:3px}
+  #toTop{position:fixed;right:14px;bottom:18px;width:48px;height:48px;border:none;border-radius:50%;background:#1E4D38;color:#fff;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(20,54,40,.3);opacity:0;pointer-events:none;transition:opacity .2s;font-family:inherit}
+  #toTop.show{opacity:1;pointer-events:auto}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">반주팡팡 · 지쌤반주법</div>
+    <h1>🎹 빠르기·장르별 필수 추천 강의</h1>
+    <p class="hero-sub">반주자라면 이것만은 꼭 연습해 보세요!</p>
+    <p class="hero-help"><b>1</b> 빠르기 카테고리를 고르고 → <b>2</b> 리듬 설명을 펼쳐 보고 → <b>3</b> <b>▶ 강의</b> 버튼을 누르면 카페 강의가 새 창으로 열립니다.</p>
+    <p class="hero-stat" id="heroStat">…</p>
+  </div>
+</header>
+
+<div class="sticky">
+  <div class="sticky-inner">
+    <div class="search-box">
+      <span class="search-icon" aria-hidden="true">🔍</span>
+      <input id="q" type="search" autocomplete="off" placeholder="곡명·리듬·키 검색 (예: 칼립소, 셔플, 16비트)">
+      <button id="clearBtn" type="button" aria-label="검색어 지우기">✕</button>
+    </div>
+    <div class="pills" id="pills" role="tablist" aria-label="빠르기 카테고리"></div>
+  </div>
+</div>
+
+<main>
+  <p class="summary" id="summary"></p>
+  <div id="app"></div>
+  <div class="empty" id="empty" hidden>
+    <b>검색 결과가 없습니다</b>
+    <span>다른 말로 찾아보세요. 예: 칼립소, 셔플, 6/8, 16비트, 은혜</span>
+  </div>
+</main>
+
+<footer>
+  <div class="made">지쌤반주법 · 반주팡팡</div>
+  <div>강의를 누르면 네이버 카페 반주팡팡의 해당 글이 새 창으로 열립니다.</div>
+  <div class="other-links">
+    <a class="other" href="../textbooks/" target="_blank" rel="noopener">📚 교재에서 강의 바로 연결<span>교재 페이지별 강의 찾기</span></a>
+    <a class="other" href="../catalog/" target="_blank" rel="noopener">🗂 1,027강 전체 강의 찾기<span>게시판별 전체 목차</span></a>
+  </div>
+  <div style="margin-top:16px">업데이트 2026.12.14</div>
+</footer>
+
+<button id="toTop" type="button" aria-label="맨 위로">↑</button>
+
+<script>
+(function(){
+  "use strict";
+  var BOARDS = [{"id":"b0","num":"🔗","title":"현재 반주자라면 꼭꼭!!","short":"꼭꼭 팁","sections":[{"title":"반주 기본기 · 알짜 팁 13","intro":"빠르기별 강의를 보기 전에, 모든 반주자에게 꼭 필요한 기본 팁부터 챙겨 보세요. 송폼 나누기, 애드립, 전조, 전주와 엔딩까지 - 실제 반주할 때 가장 많이 막히는 부분들입니다.","items":[{"t":"반주를 하려면 Song Form부터 나누라!!","point":"송폼","room":"교재 4권 2페이지 · 2개의 강의가 있습니다","note":"","hl":false,"links":[{"label":"강의 보기","id":"56"}],"kind":""},{"t":"리듬 레시피 게시판에서 다양한 주법 공부하기","point":"","room":"","note":"리듬 레시피 게시판에 가서 다양한 주법들을 공부하세요.","hl":false,"links":[],"kind":""},{"t":"간단한 애드립의 시작은 5도 코드를 쪼개는 일","point":"애드립","room":"코드 보이싱 레시피 · V7는 그냥 치지 말고 7th를 강조한 분수코드로 바꿔라!!","note":"","hl":false,"links":[{"label":"강의 보기","id":"778"}],"kind":""},{"t":"전조하는 방법","point":"전조","room":"알짜 반주팁 · 3번 강의와 관련있습니다","note":"","hl":false,"links":[{"label":"강의 보기","id":"121"}],"kind":""},{"t":"슬로우곡 전주 팁","point":"전주","room":"알짜 반주팁 · 교재 4권 62페이지","note":"","hl":false,"links":[{"label":"강의 보기","id":"120"}],"kind":""},{"t":"엔딩하는 팁","point":"엔딩","room":"알짜 반주팁 · 교재 4권 72페이지","note":"","hl":false,"links":[{"label":"강의 보기","id":"122"}],"kind":""},{"t":"멜로디와 리듬을 같이 표현하고 싶을 때","point":"멜로디+리듬","room":"알짜 반주팁 5편 + 원포인트 특급레슨 <복잡한 곡의 멜로디를 쳐달라고 할 때>","note":"","hl":false,"links":[{"label":"1편","id":"3788"},{"label":"2편","id":"3892"},{"label":"3편","id":"3938"},{"label":"4편","id":"6440"},{"label":"5편","id":"4076"},{"label":"특급레슨","id":"1073"}],"kind":""},{"t":"5도 코드야 나 좀 도와줘~~","point":"5도 코드","room":"","note":"","hl":false,"links":[{"label":"강의 보기","id":"136"}],"kind":""},{"t":"하행하는 스타일 마스터하기 (1~3편)","point":"하행","room":"알짜 반주팁 강의실","note":"","hl":false,"links":[{"label":"1편","id":"318"},{"label":"2편","id":"319"},{"label":"3편","id":"320"}],"kind":""},{"t":"기도나 멘트시 깔아주는 반주","point":"기도 반주","room":"","note":"","hl":false,"links":[{"label":"강의 보기","id":"897"}],"kind":""},{"t":"기도나 멘트시 1도 4도 반주","point":"기도 반주","room":"","note":"","hl":false,"links":[{"label":"강의 보기","id":"8743"}],"kind":""},{"t":"빠른곡 엔딩팁","point":"엔딩","room":"","note":"","hl":false,"links":[{"label":"강의 보기","id":"1893"}],"kind":""},{"t":"빠른곡 전주팁","point":"전주","room":"","note":"","hl":false,"links":[{"label":"강의 보기","id":"1702"}],"kind":""}]}]},{"id":"b1","num":"1️⃣","title":"4/4슬로우 (8,16비트) 60~70","short":"4/4 슬로우","sections":[{"title":"많이 쓰는 리듬 패턴들","intro":"가장 기본이 되는 노래가 4/4박자 슬로우곡이에요. 보통 배우시는 분들이 4/4박자 슬로우하면 4비트밖에 못 쳐오라고 얘기하시죵~ 그런데 우리가 4비트라 하더라도 계속 쿵따쿵만 칠 수는 없는 법. 4비트도 제가 일단 곡에서 사용했던건 15가지쯤 된답니다. 그 이유는 앞부분 Verse에 사용하면 좋은게 있구요, Chours 후렴에 사용하면 좋을게 있기 때문이에요. 그리고 반주할때 반복을 많이 하게 되잖아요 그래서 많이 알고 계실수록 좋답니다. 맞춤강의에 있는걸 이리로 옮겨와봤어요. 초급의 키별연습곡에서는 1~5번 정도만 사용하였습니다. 그리고 슬로우곡, 난이도별 슬로우곡, 원포인트 등에 모두 사용이 되었습니다.","items":[{"t":"쿵 따쿵 쿵 따쿵","point":"","room":"리듬레시피1 / 탑노트C","note":"","hl":false,"links":[{"label":"리듬레시피1","id":"507"},{"label":"탑노트C","id":"8266"}],"kind":""},{"t":"쿵 딴 따가 쿵 따쿵","point":"","room":"리듬레시피1 / 탑노트C","note":"","hl":false,"links":[{"label":"리듬레시피1","id":"508"},{"label":"탑노트C","id":"8266"}],"kind":""},{"t":"담다디 따쿵 쿵 따쿵(16비트병행)","point":"","room":"리듬레시피1 / 탑노트G 애드립도 가능","note":"","hl":false,"links":[{"label":"리듬레시피1","id":"510"},{"label":"탑노트G 애드립도 가능","id":"8267"}],"kind":""},{"t":"따~다아따 쿵 따쿵(16비트병행)","point":"","room":"리듬레시피1 / 탑노트 F 애드립도 가능","note":"","hl":false,"links":[{"label":"리듬레시피1","id":"511"},{"label":"탑노트 F 애드립도 가능","id":"8268"}],"kind":""},{"t":"담다디 + 따~다아따 조합(16비트) 후렴 반복할때","point":"","room":"리듬레시피1 / 탑노트연습 A","note":"","hl":false,"links":[{"label":"리듬레시피1","id":"512"},{"label":"탑노트연습 A","id":"8271"}],"kind":""},{"t":"A verse에 사용하면 좋은1 (넷째박만 쪼개기-절제)","point":"","room":"리듬레시피2","note":"","hl":false,"links":[{"label":"강의 보기","id":"1660"}],"kind":""},{"t":"A Verse에 사용하면 좋은 2 (셋째박 부터 쪼개기)","point":"","room":"리듬레시피2","note":"","hl":false,"links":[{"label":"강의 보기","id":"1666"}],"kind":""},{"t":"왼손만 당겨주기 (셋째박 안침, 코드1개일때만)","point":"","room":"리듬레시피2","note":"","hl":false,"links":[{"label":"강의 보기","id":"1746"}],"kind":""},{"t":"딴 따~아뜨 따~아뜨 따~아뜨 (엄지 고스트 노트 느낌)","point":"","room":"리듬레시피1","note":"","hl":false,"links":[{"label":"강의 보기","id":"515"}],"kind":""},{"t":"당겨주는 따다아 따~라리라 (슬로우지만 당김음이 있을때)","point":"","room":"리듬레시피1","note":"","hl":false,"links":[{"label":"강의 보기","id":"514"}],"kind":""},{"t":"따르릉 (전체 주법 아님 채울때, 애드립)","point":"","room":"리듬레시피1","note":"","hl":false,"links":[{"label":"강의 보기","id":"543"}],"kind":""},{"t":"4비트인데 8비트 소리나게","point":"","room":"리듬레시피1","note":"","hl":false,"links":[{"label":"강의 보기","id":"737"}],"kind":""},{"t":"4비트를 쪼개서 더 풍성하게(16비트)","point":"","room":"리듬레시피2","note":"","hl":false,"links":[{"label":"강의 보기","id":"1747"}],"kind":""},{"t":"하행하는 스타일 1-5패턴 (A Verse)","point":"","room":"실전꿀반주팁","note":"","hl":false,"links":[{"label":"강의 보기","id":"318"}],"kind":""},{"t":"엄지신공 (옵션) (기본리듬을 고스트노트로 쪼개기)","point":"","room":"실전꿀반주팁","note":"","hl":false,"links":[{"label":"강의 보기","id":"81"}],"kind":""}]},{"title":"꼭 연습하면 좋은 곡들 1. 리듬, 보이싱, 멜로디, 간단한 애드립 위주","intro":"4/4는 기본이므로 키별연습곡의 슬로우곡은 무조건 들어가구요. 게시판 보면 슬로우곡 (2번), 난이도별슬로우곡(N2), 원포인트쉬알찬,어멋진 등이 있잖아요. 사실 모든 곡에 사용이 되었습니다. 그래서 곡을 많이 쳐보는것이 중요하구요. 보라색 2번 교재에는 슬로우곡 악보가 엄청 많이 들어있습니다. 강의에 없더라도 쳐보시면 좋아요. 2번 악보는 강의보다 시범연주가 많은거 같고 옛날꺼라 화질이 안 좋아서 시간있을때 제가 영상을 다시 찍어서 좀 추가해놓도록 할께요 N2에는 같은 곡도 난이도별로 초,중,고 로 되어있어요. 초급이어도 조금 쉬워도 이것만큼은 꼭 연습하면 좋겠다 하는 곡들을 링크 걸어드릴께요.","items":[{"t":"주님의 시간에(초) C","point":"멜로디연주, 아르페지오","room":"슬로우곡 (2번)","note":"","hl":false,"links":[{"label":"강의 보기","id":"17"}],"kind":""},{"t":"사랑합니다 나의 예수님(초) G","point":"필인리듬, 간단한 애드립","room":"슬로우곡 (2번)","note":"","hl":false,"links":[{"label":"강의 보기","id":"19"}],"kind":""},{"t":"목마른 사슴 (초)","point":"멜로디치며 리듬, 아르페지오 반주넣기","room":"쉬운반주곡(N2)","note":"","hl":false,"links":[{"label":"강의 보기","id":"1368"}],"kind":""},{"t":"지존하신 주님 이름앞에 (초)","point":"멜로디와 리듬섹션","room":"쉬운반주곡(N2)","note":"","hl":false,"links":[{"label":"강의 보기","id":"1705"}],"kind":""},{"t":"아바아버지 (초) E","point":"m7쉽게, 손이 쉬운","room":"쉬운반주곡(N2)","note":"","hl":false,"links":[{"label":"강의 보기","id":"2116"}],"kind":""},{"t":"모든상황속에서(초) G","point":"간단한 애드립, 리듬변화","room":"쉬운반주곡(N2)","note":"","hl":false,"links":[{"label":"강의 보기","id":"1954"}],"kind":""},{"t":"마라나타(초) Bb","point":"플렛키, 쿵딴따가리듬","room":"쉬운반주곡(N2)","note":"","hl":false,"links":[{"label":"강의 보기","id":"2280"}],"kind":""},{"t":"이제내가살아도 Bb","point":"같은코드가 반복될때, 애드립","room":"원포인트쉬알찬","note":"","hl":false,"links":[{"label":"강의 보기","id":"700"}],"kind":""},{"t":"하나님의은혜(초) F","point":"정확한 코드 보이싱","room":"쉬운반주곡(N2)","note":"","hl":false,"links":[{"label":"강의 보기","id":"1254"}],"kind":""},{"t":"주품에","point":"키별연습곡 업그레이드","room":"원포인트쉬알찬","note":"","hl":false,"links":[{"label":"강의 보기","id":"6144"}],"kind":""},{"t":"해같이 빛나리 G","point":"이어받기","room":"슬로우곡(2번)","note":"","hl":false,"links":[{"label":"강의 보기","id":"4891"}],"kind":""},{"t":"주께가오니 A","point":"반주팁 많아요","room":"원포인트쉬알찬","note":"","hl":false,"links":[{"label":"강의 보기","id":"5159"}],"kind":""},{"t":"하나님은 우리의 A","point":"당김, 담다디, 애드립","room":"슬로우곡(2번)","note":"","hl":false,"links":[{"label":"강의 보기","id":"5252"}],"kind":""},{"t":"주는 평화 E","point":"반주팁 많아요","room":"원포인트쉬알찬","note":"","hl":false,"links":[{"label":"강의 보기","id":"699"}],"kind":""},{"t":"십자가 그사랑 G","point":"반주팁 많아요","room":"원포인트쉬알찬","note":"","hl":false,"links":[{"label":"강의 보기","id":"6217"}],"kind":""}]},{"title":"꼭 연습하면 좋은 곡들 2 - 분수코드 (반주팁, 보이싱, 애드립 위주)","intro":"4/4는 기본이므로 키별연습곡의 슬로우곡은 무조건 들어가구요. 아래 이전 게시물 강의 링크부터 해주시구요. 이번엔 슬로우곡 중 분수코드 부분입니다. 사실 슬로우곡에서 분수코드가 없는 곡을 옛날 곡 빼고는 찾아보기가 어려울 정도죠. 분수코드만 잘쳐도 어느정도 초급을 벗어났다고 보셔도 되요. 여기는 초급,쉬알찬 위주로 링크를 걸지만 난이도별 교재, 게시판을 보면 중급과 고급도 있습니다. 자신의 레벨에 맞게 하시면 되겠습니다. 아주 초급, 초중급은 1단계, 중급은 2단계(중급) 정도로 하시면 되겠습니다. 링크를 다 걸 수는 없고 그래도 놓치지 않았으면 하는 강의들입니다. 2번 슬로우에도 분수코드 곡이 많이 있습니다. (마음이 상한자를, 온맘다해 등등) 어멋진이나 중,고급들은 저 링크를 타고 가시면 나옵니다. 쉬알찬은 쉬워도 add2 보이싱이 기본으로 들어갑니다. 원포인트가 많은것은 최근곡에 많이 불리우고 무엇보다 놓치면 아쉬운 강의가 많기 때문이에요. 근데 이 강의들을 안 듣고 연습을 안하기 때문에 링크를 따로 걸어드립니다.","items":[{"t":"주 은혜임을 (F~G) 초","point":"키를 자연스럽게 바꾸기","room":"쉬운반주(N2) 난이도별(N2)에 중,고도 있어요","note":"","hl":false,"links":[{"label":"강의 보기","id":"2953"}],"kind":""},{"t":"약할때 강함되시네 F (1)","point":"1,2,3단계로 공부","room":"슬로우곡(2번) 2,3탄도 교재에","note":"","hl":false,"links":[{"label":"강의 보기","id":"23"}],"kind":""},{"t":"주님과 같이 G (초)","point":"초,중,고 단계로 공부","room":"쉬운반주(N2) 난이도별(N2)에 중,고도 있어요","note":"","hl":false,"links":[{"label":"강의 보기","id":"1489"}],"kind":""},{"t":"나의 맘 받으소서 D (초)","point":"엄지신공","room":"쉬운반주(N2) 난이도별(N2)에 중,고도 있어요","note":"","hl":false,"links":[{"label":"강의 보기","id":"3807"}],"kind":""},{"t":"그 사랑 얼마나 (G)","point":"왼손1-5 하행","room":"슬로우곡(2번) 시범","note":"","hl":false,"links":[{"label":"강의 보기","id":"3432"}],"kind":""},{"t":"나 무엇과도 (D)","point":"왼손1-5, 핑거페달 등","room":"슬로우곡(2번) 시범","note":"","hl":false,"links":[{"label":"강의 보기","id":"5427"}],"kind":""},{"t":"신실하게진실하게 (D)","point":"왼손1-5 하행","room":"슬로우곡(2번) 시범","note":"","hl":false,"links":[{"label":"강의 보기","id":"419"}],"kind":""},{"t":"그 사랑 (G)","point":"페달포인트, 엄지신공활용","room":"슬로우곡(2번)","note":"","hl":false,"links":[{"label":"강의 보기","id":"72"}],"kind":""},{"t":"오소서진리의성령님 (D)","point":"긴곡 송폼나누기, 팁","room":"슬로우곡(2번)","note":"","hl":false,"links":[{"label":"강의 보기","id":"83"}],"kind":""},{"t":"말씀하시면 (D)","point":"보이싱","room":"원포인트쉬알찬 슬로우곡2번 다른버전","note":"","hl":false,"links":[{"label":"강의 보기","id":"4902"}],"kind":""},{"t":"천번을불러도 (A) 초","point":"보이싱","room":"쉬운반주(N2) 난이도별(N2)에 중,고도 있어요","note":"","hl":false,"links":[{"label":"강의 보기","id":"4619"}],"kind":""},{"t":"나의영혼이잠잠히 (1)","point":"큰윤곽, 7th쪼개기","room":"원포인트쉬알찬 2탄은 어멋진에","note":"","hl":false,"links":[{"label":"강의 보기","id":"6042"}],"kind":""},{"t":"예수예수 A (1)","point":"왼손 덜 고생 시키기","room":"원포인트쉬알찬 2탄은 어멋진에","note":"","hl":false,"links":[{"label":"강의 보기","id":"5982"}],"kind":""},{"t":"예수나의좋은치료자 (A)","point":"멜로디가 텐션?","room":"원포인트쉬알찬","note":"","hl":false,"links":[{"label":"강의 보기","id":"6149"}],"kind":""},{"t":"내모습이대로 (D)","point":"보이싱, 서브세컨더리","room":"원포인트쉬알찬 2탄은 어멋진에","note":"","hl":false,"links":[{"label":"강의 보기","id":"6183"}],"kind":""},{"t":"오직예수뿐이네 D (1)","point":"보이싱, 펜타토닉","room":"원포인트쉬알찬 2탄은 어멋진에","note":"","hl":false,"links":[{"label":"강의 보기","id":"6190"}],"kind":""},{"t":"예수늘함께계시네 C (1)","point":"보이싱, 전조, 서브세컨더리","room":"원포인트쉬알찬 2탄은 어멋진에","note":"","hl":false,"links":[{"label":"강의 보기","id":"6270"}],"kind":""},{"t":"나의피난처예수 C (1, 2)","point":"뼈대잡기, 살붙이기","room":"원포인트어멋진","note":"","hl":false,"links":[{"label":"강의 보기","id":"5705"}],"kind":""},{"t":"주는완전합니다 (1)","point":"팁 많아요","room":"원포인트쉬알찬 2탄은 어멋진에","note":"","hl":false,"links":[{"label":"강의 보기","id":"6357"}],"kind":""},{"t":"전능하신 나의 주 하나님 A 2가지","point":"보이싱, 애드립 추가","room":"원포인트쉬알찬 슬로우곡(2번)에 다르게","note":"","hl":false,"links":[{"label":"강의 보기","id":"6561"}],"kind":""},{"t":"성령이오셨네 (1)","point":"보이싱, 텐션","room":"원포인트쉬알찬 슬로우곡(2번)에 다르게","note":"","hl":false,"links":[{"label":"강의 보기","id":"6451"}],"kind":""},{"t":"나를 받으옵소서 D(1,2)","point":"앞부분을 4비트로 치지 마세요, 3도꾸밈음, 선율 만들기","room":"원포인트쉬알찬","note":"","hl":false,"links":[{"label":"1편","id":"6988"},{"label":"2편","id":"6991"}],"kind":""},{"t":"은혜 C (1) 분석 / 은혜 C (2) 반주법","point":"탑노트 정하기 / 8비트쪼개기, 펜타토닉","room":"원포인트 쉬알찬 / 원포인트 어멋진","note":"","hl":false,"links":[{"label":"원포인트 쉬알찬","id":"6702"},{"label":"원포인트 어멋진","id":"6756"}],"kind":""},{"t":"행복 멜로디연주 D","point":"깔끔한 멜로디연주","room":"원포인트쉬알찬","note":"","hl":false,"links":[{"label":"강의 보기","id":"7338"}],"kind":""}]}]},{"id":"b2","num":"2️⃣","title":"3/4 (일반적인 스트레이트, 6/4)","short":"3/4","sections":[{"title":"일반적인 스타일 (스트레이트)","intro":"4/4를 모두 다 연습 후 이걸하는게 아니에요. 각 박자면 기본 리듬은 골고루 익히셔야 합니다. 기본 주법으로 아주 단순하게라도 치실 수 있어야 해요. 4/4박자가 어느 정도 안정이 되면 3/4박자도 하셔야 해요. 키별 연습곡에서는 일반적인 3/4박자만 나와있습니다. (왕이신 나의 하나님, 낮엔 해처럼)\n\n일반적인 (스트레이트) 그냥 8분음표를 기준으로 6개가 들어가도록. 4번교재에 보면 4가지가 나오종? (4번 분홍색 11페이지 기준)","items":[{"t":"일반적인 3/4박자","point":"","room":"리듬레시피1","note":"1) A verse 2) B Chours 후렴 3) 이어받기 A verse 4) 필인 채우기\n이 리듬으로 연주할 수 있는 곡들은 이와같은때엔, 누군가널위해기도하네, 예수의 이름으로, 에델바이스, 저높은곳을향하여 등 3/4박자의 곡들입니다. 6/4박자도 3/4박자와 같아요. 대신 한마디에 두번 연주하시면 됩니다.","hl":false,"links":[{"label":"강의 보기","id":"544"}],"kind":""}]},{"title":"꼭 연습하면 좋은 곡들","intro":"옛날엔 화질이 안 좋지 않았는데 휴대폰이나 컴퓨터 해상도가 좋아지다 보니 옛날껀 해상도가 떨어지네요. 제가 조만간 교체해놓도록 할께요","items":[{"t":"낮엔 해처럼 밤엔 달처럼 G","point":"3가지 주법 베이스경과음, 멜로디","room":"키별연습곡","note":"","hl":false,"links":[{"label":"강의 보기","id":"4190"}],"kind":""},{"t":"왕이신나의하나님 F","point":"3가지 주법 베이스경과","room":"키별연습곡","note":"","hl":false,"links":[{"label":"강의 보기","id":"4326"}],"kind":""},{"t":"이와같은때엔 D (1)","point":"쿵쿵쿵 스타일","room":"슬로우곡(2번)","note":"","hl":false,"links":[{"label":"강의 보기","id":"54"}],"kind":""},{"t":"이와같은때엔 D (2)","point":"아르페지오스타일","room":"슬로우곡(2번)","note":"","hl":false,"links":[{"label":"강의 보기","id":"55"}],"kind":""},{"t":"예수의 이름으로 / 누군가 널위해","point":"멜로디위주팁","room":"실전꿀반주팁","note":"","hl":false,"links":[{"label":"강의 보기","id":"3938"}],"kind":""},{"t":"누군가 널위해","point":"펼침와 쿵쿵쿵 조화","room":"슬로우곡(2번)시범","note":"","hl":false,"links":[{"label":"강의 보기","id":"421"}],"kind":""},{"t":"누군가널위해(New)","point":"리듬반주, 리하모니","room":"원포인트 어멋진","note":"","hl":false,"links":[{"label":"강의 보기","id":"6347"}],"kind":""},{"t":"주 날개 밑 내가편안히쉬네","point":"반음진행 애드립","room":"찬송가반주법","note":"","hl":false,"links":[{"label":"강의 보기","id":"6064"}],"kind":"","group":"찬송가"},{"t":"내 주의 보혈은","point":"5부, 리듬, 아르페지오","room":"찬송가반주법","note":"","hl":false,"links":[{"label":"강의 보기","id":"6102"}],"kind":"","group":"찬송가"},{"t":"주예수보다더 (2)","point":"리듬반주스타일","room":"슬로우곡(2번)","note":"","hl":false,"links":[{"label":"강의 보기","id":"6669"}],"kind":"","group":"찬송가"}],"foot":"이외 찬송가 강의실에 가면 3/2박자들도 있는데 3/2박자도 3/4박자와 똑같이 치는거라고 보면 됩니당"}]},{"id":"b3","num":"3️⃣","title":"빠른곡(당기지 않는 115~125)","short":"빠른 · 스트레이트","sections":[{"title":"빠른곡 리듬들 (빠르기 115~125) - 당기지 않는 스타일","intro":"느린곡을 배우다가 빠른곡으로 진도를 나갈때 당기지 않는 스타일을 먼저 배웁니다.\n쿵따쿵 같은 경우도 당기지 않는 스타일에 들어가는데 치는 느낌은 느린곡과 조금 달라요.\n좀 더 경쾌한 느낌으로 쳐야하기 때문에 첫박과 세박은 살짝 짧게 쳐도 좋지요.\n일단은 모두 페달없이 연습하는것이 좋습니다.\n\n제일 먼저 폴카를 가르칩니다. 일단은 쿵따쿵은 어느정도 할 수 있으니 왼손의 1-5을 번갈아 치는것을 연습하기 위함이고 멜로디를 치지않고 오른손의 코드만 치는 방법을 적용합니다.\n당기지 않는 스타일은 당기는 스타일보다는 살짝 덜 빠른 느낌이 있습니다.","items":[{"t":"폴카 (오른손 엇박 왼손 1-5)","point":"","room":"리듬레시피1 / 필수반주팁","note":"","hl":false,"links":[{"label":"리듬레시피1","id":"740"},{"label":"필수반주팁","id":"42"}],"kind":""},{"t":"폴카의 변형 비긴 리듬 (폴카와 섞어서)","point":"","room":"리듬레시피1","note":"","hl":false,"links":[{"label":"강의 보기","id":"740"}],"kind":""},{"t":"김칫국 리듬 (첫박쉬기와 치기)","point":"","room":"리듬레시피1 / 필수반주팁 / 탑노트연습Bb키","note":"","hl":false,"links":[{"label":"리듬레시피1","id":"742"},{"label":"필수반주팁","id":"45"},{"label":"탑노트연습Bb키","id":"2229"}],"kind":""},{"t":"쿵따리 주법 (4비트중 1,3박 없음)","point":"","room":"리듬레시피1","note":"","hl":false,"links":[{"label":"강의 보기","id":"741"}],"kind":""},{"t":"쿵따쿵 쿵따쿵 (1,3박 조금 짧게) 장르별 페달밟는법 2분35초","point":"","room":"사이다반주팁","note":"","hl":false,"links":[{"label":"강의 보기","id":"5519"}],"kind":""}]},{"title":"빠른곡 당기지 않는 스타일 연습하면 좋은 곡","intro":"찬송가 같은 경우는 멜로디에 당김음이 없으므로 당김 주법보다 스트레이트 (8비트)의 경우 쿵따쿵 주법을 많이 씁니다.\n아래 곡들은 당김 주법이 아닙니다. 김칫국은 오른손은 당기지 않고 왼손은 당깁니다. 어느곳에든 사용 가능해요.","items":[{"t":"사막에 샘이 넘쳐 흐르리라 Dm (폴카/쿵따쿵)","point":"","room":"키별연습곡","note":"","hl":false,"links":[{"label":"강의 보기","id":"4479"}],"kind":""},{"t":"찬양이 언제나 넘치면 A (김칫국 / 폴카)","point":"","room":"키별연습곡","note":"","hl":false,"links":[{"label":"강의 보기","id":"4513"}],"kind":""},{"t":"아름다운 마음들이 C 폴카","point":"","room":"키별연습곡 추가","note":"","hl":false,"links":[{"label":"강의 보기","id":"5949"}],"kind":""},{"t":"내일이 찾아오면 (가요) C 폴카","point":"","room":"가요 (악보,시범)","note":"","hl":false,"links":[{"label":"강의 보기","id":"6984"}],"kind":""},{"t":"우리주의성령이(1) Em 폴카","point":"","room":"빠른곡(1번)","note":"","hl":false,"links":[{"label":"강의 보기","id":"87"}],"kind":""},{"t":"변찮는 주님의 사랑과 4가지 G","point":"","room":"빠른곡(1번) 강의 / 빠른곡(1번) 악보추가","note":"","hl":false,"links":[{"label":"빠른곡(1번) 강의","id":"3966"},{"label":"빠른곡(1번) 악보추가","id":"6958"}],"kind":""},{"t":"오 주여 나의 마음이G (김칫국)","point":"","room":"키별연습곡","note":"","hl":false,"links":[{"label":"강의 보기","id":"4163"}],"kind":""},{"t":"실로암 C (멜로디위주 김칫국)","point":"","room":"키별연습곡 추가","note":"","hl":false,"links":[{"label":"강의 보기","id":"5957"}],"kind":""},{"t":"문들아 머리들어라(초)","point":"","room":"난이도별빠른곡(N1) 16비트 전 연습","note":"","hl":false,"links":[{"label":"강의 보기","id":"3416"}],"kind":""},{"t":"오 이 기쁨(초) 쿵따쿵","point":"","room":"난이도별빠른곡(N1)","note":"","hl":false,"links":[{"label":"강의 보기","id":"1574"}],"kind":""},{"t":"아주 먼 옛날 (초) 김칫국","point":"","room":"난이도별빠른곡(N1)","note":"","hl":false,"links":[{"label":"강의 보기","id":"1411"}],"kind":""},{"t":"일어나라 찬양을 드리라 (쿵따리1,2)","point":"","room":"빠른곡(1번) 교재1번에 응용들 있어요","note":"","hl":false,"links":[{"label":"강의 보기","id":"43"}],"kind":""},{"t":"영광의 주님 찬양하세 A","point":"","room":"빠른곡(1번)","note":"","hl":false,"links":[{"label":"강의 보기","id":"3442"}],"kind":""},{"t":"우리주의성령이(2)Em 비긴","point":"","room":"빠른곡(1번) 난이도있어요","note":"","hl":false,"links":[{"label":"강의 보기","id":"89"}],"kind":""},{"t":"반드시 내가 너를 (Dm) 폴카의변신","point":"","room":"난이도별빠른곡(N1) 난이도 있어요","note":"","hl":false,"links":[{"label":"강의 보기","id":"1879"}],"kind":""},{"t":"변찮는 주님의 사랑과(1) 멜로디&리듬","point":"","room":"빠른곡 찬송가","note":"","hl":false,"links":[{"label":"강의 보기","id":"4996"}],"kind":"","group":"빠른곡 찬송가 3가지 버전중 첫번째 멜로디+리듬반주"},{"t":"내 진정 사모하는 (1) 멜로디&리듬","point":"","room":"빠른곡 찬송가","note":"","hl":false,"links":[{"label":"강의 보기","id":"5013"}],"kind":"","group":"빠른곡 찬송가 3가지 버전중 첫번째 멜로디+리듬반주"},{"t":"구주 예수 의지함이(1) 멜로디&리듬","point":"","room":"빠른곡 찬송가","note":"","hl":false,"links":[{"label":"강의 보기","id":"5102"}],"kind":"","group":"빠른곡 찬송가 3가지 버전중 첫번째 멜로디+리듬반주"},{"t":"예수 십자가에 흘린 피로써 (1) 멜로디&리듬","point":"","room":"빠른곡 찬송가","note":"","hl":false,"links":[{"label":"강의 보기","id":"5227"}],"kind":"","group":"빠른곡 찬송가 3가지 버전중 첫번째 멜로디+리듬반주"},{"t":"주 예수 내 맘에 (1) 멜로디&리듬","point":"","room":"빠른곡 찬송가","note":"","hl":false,"links":[{"label":"강의 보기","id":"5259"}],"kind":"","group":"빠른곡 찬송가 3가지 버전중 첫번째 멜로디+리듬반주"},{"t":"우리를 죄에서 (1) 멜로디&리듬","point":"","room":"빠른곡 찬송가","note":"","hl":false,"links":[{"label":"강의 보기","id":"5396"}],"kind":"","group":"빠른곡 찬송가 3가지 버전중 첫번째 멜로디+리듬반주"},{"t":"죄에서 자유를 (1) 멜로디&리듬","point":"","room":"빠른곡 찬송가","note":"","hl":false,"links":[{"label":"강의 보기","id":"5511"}],"kind":"","group":"빠른곡 찬송가 3가지 버전중 첫번째 멜로디+리듬반주"},{"t":"주와 같이 길 가는 것 (1) 멜로디&리듬","point":"","room":"빠른곡 찬송가","note":"","hl":false,"links":[{"label":"강의 보기","id":"5767"}],"kind":"","group":"빠른곡 찬송가 3가지 버전중 첫번째 멜로디+리듬반주"}],"foot":"빠른곡 찬송가 3가지 버전중 첫번째 멜로디+리듬반주"}]},{"id":"b4","num":"4️⃣","title":"빠른곡(당기는 120~140)","short":"빠른 · 칼립소","sections":[{"title":"칼립소 바로 당기는 스타일 리듬들(125~140)","intro":"당기는 스타일의 장점은 바로 경쾌함이죠~\n멜로디가 당기지 않아도 쓸 수 있지만 기본은 멜로디가 1박자 반 후에 당기는 리듬이 주로 많이 나오면 당기는 스타일 보통 칼립소 리듬을 많이 씁니다.\n김칫국도 칼립소에 들어가요. 김칫국은 당기던 안 당기던 사용이 가능합니다.\n칼립소에서는 주요리듬 1-2개만 알아도 무조건 적용이 가능해요. 그래서 주요리듬을 공부하는 것이 중요합니다.\nCCM, 복음성가에서 가장 많이 쓰이는게 이 주법이에요.\n그럼 링크 걸어드릴께요.","items":[{"t":"칼립소 리듬이란?","point":"","room":"필수반주팁","note":"","hl":false,"links":[{"label":"강의 보기","id":"48"}],"kind":""},{"t":"짜으짜 주법의 모든것","point":"","room":"리듬레시피1","note":"","hl":false,"links":[{"label":"강의 보기","id":"743"}],"kind":""},{"t":"땅콩땅콩과자 (더 신나게)","point":"","room":"리듬레시피2","note":"","hl":false,"links":[{"label":"강의 보기","id":"1819"}],"kind":""},{"t":"달리며 당기기 (더 신나게)","point":"","room":"필수반주팁","note":"","hl":false,"links":[{"label":"강의 보기","id":"49"}],"kind":""},{"t":"찰떡궁합 으젓짜으쿵따쿵","point":"","room":"리듬레시피1","note":"","hl":false,"links":[{"label":"강의 보기","id":"744"}],"kind":""},{"t":"중간에 리듬을 바꾸는 하프타임이란","point":"","room":"리듬레시피1","note":"","hl":false,"links":[{"label":"강의 보기","id":"743"}],"kind":""},{"t":"연속적인 싱코페이션(1)","point":"","room":"리듬레시피2 난이도있음","note":"","hl":false,"links":[{"label":"강의 보기","id":"1821"}],"kind":""},{"t":"연속적인 싱코페이션(2)","point":"","room":"리듬레시피2 난이도있음","note":"","hl":false,"links":[{"label":"강의 보기","id":"1841"}],"kind":""},{"t":"왼손의 변화로 다르게 치는 칼립소 스타일의 당김주법 22가지","point":"","room":"칼립소 뽀개기 / 반주팁","note":"","hl":false,"links":[{"label":"강의 보기","id":"92"}],"kind":""},{"t":"전주 만드는 방법(3) 빠른 곡 칼립소 리듬 4가지로 변신하기 / 내가 찬양할 이유","point":"","room":"칼립소 뽀개기 / 전주","note":"","hl":false,"links":[{"label":"강의 보기","id":"8701"}],"kind":""}]},{"title":"칼립소 꼭 연습하면 좋은 곡들","intro":"칼립소 리듬 곡은 너무 너무 많아서 다 넣을 수는 없구요 꼭 하시면 좋은 곡들을 올려놓습니다.\n너무 어렵지 않으면서 꼭 연습하면 좋은 강의는 빨강색으로","items":[{"t":"오주여나의마음이G","point":"짜으짜쿵따쿵 (경과음, 5음사용)","room":"키별연습곡","note":"","hl":true,"links":[{"label":"강의 보기","id":"4183"}],"kind":""},{"t":"그리아니하실지라도G","point":"짜으짜쿵따쿵 / 짜으짜~따라라(필인)","room":"키별연습곡","note":"","hl":false,"links":[{"label":"강의 보기","id":"4233"}],"kind":""},{"t":"주의자비가내려와D","point":"짜으짜, 짜으짜으쿵따쿵 외","room":"키별연습곡","note":"","hl":true,"links":[{"label":"강의 보기","id":"4302"}],"kind":""},{"t":"예수가좋다오 A","point":"짜으짜, 짜으짜으쿵따 / 짜으짜~따라라(필인)","room":"키별연습곡","note":"","hl":false,"links":[{"label":"강의 보기","id":"4686"}],"kind":""},{"t":"위대하고강하신주님E","point":"짜으짜, 짜으짜으쿵따쿵 / 짜으짜~따라라(필인) / 7th강조형으로바꾸기","room":"키별연습곡","note":"","hl":false,"links":[{"label":"강의 보기","id":"4717"}],"kind":""},{"t":"마지막날에G","point":"당김3종세트 / 짜으짜 / 짜으짜으쿵따쿵 / 땅콩땅콩과자 (경과음, 5음사용)","room":"원포인트쉬알찬","note":"","hl":true,"links":[{"label":"강의 보기","id":"6389"}],"kind":""},{"t":"마지막날에G","point":"영상다시찍을께요ㅠㅠ","room":"빠른곡(1번용)","note":"","hl":false,"links":[{"label":"강의 보기","id":"91"}],"kind":""},{"t":"그날이도적같이A","point":"김칫국 & 으잣짜으쿵따쿵","room":"빠른곡(1번)","note":"","hl":false,"links":[{"label":"강의 보기","id":"94"}],"kind":""},{"t":"주님같은반석은없도다 (초,중,고)","point":"초:짜으짜 왼손 4비트 / 중,고:블루스애드립","room":"빠른곡(1번) 교재는 4번","note":"","hl":false,"links":[{"label":"강의 보기","id":"101"}],"kind":""},{"t":"오 이 기쁨 (중)","point":"짜으짜쿵따쿵 애드립패턴","room":"난이도별 빠른곡(N1)","note":"","hl":false,"links":[{"label":"강의 보기","id":"1588"}],"kind":""},{"t":"열려라에바다 E","point":"당김주법의 결정판","room":"난이도별 빠른곡(N1)","note":"","hl":true,"links":[{"label":"강의 보기","id":"2017"}],"kind":""},{"t":"천국은마치 G","point":"짜으짜으쿵따(쿵)","room":"원포인트쉬알찬","note":"","hl":false,"links":[{"label":"강의 보기","id":"6249"}],"kind":""},{"t":"내안에부어주소서 A","point":"짜으짜으쿵따(쿵)","room":"원포인트쉬알찬","note":"","hl":true,"links":[{"label":"강의 보기","id":"6258"}],"kind":""},{"t":"위닝올 A (1)","point":"멜로디위주 반주 (왼손 4비트)","room":"원포인트쉬알찬","note":"","hl":false,"links":[{"label":"강의 보기","id":"6621"}],"kind":""},{"t":"위닝올 A (2)","point":"짜으짜으쿵따쿵 5도코드애드립","room":"원포인트쉬알찬","note":"","hl":false,"links":[{"label":"강의 보기","id":"6634"}],"kind":""},{"t":"불을내려주소서 C","point":"다양한칼립소리듬 라인만드는법","room":"원포인트어멋진","note":"","hl":false,"links":[{"label":"강의 보기","id":"6336"}],"kind":""},{"t":"나로부터시작되리 C","point":"따~쿵따~쿵따쿵 애드립","room":"원포인트어멋진","note":"","hl":false,"links":[{"label":"강의 보기","id":"4768"}],"kind":""},{"t":"왕되신주께감사하세G","point":"짜으짜쿵따쿵 / 첫박만 바꾸면 16비트 / 이어서 치는 곡일까","room":"원포인트어멋진","note":"","hl":true,"links":[{"label":"강의 보기","id":"6161"}],"kind":""},{"t":"생명주께있네 (1)","point":"왼손4비트, 짜으짜 / 왼손달리기, 하프타임","room":"원포인트쉬알찬","note":"","hl":true,"links":[{"label":"강의 보기","id":"5409"}],"kind":"","group":"하프타임이 나오는 곡들"},{"t":"생명주께있네(2)","point":"왼손4비트, 짜으짜 / 왼손달리기, 하프타임","room":"빠른곡(1번)용","note":"","hl":false,"links":[{"label":"강의 보기","id":"97"}],"kind":"","group":"하프타임이 나오는 곡들"},{"t":"나의가장낮은마음A","point":"짜으짜~짜쿵 / 하프타임","room":"난이도별 빠른곡(N1)","note":"","hl":false,"links":[{"label":"강의 보기","id":"2346"}],"kind":"","group":"하프타임이 나오는 곡들"},{"t":"멈출수없네 G","point":"짜으짜으쿵따쿵 / 하프타임 / 5도코드야애드립","room":"난이도별 빠른곡(N1) 교재에 다른 버전도 있음","note":"","hl":true,"links":[{"label":"강의 보기","id":"807"}],"kind":"","group":"하프타임이 나오는 곡들"},{"t":"기뻐하며왕께 G","point":"짜으짜으쿵따쿵 / 하프타임","room":"난이도별 빠른곡(N1)","note":"","hl":true,"links":[{"label":"강의 보기","id":"1009"}],"kind":"","group":"하프타임이 나오는 곡들"},{"t":"찬양하세 A","point":"반음애드립 / 짜으짜 / 하프타임","room":"빠른곡(1번) 시범","note":"","hl":false,"links":[{"label":"강의 보기","id":"423"}],"kind":"","group":"하프타임이 나오는 곡들"},{"t":"주예수의이름높이세G","point":"짜으짜으쿵따쿵 / 마디를 당길때 / 하프타임","room":"빠른곡(1번)","note":"","hl":false,"links":[{"label":"강의 보기","id":"473"}],"kind":"","group":"하프타임이 나오는 곡들"}]}]},{"id":"b5","num":"5️⃣","title":"4/4슬로우(12비트,슬로우락,12/8)","short":"12비트","sections":[{"title":"4/4 12비트 리듬과 연습하면 좋은 곡들","intro":"4/4박자인데 특이한 종류가 있습니다.\n바로 슬로우락인데요 12/8박도 마찬가지입니다.\n이 박자는 1박은 3연음으로 타는거에요.\n멜로디에 셋잇단음표가 자주 나오면 이런 박자로 해주시면 좋아요.\n저는 주로 찬양하라 내영혼아, 세상에서 방황할때 이런곡들을 이 리듬으로 치구요.\n가요에서는 만남, 사랑해당신을, 영영, 사랑이지나가면 등등\n\n셔플을 하기 전에 이 리듬을 먼저 연습하셔야 합니다.\n빠르게 하면 4비트 셔플이 되어요. 셋잇단 감을 먼저 익히기에 좋습니다.","items":[{"t":"셋잇단 리듬 연습하기","point":"","room":"리듬레시피1","note":"","hl":false,"links":[{"label":"강의 보기","id":"640"}],"kind":""},{"t":"4비트 기본 리듬 연습 슬로우락","point":"","room":"탑노트 E키 다른 키로 연습 가능","note":"","hl":false,"links":[{"label":"강의 보기","id":"8272"}],"kind":""},{"t":"슬로우락 곡 강의 들어보기","point":"","room":"슬로우곡 2번","note":"","hl":false,"links":[{"label":"강의 보기","id":"78"}],"kind":""},{"t":"찬양하라 내 영혼아","point":"","room":"슬로우곡 2번","note":"","hl":false,"links":[{"label":"강의 보기","id":"5862"}],"kind":""},{"t":"세상에서 방황할때","point":"","room":"난이도별 초급 난이도별 중급","note":"후에 업로드","hl":false,"links":[],"kind":""},{"t":"슬로우락 멜로디로 치는 법","point":"","room":"가요","note":"","hl":false,"links":[{"label":"강의 보기","id":"5862"}],"kind":""},{"t":"비트에 대한 이해와 리듬","point":"","room":"초급","note":"","hl":false,"links":[{"label":"강의 보기","id":"8334"}],"kind":""},{"t":"찬양하라 내 영혼아 쉬운 라방 버전 2가지 (악보 첨부)","point":"최신 강의 / 라방 버전","room":"원포인트 · 리얼원포인트","note":"","hl":false,"links":[{"label":"강의 보기","id":"8613"}],"kind":""},{"t":"선한 능력으로 (12/8) 5가지 리듬으로 연습하기","point":"12/8박자 5가지 리듬","room":"리얼원포인트","note":"","hl":false,"links":[{"label":"강의 보기","id":"6321"}],"kind":""},{"t":"선한 능력으로 리듬 적용하기","point":"쉬알찬 리듬 적용","room":"원포인트 (쉬알찬)","note":"","hl":false,"links":[{"label":"강의 보기","id":"8024"}],"kind":""},{"t":"선한 능력으로 12/8 반주법","point":"12/8 반주법","room":"원포인트 어멋진","note":"","hl":false,"links":[{"label":"강의 보기","id":"8042"}],"kind":""},{"t":"Can't help falling in love (가요 교재)","point":"","room":"","note":"","hl":false,"links":[{"label":"유튜브 영상","url":"https://youtu.be/aMHyPaQwf_g?feature=shared"}],"kind":"youtube"}]}]},{"id":"b6","num":"6️⃣","title":"3/4 (바운스셔플, 9/8)","short":"3/4 바운스","sections":[{"title":"대표 리듬과 예제곡","intro":"바운스 3/4박은 강의가 많지 않아서 꼭 필요한 것만 넣었습니다.","items":[{"t":"바운스(셔플)이 있는 3박자","point":"","room":"리듬레시피1","note":"","hl":false,"links":[{"label":"강의 보기","id":"556"}],"kind":""},{"t":"멜로디 위주의 반주팁 (예제곡과 함께)","point":"","room":"실전반주팁","note":"","hl":false,"links":[{"label":"강의 보기","id":"4076"}],"kind":""},{"t":"3/4을 9/8로 나의 영원하신 기업","point":"","room":"찬송가반주법","note":"","hl":false,"links":[{"label":"강의 보기","id":"74"}],"kind":""},{"t":"지금까지 지내온 것 (3/4)","point":"","room":"찬송가반주법","note":"","hl":false,"links":[{"label":"강의 보기","id":"6796"}],"kind":""},{"t":"태산을 넘어 (9/8)","point":"","room":"찬송가반주법","note":"","hl":false,"links":[{"label":"강의 보기","id":"3270"}],"kind":""}]}]},{"id":"b7","num":"7️⃣","title":"6/8 느린 (3박자계열)","short":"6/8 느린","sections":[{"title":"느린 6/8박자 강의와 연습하면 좋은 곡들","intro":"6/8박자는 크게 2가지가 있어요.\n우리가 보통 아는 6/8박자는 8분음표를 1박으로 따지는 그래서 한마디에 8분음표가 6개 들어가는 6/8박자요.\n이런 6/8박자는 3/4박자와 같은 계열입니다.\n3박자 계열이지요. 느린 6/8박은 아무래도 찬송가에 많지요~\n유월절 어린양의 피로는 원래 빠른 6/8박이나 천천히 연습해 보세요","items":[{"t":"다양한 주법으로 치는 6/8박자","point":"","room":"실전 꿀 반주팁","note":"","hl":false,"links":[{"label":"강의 보기","id":"75"}],"kind":""},{"t":"고요한 밤 거룩한 밤 쉬운 버전 (C) / 얌전 버전 (Bb)","point":"","room":"성탄 크리스마스","note":"","hl":false,"links":[{"label":"C 쉬운 버전","id":"7225"},{"label":"Bb 얌전 버전","id":"7226"}],"kind":""},{"t":"내 주를 가까이 3가지 반주법중 2가지","point":"","room":"찬송가 반주법","note":"","hl":false,"links":[{"label":"강의 보기","id":"1998"}],"kind":""},{"t":"그 맑고 환한 밤 중에 쉬운버전 (Bb)","point":"","room":"성탄 크리스마스","note":"","hl":false,"links":[{"label":"강의 보기","id":"7286"}],"kind":""},{"t":"유월절 어린양의 피로 초급 (원래 빠른 6/8이나 느리게 연습)","point":"","room":"난이도별 슬로우곡","note":"","hl":false,"links":[{"label":"강의 보기","id":"2617"}],"kind":""},{"t":"주 안에 있는 나에게 1편, 2편 (느리게 연습해 보세요)","point":"","room":"찬송가 반주법","note":"","hl":false,"links":[{"label":"강의 보기","id":"76"}],"kind":""},{"t":"한나의 노래 (어멋진 · 오른손 악보 추가)","point":"","room":"원포인트 어멋진","note":"","hl":false,"links":[{"label":"강의 보기","id":"8443"}],"kind":"","group":"추가된 최신 강의"},{"t":"한나의 노래 시범 연주","point":"","room":"지쌤반주시범","note":"","hl":false,"links":[{"label":"강의 보기","id":"8444"}],"kind":"","group":"추가된 최신 강의"},{"t":"박자 개념 정리 (6/8, 8/12, 3/4, 9/8)","point":"","room":"원포인트","note":"","hl":false,"links":[{"label":"강의 보기","id":"6915"}],"kind":"","group":"추가된 최신 강의"}]}]},{"id":"b8","num":"8️⃣","title":"6/8 빠른 (2박자계열)","short":"6/8 빠른","sections":[{"title":"빠른 6/8박자 대표 리듬과 연습곡들","intro":"위의 카테고리 중 느린 6/8박자 강의와 곡들을 먼저 연습해 주세요\n6/8박자는 점4분표를 한박으로 한 마디를 두박 느낌으로 연주합니다.","items":[{"t":"유월절 어린양의 피로 초급","point":"난이도별 슬로우곡 초급~고급, 초급은 필수로","room":"","note":"","hl":false,"links":[{"label":"강의 보기","id":"2617"}],"kind":""},{"t":"은혜로다 중급","point":"난이도별 슬로우 중,고급 초급은 기본 주법으로만","room":"","note":"","hl":false,"links":[{"label":"강의 보기","id":"2851"}],"kind":""},{"t":"교회여 일어나라 중급","point":"난이도별 슬로우 중,고급 초급은 기본 주법으로만","room":"","note":"","hl":false,"links":[{"label":"강의 보기","id":"3158"}],"kind":""},{"t":"주 안에 있는 나에게 #3","point":"찬송가 반주법 당김 주법으로 쳐보기","room":"","note":"","hl":false,"links":[{"label":"강의 보기","id":"77"}],"kind":""},{"t":"왕이신 하나님 높임을 받으소서 1,2","point":"6/8박자 꿀팁, 반주법","room":"","note":"","hl":false,"links":[{"label":"강의 보기","id":"7898"}],"kind":""},{"t":"빠른 6/8박자 당기는 리듬 어려워요?","point":"23.6.29 라방 편집 · 당기는 리듬","room":"","note":"","hl":false,"links":[{"label":"강의 보기","id":"7631"}],"kind":""},{"t":"쪼개고 당기는 6/8박자 완전 정복 (따~듯해 & 땀 닦아라)","point":"리듬 쪼개기 · 당기기","room":"","note":"","hl":false,"links":[{"label":"강의 보기","id":"8070"}],"kind":""}]}]},{"id":"b9","num":"9️⃣","title":"미디움16비트(둘째박붓점90~110)","short":"16비트 둘째박","sections":[{"title":"이 리듬 꼭 배워야죵 16비트 (둘째박 붓점 스타일) 90~110","intro":"위에 다른 리듬이 있지만 반주자들에게 활용도가 많은 16비트를 먼저 올립니다.\n16비트는 일단 일반적으로 미디움템포라고 그래요 스테이크도 아니고 미디움?\n미디움은 빠르지도 느리지도 않은 템포를 말해요. 90~110사이 정도요.\n95~100을 제일 일반적으로 많이 쓰는거 같아요. 잘모르면 요즘 어노인팅 찬송가 느낌?\n빠른곡은 130이상 칼립소 주법을 많이 쓰는데 그 템포에 비하면 템포가 엄청 느리죠?\n그치만 16비트로 쪼개서 리듬감있고 신나게 느껴진다는 사실.\n\n요즘엔 밴드로 하는 찬양단에서는 찬송가를 이런식으로 많이 부르종~\n그런데 둘째박 붓점 16비트는 슬로우곡 후렴에서 반복할때 해주어도 괜찮답니다. (대신 페달은 자주 떼지 않음)\n이건 곡 강의들 들으면 나와요.\n\n기본 주법 2가지만 익혀도 어느 정도 해결이 되는 반주법입니다.\n세컨 같은 경우나 좀 덜쳐야하는 밴드에서는 이 박자를 다치지 않아도 이 리듬을 타셔야 해요.\n만약 \"짠 짜~다 쿵따쿵 따쿵\"이라는 리듬이 기본 주법이면 (피아노 혼자)\n짠 짜~자 쿵따쿵 따쿵 에서 빨간색 이 부분 정도만 친다던지 이렇게 덜 칠 수 있는 방법이 있어요.\n\n그리고 둘째박 붓점, 첫째박 붓점은 우리끼리 소통하기 위해서 쓰는 말이지 다른 사람들은 쓰지 않는거 참고해 주세요.\n구음을 꼭 똑같이 따라해 주세요 만들어서 하지 마시고욤 ㅋㅋ\n\n그럼 리듬들 링크 걸께요. 앞 부분은 기본으로 꼭 해야 하는 리듬이구요.\n뒤로 갈수록 더 쪼개면 펑키 느낌이 납니다. 기본을 해놓구 점점 발전 시켜 보세요.","items":[{"t":"둘째박 붓점 16비트 (기본 2가지) - 짠 자 으짜 쿵쿵따쿵 | 짠 자 으짜 쿵따쿵 따쿵","point":"","room":"리듬레시피1","note":"","hl":false,"links":[{"label":"강의 보기","id":"904"}],"kind":""},{"t":"탑노트연습으로 기본 16비트 리듬 익히기","point":"","room":"탑노트연습 (Db) 다른키로 하셔도 되요.","note":"","hl":false,"links":[{"label":"강의 보기","id":"2852"}],"kind":""},{"t":"둘째박 붓점 16비트 (관련 강의)","point":"","room":"빠른곡 (1번)","note":"","hl":false,"links":[{"label":"강의 보기","id":"114"}],"kind":""},{"t":"둘째박 붓점16비트 응용 Funky한 느낌 1 - 짠 자 으짜 쿵따~쿵따쿵","point":"","room":"리듬레시피2","note":"","hl":false,"links":[{"label":"강의 보기","id":"3399"}],"kind":""},{"t":"둘째박 붓점16비트 응용 Funky한 느낌 2 - 쿵쿵따 으따 쿵쿵 따 으따","point":"","room":"리듬레시피2","note":"","hl":false,"links":[{"label":"강의 보기","id":"3400"}],"kind":""},{"t":"둘째박 붓점16비트 응용 Funky한 느낌3 - 쿵쿵 따~쿠따~쿠따쿠 딴 다쿠","point":"","room":"리듬레시피2 (어려우면 패스)","note":"","hl":false,"links":[{"label":"강의 보기","id":"3401"}],"kind":""},{"t":"둘째박 붓점 16비트 뽀개기 (자기 수준 되는데 까지)","point":"","room":"사이다반주팁","note":"","hl":false,"links":[{"label":"강의 보기","id":"6079"}],"kind":""}]},{"title":"16비트 미디움 템포 연습곡 모음 (둘째박 붓점 스타일)","intro":"지금 올려드리는 곡들은 16비트 기본 주법 2가지가 기본으로 된 후 나머지 곡들도 하셔야해요.\n키별연습곡이나 16비트 초급은 16비트를 위한 예비 연습 개념으로 연습하시면 좋습니다.\n그리고 예제로 올려드리는 연습곡들도 둘째박 붓점 16비트 기본 2가지 주법으로 먼저 칠 수 있는지 확인해 보시고 변화된 리듬을 쳐주세요.\n\n모바일에서 링크가 안 보이시면 화면을 왼쪽으로 드레그 하거나 화면을 가로로 전환해 주세요","items":[{"t":"내 입술로 (셋째박 쿵쿵)","point":"16비트 예습 전단계 리듬입니다","room":"키별연습곡","note":"","hl":false,"links":[{"label":"강의 보기","id":"3589"}],"kind":""},{"t":"문들아 머리들어라 (초) (셋째박 쿵쿵)","point":"16비트 예습 전단계 리듬입니다","room":"난이도별슬로우(N2)","note":"","hl":false,"links":[{"label":"강의 보기","id":"3416"}],"kind":""},{"t":"문들아 머리들어라 (중)","point":"16비트 2가지 리듬 애드립은 리듬후에","room":"난이도별슬로우(N2)","note":"","hl":false,"links":[{"label":"강의 보기","id":"3417"}],"kind":""},{"t":"파송의 노래 (1)","point":"슬로우지만 리듬감 있게 질때 적용가능","room":"슬로우곡(2번)","note":"","hl":false,"links":[{"label":"강의 보기","id":"25"}],"kind":""},{"t":"내 모든삶의행동 (초중)","point":"쿵쿵따~다 리듬","room":"난이도별빠른곡(N1)","note":"","hl":false,"links":[{"label":"강의 보기","id":"3559"}],"kind":""},{"t":"태산을 넘어 (1)","point":"둘째박붓점 16비트","room":"원포인트 쉬알찬","note":"","hl":false,"links":[{"label":"강의 보기","id":"6122"}],"kind":""},{"t":"죄에서 자유를 Funky하게 1","point":"리듬을 적용해서 쳐봅니다","room":"원포인트어멋진","note":"","hl":false,"links":[{"label":"강의 보기","id":"6095"}],"kind":""},{"t":"문들아 머리들어라 (고)","point":"기본리듬이 잘 된후 Funky한 느낌으로","room":"난이도별슬로우(N1) (난이도 있음)","note":"","hl":false,"links":[{"label":"강의 보기","id":"3418"}],"kind":""},{"t":"태산을 넘어 (2)","point":"더 Funky하게","room":"원포인트어멋진","note":"","hl":false,"links":[{"label":"강의 보기","id":"6125"}],"kind":""},{"t":"걱정말아요 그대 중","point":"곡중 16비트 부분","room":"가요","note":"","hl":false,"links":[{"label":"강의 보기","id":"2548"}],"kind":""},{"t":"너의 의미","point":"둘째박붓점16비트","room":"가요(레슨실황)","note":"","hl":false,"links":[{"label":"강의 보기","id":"1118"}],"kind":""},{"t":"살다보면","point":"둘째박붓점16비트","room":"가요(시범연주)","note":"","hl":false,"links":[{"label":"강의 보기","id":"6016"}],"kind":""},{"t":"내모든삶의행동(고)","point":"쿵쿵따다디쿵쿵따으따","room":"난이도별빠른곡(N1) (난이도 있음)","note":"","hl":false,"links":[{"label":"강의 보기","id":"3601"}],"kind":""},{"t":"주의이름높이며","point":"쿵쿵따~다 첫박 당기기 (기본리듬 된 후에 어려우면 첫박 당김은 빼세요)","room":"난이도별빠른곡(N1)","note":"","hl":false,"links":[{"label":"강의 보기","id":"3795"}],"kind":""},{"t":"주님한분만으로","point":"둘째박붓점16비트 멜로디첫박붓점병행","room":"난이도별빠른곡(N1)","note":"","hl":false,"links":[{"label":"강의 보기","id":"3663"}],"kind":""}]}]},{"id":"b10","num":"🔟","title":"미디움16비트(첫째박붓점90~110)","short":"16비트 첫째박","sections":[{"title":"이 리듬 꼭 배워야죵 (첫째박 붓점 16비트)","intro":"16비트는 둘째박 붓점 16비트가 더 쓰임새가 많아요 그래서 그것부터 하시는게 좋습니다.\n첫째박 붓점16비트의 경우는 멜로디가 이런 느낌으로 가는 경우에 주로 쓰지요.","items":[{"t":"첫째박 붓점 16비트 리듬","point":"","room":"리듬레시피1","note":"","hl":false,"links":[{"label":"강의 보기","id":"905"}],"kind":""},{"t":"칼립소에서 첫박만 다른 스타일","point":"","room":"리듬레시피2","note":"","hl":false,"links":[{"label":"강의 보기","id":"1774"}],"kind":""},{"t":"첫째박 붓점 16비트 뽀개기 (자기능력껏)","point":"","room":"사이다반주팁","note":"","hl":false,"links":[{"label":"강의 보기","id":"6079"}],"kind":""}]},{"title":"첫째박 붓점 16비트 연습하면 좋은곡들","intro":"대표 곡들입니다.","items":[{"t":"주님 한 분 만으로 (둘째박,첫째박 16비트 병행)","point":"","room":"난이도별 빠른곡","note":"","hl":false,"links":[{"label":"강의 보기","id":"3663"}],"kind":""},{"t":"하늘위의 주님 밖에 (중급)","point":"","room":"난이도별 빠른곡 고급은 옵션","note":"","hl":false,"links":[{"label":"강의 보기","id":"3911"}],"kind":""},{"t":"지금은 엘리야때 처럼","point":"","room":"빠른곡","note":"","hl":false,"links":[{"label":"강의 보기","id":"113"}],"kind":""},{"t":"태산을 넘어 험곡에 가도","point":"","room":"원포인트쉬알찬 어멋진은 능력껏 자유","note":"","hl":false,"links":[{"label":"강의 보기","id":"6122"}],"kind":""},{"t":"왕되신 주께 감사하세","point":"","room":"원포인트","note":"","hl":false,"links":[{"label":"강의 보기","id":"6161"}],"kind":""}]}]},{"id":"b11","num":"1️⃣1️⃣","title":"빠른곡(셔플 110~120)","short":"셔플","sections":[{"title":"셔플 리듬 이건 배워야죵~","intro":"붓점있는 찬송가는 셔플이라고 보시면 됩니다.\n악보에는 점8분음표 16분 음표로 되어있어도 셋잇단음표 중 가운데 없는 느낌으로 치는게 셔플이에요.","items":[{"t":"셔플로 치는 방법이란?","point":"","room":"빠른곡 1번 방","note":"","hl":false,"links":[{"label":"강의 보기","id":"102"}],"kind":""},{"t":"셔플 대표 리듬 4가지","point":"","room":"리듬레시피1","note":"","hl":false,"links":[{"label":"강의 보기","id":"1049"}],"kind":""},{"t":"탑노트 연습 Ab 셔플 (다른 키로 가능)","point":"","room":"만능탑노트 연습","note":"","hl":false,"links":[{"label":"강의 보기","id":"2589"}],"kind":""},{"t":"셔플 당기는 것이 어려울때 (야곱의축복)","point":"","room":"원포인트레슨실황","note":"","hl":false,"links":[{"label":"강의 보기","id":"6135"}],"kind":""},{"t":"셔플 리듬 응용 (찬송하라)","point":"","room":"리얼원포인트","note":"","hl":false,"links":[{"label":"강의 보기","id":"5319"}],"kind":""}]},{"title":"셔플 연습곡 모음","intro":"이 외에 빠른곡 찬송가 게시판 코너와 교재에 셔플 반주법이 많이 있습니다.","items":[{"t":"야곱의 축복 (당기는 스타일 / 셔플 대표 리듬 2번 / 새로운 패턴)","point":"","room":"빠른곡(교재 4번) / 원포인트","note":"","hl":false,"links":[{"label":"당기는 스타일","id":"8354"},{"label":"셔플 대표리듬2","id":"8366"},{"label":"새로운 패턴","id":"6135"},{"label":"빠른곡 교재","id":"116"}],"kind":""},{"t":"찬송하라","point":"","room":"원포인트 어멋진 (2마디 한 패턴 블루노트 5-6-b7)","note":"","hl":false,"links":[{"label":"강의 보기","id":"5319"}],"kind":""},{"t":"축복하라","point":"","room":"빠른곡 (1번교재)","note":"","hl":false,"links":[{"label":"강의 보기","id":"117"}],"kind":""},{"t":"나를 사랑하는 주님","point":"","room":"빠른곡 (1번교재)","note":"","hl":false,"links":[{"label":"강의 보기","id":"848"}],"kind":""},{"t":"참참참","point":"","room":"난이도별빠른곡(N1) 초,중","note":"","hl":false,"links":[{"label":"강의 보기","id":"4259"}],"kind":""},{"t":"성령받으라 (초, 중)","point":"","room":"난이도별빠른곡(N1) 초,중","note":"","hl":false,"links":[{"label":"초급","id":"4207"},{"label":"중급","id":"4208"}],"kind":""},{"t":"내게강같은평화","point":"","room":"난이도별빠른곡(N1) 초,중,고","note":"","hl":false,"links":[{"label":"강의 보기","id":"4564"}],"kind":""},{"t":"기도하자우리마음합하여","point":"","room":"난이도별 빠른곡(N1)","note":"","hl":false,"links":[{"label":"강의 보기","id":"4356"}],"kind":""},{"t":"나 주의 믿음 갖고","point":"","room":"난이도별빠른곡(N1) 중,고","note":"","hl":false,"links":[{"label":"강의 보기","id":"4687"}],"kind":""},{"t":"사람을 보며","point":"","room":"빠른곡 (1번교재)","note":"","hl":false,"links":[{"label":"강의 보기","id":"106"}],"kind":""},{"t":"살아계신 주","point":"","room":"난이도별 빠른곡(N1) 고","note":"","hl":false,"links":[{"label":"강의 보기","id":"4824"}],"kind":""}]}]},{"id":"b12","num":"1️⃣2️⃣","title":"기타 리듬","short":"기타 리듬","sections":[{"title":"컨트리(컨츄리) · 보사노바 리듬","intro":"다양한 장르의 리듬을 익히고 싶을 때 연습하면 좋은 컨트리(컨츄리)와 보사노바 강의 모음입니다.","items":[{"t":"보사노바 패턴 배워보기","point":"","room":"보사노바","note":"","hl":false,"links":[{"label":"강의 보기","id":"127"}],"kind":""},{"t":"보사노바 연습 1번 (N3교재 79페이지~)","point":"","room":"하싫연 중 반주팁 (N3)","note":"","hl":false,"links":[{"label":"강의 보기","id":"7088"}],"kind":""},{"t":"아주먼옛날 (고급-보사노바)","point":"","room":"난이도별 빠른곡 (N1)","note":"","hl":false,"links":[{"label":"강의 보기","id":"1428"}],"kind":""},{"t":"내 진정 사모하는 (컨트리 스타일)","point":"","room":"레슨 영상","note":"","hl":false,"links":[{"label":"강의 보기","id":"445"}],"kind":""},{"t":"변찮는 주님의 사랑과 (270장) 초급·중고급 (컨츄리 & 블루노트 애드립)","point":"","room":"찬송가 반주법","note":"","hl":false,"links":[{"label":"강의 보기","id":"833"}],"kind":""}]}]}];
+
+  var ESC = {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"};
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return ESC[c];}); }
+  function compact(s){ return String(s==null?"":s).toLowerCase().replace(/\s+/g,""); }
+  function paras(s){
+    return String(s||"").split(/\n+/).filter(function(p){return p.trim();})
+      .map(function(p){return "<p>"+esc(p)+"</p>";}).join("");
+  }
+
+  // ---- search index & totals
+  var TOT = {items:0, links:0, sections:0};
+  BOARDS.forEach(function(b){
+    b.items=0; b.links=0;
+    b.sections.forEach(function(sec){
+      TOT.sections++;
+      sec.items.forEach(function(it){
+        it.h = compact([b.title, b.short, sec.title, it.t, it.point, it.room, it.note, it.group].join(" "));
+        b.items++; b.links += it.links.length; TOT.items++; TOT.links += it.links.length;
+      });
+    });
+  });
+
+  var app=document.getElementById("app");
+  var pillsEl=document.getElementById("pills");
+  var qEl=document.getElementById("q");
+  var clearBtn=document.getElementById("clearBtn");
+  var summaryEl=document.getElementById("summary");
+  var emptyEl=document.getElementById("empty");
+  var heroStat=document.getElementById("heroStat");
+
+  heroStat.textContent = BOARDS.length + "개 주제 · " + TOT.items + "개 강의 · " + TOT.links + "개 링크";
+
+  var curCat="all", curQ="";
+
+  // ---- pills
+  var pillDefs=[{id:"all",label:"전체"}].concat(BOARDS.map(function(b){return {id:b.id,label:b.short};}));
+  pillsEl.innerHTML = pillDefs.map(function(p){
+    return '<button type="button" class="pill'+(p.id==="all"?" active":"")+'" data-cat="'+esc(p.id)+'" role="tab">'+esc(p.label)+"</button>";
+  }).join("");
+  pillsEl.addEventListener("click",function(e){
+    var btn=e.target.closest(".pill"); if(!btn) return;
+    curCat=btn.getAttribute("data-cat");
+    Array.prototype.forEach.call(pillsEl.children,function(el){
+      el.classList.toggle("active", el===btn);
+    });
+    render();
+    window.scrollTo({top:document.querySelector(".sticky").offsetTop,behavior:"smooth"});
+  });
+
+  // ---- item html
+  function itemHtml(it){
+    var h='<div class="item'+(it.hl?" hl":"")+'">';
+    h+='<div class="it-top"><h4 class="it-title">'+esc(it.t)+"</h4>";
+    if(it.hl) h+='<span class="star">★ 꼭 연습 추천</span>';
+    h+="</div>";
+    var meta="";
+    if(it.point) meta+='<span class="chip">'+esc(it.point)+"</span>";
+    if(it.room) meta+='<span class="room">'+esc(it.room)+"</span>";
+    if(meta) h+='<div class="it-meta">'+meta+"</div>";
+    if(it.note) h+='<p class="it-note">'+esc(it.note).replace(/\n/g,"<br>")+"</p>";
+    if(it.links && it.links.length){
+      h+='<div class="links">'+it.links.map(function(l){
+        var href=l.url||("https://cafe.naver.com/banjupang/"+l.id);
+        return '<a class="btn" href="'+esc(href)+'" target="_blank" rel="noopener noreferrer">▶ '+esc(l.label||"강의 보기")+"</a>";
+      }).join("")+"</div>";
+    } else {
+      h+='<span class="soon">강의 준비 중</span>';
+    }
+    return h+"</div>";
+  }
+
+  // ---- render
+  function render(){
+    var tokens=compact(curQ).split(/\s+/).filter(Boolean);
+    var html="", shown=0, shownLinks=0, boardsShown=0;
+
+    BOARDS.forEach(function(b){
+      if(curCat!=="all" && curCat!==b.id) return;
+      var parts=[], bCount=0;
+      b.sections.forEach(function(sec){
+        var items = tokens.length
+          ? sec.items.filter(function(it){ return tokens.every(function(t){return it.h.indexOf(t)>=0;}); })
+          : sec.items;
+        if(!items.length) return;
+        bCount += items.length;
+        items.forEach(function(it){ shownLinks += it.links.length; });
+        var s='<div class="sec">';
+        s+='<h3 class="sec-title">'+esc(sec.title)+'<span class="sec-count">'+items.length+"</span></h3>";
+        if(sec.intro) s+='<details class="intro"><summary><span>리듬 설명 · 강의 안내</span><span class="chev">▼</span></summary><div class="intro-body">'+paras(sec.intro)+"</div></details>";
+        var lastGroup=null;
+        items.forEach(function(it){
+          if(it.group && it.group!==lastGroup){ s+='<div class="group-label">'+esc(it.group)+"</div>"; lastGroup=it.group; }
+          s+=itemHtml(it);
+        });
+        if(sec.foot) s+='<p class="foot">'+esc(sec.foot)+"</p>";
+        parts.push(s+"</div>");
+      });
+      if(!bCount) return;
+      boardsShown++;
+      shown+=bCount;
+      html+='<section class="board" id="'+esc(b.id)+'">';
+      html+='<div class="board-head"><span class="board-num">'+esc(b.num)+"</span><div>";
+      html+="<h2>"+esc(b.title)+"</h2>";
+      html+='<p class="board-meta">'+bCount+"개 강의 · "+b.links+"개 링크</p></div></div>";
+      html+=parts.join("");
+      html+="</section>";
+    });
+
+    app.innerHTML=html;
+    emptyEl.hidden = shown>0;
+    if(tokens.length){
+      summaryEl.innerHTML = "‘"+esc(curQ)+"’ 검색 결과 <b>"+shown+"개</b> 강의 · "+shownLinks+"개 링크";
+    } else if(curCat!=="all"){
+      var cur=BOARDS.filter(function(b){return b.id===curCat;})[0];
+      summaryEl.innerHTML = esc(cur.title)+" <b>"+shown+"개</b> 강의 · "+shownLinks+"개 링크";
+    } else {
+      summaryEl.innerHTML = "전체 <b>"+TOT.items+"개</b> 강의 · "+TOT.links+"개 링크 · 빠르기 "+BOARDS.length+"개 주제";
+    }
+    clearBtn.classList.toggle("show", !!curQ);
+  }
+
+  // ---- events
+  var tId=null;
+  qEl.addEventListener("input",function(){
+    clearTimeout(tId);
+    tId=setTimeout(function(){ curQ=qEl.value; render(); },90);
+  });
+  clearBtn.addEventListener("click",function(){
+    qEl.value=""; curQ=""; render(); qEl.focus();
+  });
+
+  // ---- back to top
+  var toTop=document.getElementById("toTop");
+  window.addEventListener("scroll",function(){
+    toTop.classList.toggle("show", window.scrollY>600);
+  },{passive:true});
+  toTop.addEventListener("click",function(){ window.scrollTo({top:0,behavior:"smooth"}); });
+
+  render();
+})();
+</script>
+</body>
+</html>
