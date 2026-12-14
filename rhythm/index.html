@@ -260,11 +260,12 @@
     app.innerHTML=html;
     emptyEl.hidden = shown>0;
     if(tokens.length){
+      summaryEl.hidden=false;
       summaryEl.innerHTML = "‘"+esc(curQ)+"’ 검색 결과 <b>"+shown+"개</b> 강의 · "+shownLinks+"개 링크";
     } else if(curCat!=="all"){
-      var cur=BOARDS.filter(function(b){return b.id===curCat;})[0];
-      summaryEl.innerHTML = esc(cur.title)+" <b>"+shown+"개</b> 강의 · "+shownLinks+"개 링크";
+      summaryEl.hidden=true;
     } else {
+      summaryEl.hidden=false;
       summaryEl.innerHTML = "전체 <b>"+TOT.items+"개</b> 강의 · "+TOT.links+"개 링크 · 빠르기 "+BOARDS.length+"개 주제";
     }
     clearBtn.classList.toggle("show", !!curQ);
