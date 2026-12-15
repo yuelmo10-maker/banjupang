@@ -904,16 +904,19 @@ var BOOKS = [
       },
       {
         "s": "종류별 369 반주법 · 3/4 1) 일반적인 리듬",
+        "q": "3/4박자 3박자",
         "p": "11",
         "url": "https://cafe.naver.com/banjupang/544"
       },
       {
         "s": "종류별 369 반주법 · 3/4 2) 바운스",
+        "q": "3/4박자 3박자",
         "p": "14",
         "url": "https://cafe.naver.com/banjupang/556"
       },
       {
         "s": "3박자를 9/8박자로 바꾸기 (나의 영원하신기업)",
+        "q": "3/4박자 3박자",
         "p": "15",
         "url": "https://cafe.naver.com/banjupang/74"
       },
@@ -4687,6 +4690,7 @@ var BOOKS = [
       {
         "s": "생일 축하 합니다",
         "n": "3/4 셔플",
+        "q": "3/4박자 3박자",
         "p": "17",
         "url": "https://cafe.naver.com/banjupang/659",
         "board": "성탄·가요 · 가요등 (구 강의)"
@@ -6919,7 +6923,7 @@ function renderBooks() {
     var hits = [];
     filteredBooks.forEach(function(b) {
       b.items.forEach(function(it) {
-        var hay = [it.s, it.k || "", it.n || "", b.title].join(" ").toLowerCase();
+        var hay = [it.s, it.k || "", it.n || "", it.q || "", b.title].join(" ").toLowerCase();
         if (hay.indexOf(ql) !== -1) {
           hits.push({ book: b, item: it });
         }
