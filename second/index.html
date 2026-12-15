@@ -42,8 +42,8 @@
   .guide>summary::marker{content:""}
   .g-row{display:flex;align-items:center;gap:8px}
   .g-title{flex:1;min-width:0;font-size:15px;font-weight:800;color:var(--deep);letter-spacing:-.02em;word-break:keep-all}
-  .g-arrow{flex:0 0 auto;font-size:11px;line-height:1;color:var(--accent);transition:transform .2s ease}
-  .guide[open] .g-arrow{transform:rotate(180deg)}
+  .g-arrow{flex:0 0 auto;width:8px;height:8px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg);margin:0 4px 4px 0;transition:transform .2s ease}
+  .guide[open] .g-arrow{transform:rotate(225deg);margin:0 4px -2px 0}
   .g-sub{display:block;margin-top:3px;font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:-.01em}
   .guide[open] .g-row{padding-bottom:9px;border-bottom:1px solid var(--line)}
   .g-body{padding:11px 13px 14px}
@@ -120,7 +120,7 @@
 <main>
   <details class="guide" id="guide">
     <summary>
-      <span class="g-row"><span class="g-title">🎹 세컨 건반의 역할과 음색</span><span class="g-arrow" aria-hidden="true">▾</span></span>
+      <span class="g-row"><span class="g-title">🎹 세컨 건반의 역할과 음색</span><span class="g-arrow" aria-hidden="true"></span></span>
       <span class="g-sub">음색 · 메인 반주법 · 카피 요령 · 피아노 응용</span>
     </summary>
     <div class="g-body">
