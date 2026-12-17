@@ -87,7 +87,6 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    margin-top: 12px;
     padding: 8px 15px;
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.18);
@@ -99,6 +98,21 @@
   }
   .hero-link:active {
     background: rgba(255, 255, 255, 0.32);
+  }
+  .hero-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .hero-link.beginner {
+    background: #FFFFFF;
+    border-color: #FFFFFF;
+    color: #8A1F8F;
+  }
+  .hero-link.beginner:active {
+    background: #F7E4FB;
   }
   .nav-bar {
     position: sticky;
@@ -284,7 +298,10 @@
     <div class="badge">JISAM BANJU</div>
     <h1>신입생 필독&amp;커리큘럼</h1>
     <p class="hero-sub">반주법 커리큘럼 및 수업 안내</p>
-    <a class="hero-link" href="https://yuelmo10-maker.github.io/banjupang/catalog/" target="_blank" rel="noopener">🎹 1,143강 전체 강의 목차 보기 →</a>
+    <div class="hero-links">
+      <a class="hero-link beginner" href="https://yuelmo10-maker.github.io/banjupang/catalog/#beginner" target="_blank" rel="noopener">📗 초급 목차 바로가기 →</a>
+      <a class="hero-link" href="https://yuelmo10-maker.github.io/banjupang/catalog/" target="_blank" rel="noopener">🎹 1,143강 전체 강의 목차 보기 →</a>
+    </div>
   </header>
 
   <nav class="nav-bar" aria-label="커리큘럼 바로가기">
@@ -357,6 +374,10 @@
             </div>
           </div>
         </details>
+      </div>
+
+      <div class="card-actions">
+        <a class="card-btn" href="https://yuelmo10-maker.github.io/banjupang/catalog/#beginner" target="_blank" rel="noopener">📗 초급 목차 바로가기 →</a>
       </div>
     </section>
 

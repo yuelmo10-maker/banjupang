@@ -178,7 +178,43 @@ chips.forEach(btn => {
     activeCat = btn.dataset.cat;
     chips.forEach(c => c.classList.toggle("active", c === btn));
     filterAll();
+    if (history.replaceState) {
+      const base = location.pathname + location.search;
+      history.replaceState(null, "", activeCat === "all" ? base : base + "#" + activeCat);
+    }
   });
+});
+
+/* 보드 바로가기: catalog/#beginner 또는 catalog/?board=초급 로 들어오면 그 탭을 열어 준다 */
+const CAT_ALIASES = {
+  beginner: "beginner", "초급": "beginner", "초급강의": "beginner", "초급 강의": "beginner",
+  onepoint: "onepoint", "원포인트": "onepoint",
+  tips: "tips", "반주팁": "tips",
+  difficulty: "difficulty", "난이도별": "difficulty", "난이도": "difficulty",
+  old_songs: "old_songs", "구곡": "old_songs", "구 곡 강의": "old_songs",
+  hymn: "hymn", "찬송가": "hymn",
+  second: "second", "세컨건반": "second",
+  christmas_pop: "christmas_pop", "성탄": "christmas_pop", "성탄가요": "christmas_pop", "성탄·가요": "christmas_pop"
+};
+function catFromUrl() {
+  const params = new URLSearchParams(location.search);
+  const raw = (location.hash ? location.hash.slice(1) : "") || params.get("board") || params.get("cat") || "";
+  let key = raw;
+  try { key = decodeURIComponent(raw); } catch (e) {}
+  key = key.trim();
+  if (!key) return null;
+  return CAT_ALIASES[key.toLowerCase()] || CAT_ALIASES[key] || null;
+}
+function applyCat(cat) {
+  activeCat = cat;
+  chips.forEach(c => c.classList.toggle("active", c.dataset.cat === cat));
+  filterAll();
+}
+const initialCat = catFromUrl();
+if (initialCat) applyCat(initialCat);
+window.addEventListener("hashchange", () => {
+  const cat = catFromUrl();
+  if (cat && cat !== activeCat) applyCat(cat);
 });
 
 qEl.addEventListener("input", () => {
