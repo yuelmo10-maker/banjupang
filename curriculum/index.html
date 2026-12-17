@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>신입생 필독&amp;커리큘럼</title>
+<style>
+  :root {
+    --bg: #FDF7FB;
+    --surface: #FFFFFF;
+    --sub: #FAF2F8;
+    --text: #241526;
+    --muted: #644D68;
+    --accent: #A21CAF;
+    --accent-2: #DB2777;
+    --accent-soft: #FAE8FF;
+    --border: #EED5EC;
+    --shadow: 0 3px 14px rgba(134, 25, 143, 0.07);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #170F1B;
+      --surface: #221728;
+      --sub: #1C1221;
+      --text: #FAF2FC;
+      --muted: #CEB6D4;
+      --accent: #E879F9;
+      --accent-2: #F472B6;
+      --accent-soft: #3B1E46;
+      --border: #43284D;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 64px;
+  }
+  html, body { min-height: 100%; }
+  body {
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    padding: 16px 16px calc(40px + env(safe-area-inset-bottom));
+  }
+  .wrap {
+    max-width: 600px;
+    margin: 0 auto;
+    min-width: 0;
+  }
+  .hero {
+    background: linear-gradient(135deg, #DB2777 0%, #9333EA 55%, #6D28D9 100%);
+    color: #FFFFFF;
+    border-radius: 20px;
+    padding: 20px 18px;
+    text-align: center;
+    margin-bottom: 12px;
+    box-shadow: 0 6px 20px rgba(147, 51, 234, 0.22);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #FCE7F3;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    padding: 3px 11px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .hero h1 {
+    font-family: Hahmlet, Pretendard, serif;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  .hero-sub {
+    margin-top: 5px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #FCE7F3;
+  }
+  .hero-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+    padding: 8px 15px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .hero-link:active {
+    background: rgba(255, 255, 255, 0.32);
+  }
+  .nav-bar {
+    position: sticky;
+    top: 8px;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background: var(--bg);
+    padding: 6px 2px 10px;
+    margin-bottom: 8px;
+    min-width: 0;
+  }
+  .nav-row {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    min-width: 0;
+  }
+  .nav-row::-webkit-scrollbar { display: none; }
+  .nav-pill {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(147, 51, 234, 0.06);
+  }
+  .nav-pill.active, .nav-pill:active {
+    background: linear-gradient(135deg, var(--accent-2), var(--accent));
+    color: #FFFFFF;
+    border-color: transparent;
+  }
+  .cards {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    color: var(--text);
+    box-shadow: var(--shadow);
+    scroll-margin-top: 108px;
+  }
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    color: #FFFFFF;
+    background: linear-gradient(135deg, var(--accent-2), var(--accent));
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .card-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .card-sub {
+    font-size: 13.5px;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .folders {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  details.folder {
+    background: var(--sub);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  details.folder summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 12px 14px;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    user-select: none;
+  }
+  details.folder summary::-webkit-details-marker {
+    display: none;
+  }
+  details.folder summary::after {
+    content: "▸";
+    font-size: 14px;
+    color: var(--accent);
+    transition: transform 0.15s ease;
+    flex-shrink: 0;
+  }
+  details.folder[open] summary::after {
+    transform: rotate(90deg);
+  }
+  details.folder[open] summary {
+    border-bottom: 1px solid var(--border);
+  }
+  .folder-body {
+    padding: 12px 14px;
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .folder-body strong {
+    color: var(--text);
+  }
+  .card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .card-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 7px 12px;
+    text-decoration: none;
+  }
+  .card-btn:active {
+    opacity: 0.8;
+  }
+  .footer-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .footer-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #DB2777, #9333EA);
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .footer-btn.secondary {
+    background: var(--surface);
+    color: var(--accent);
+    border: 1.5px solid var(--border);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="badge">JISAM BANJU</div>
+    <h1>신입생 필독&amp;커리큘럼</h1>
+    <p class="hero-sub">반주법 커리큘럼 및 수업 안내</p>
+    <a class="hero-link" href="https://yuelmo10-maker.github.io/banjupang/catalog/" target="_blank" rel="noopener">🎹 1,143강 전체 강의 목차 보기 →</a>
+  </header>
+
+  <nav class="nav-bar" aria-label="커리큘럼 바로가기">
+    <div class="nav-row">
+      <a class="nav-pill active" href="#cur1">커리큘럼 1</a>
+      <a class="nav-pill" href="#cur2">커리큘럼 2</a>
+      <a class="nav-pill" href="#cur3">커리큘럼 3</a>
+      <a class="nav-pill" href="#cur4">커리큘럼 4</a>
+      <a class="nav-pill" href="#cur5">커리큘럼 5</a>
+      <a class="nav-pill" href="#cur6">커리큘럼 6</a>
+    </div>
+    <div class="nav-row">
+      <a class="nav-pill" href="#practice">연습방법</a>
+      <a class="nav-pill" href="#terms">용어정리</a>
+      <a class="nav-pill" href="https://cafe.naver.com/banjupang/745" target="_blank" rel="noopener">💬 수강생 후기 ↗</a>
+      <a class="nav-pill" href="https://yuelmo10-maker.github.io/banjupang/catalog/" target="_blank" rel="noopener">🎹 1,143강 전체 목차 ↗</a>
+    </div>
+  </nav>
+
+  <div class="cards">
+    <section class="card" id="cur1">
+      <div class="card-top">
+        <span class="tag">커리큘럼 1</span>
+      </div>
+      <div class="card-title">초급 기본기 공부하는 순서 추천</div>
+      <div class="card-sub">초급 기본기는 이 순서대로 따라가세요. 각 폴더를 누르면 설명이 펼쳐집니다.</div>
+
+      <div class="folders">
+        <details class="folder">
+          <summary>📁 1. 코드익히기 1 (전위·자리바꿈)</summary>
+          <div class="folder-body">
+            무조건 코드를 외우기보다 <strong>코드 만드는 방법을 이해</strong>하는 것이 핵심이에요. 메이저와 마이너를 비교해 자리바꿈(전위)을 익히고, 4·8비트 리듬으로 멜로디를 탑노트로 쳐 보며 성취감을 먼저 느껴요.
+          </div>
+        </details>
+
+        <details class="folder">
+          <summary>📁 2. 만능 탑노트 연습</summary>
+          <div class="folder-body">
+            코드를 알기만 한다고 반주를 할 수 있는 것은 아니에요. 반주는 코드가 우선이기는 하나 <strong>리듬이 병행되어야 합니다.</strong> <strong>이걸 연습하는 것이 바로 만능 탑노트 연습이에요.</strong> 조별로 나오는 <strong>가족 코드(다이아토닉 코드)</strong>들이 실제 노래 반주에 가장 많이 사용하는 진행이기 때문에, 만능 탑노트로 조별 가족 코드와 리듬을 동시에 익혀 보세요. CCM은 <strong>E키까지</strong>, 찬송가는 플랫키까지 추천해요. (리듬레시피 1은 탑노트 연습을 하면 자연스럽게 몇 가지가 병행돼요.)
+          </div>
+        </details>
+
+        <details class="folder">
+          <summary>📁 3. 코드익히기 2 (반주 풍성하게 하기)</summary>
+          <div class="folder-body">
+            다음 순서로는 코드익히기 2에서 <strong>세븐(7th), 서스포(sus4)</strong> 등의 코드를 연습하여 반주를 한층 더 풍성하게 할 수 있어요.
+          </div>
+        </details>
+
+        <details class="folder">
+          <summary>📁 4. 키별 연습곡 병행</summary>
+          <div class="folder-body">
+            만능 탑노트를 <strong>E키까지 우선 연습한 뒤 키별 연습곡을 병행</strong>하는 것을 추천해요. 코드를 연습해도 <strong>실제 곡에 적용해 봐야 손에 익고 반주가 완성되기 때문이에요.</strong> 리뉴얼된 교재의 <strong>탑노트 가이드</strong>를 참고하여 실제 곡에 적용해 보세요. (필수 반주팁에서 송폼 확인!)
+          </div>
+        </details>
+
+        <details class="folder">
+          <summary>📁 5. 하싫연 (선택 · 이론 &amp; 12키 짝꿍 연습)</summary>
+          <div class="folder-body">
+            <strong>하싫연</strong>(하기 싫은 연습 그러나 나에게 꼭 필요한 연습)에서 <strong>이론적인 코드 공부는 패스하더라도, 12키 짝꿍 연습은 추천해요.</strong>
+          </div>
+        </details>
+
+        <details class="folder">
+          <summary>📁 6. 초급 반주자 필수 (빠르기·장르별 리듬)</summary>
+          <div class="folder-body">
+            초급이어도 <strong>반주자인 경우는 취미와 달라서 급하게 알아야 할 것들이 많아요.</strong> 현재 반주를 하고 있거나 급히 준비해야 하는 <strong>초급 반주자</strong>라면, 기본기와 함께 <strong>빠르기·장르별 리듬</strong>에서 박자와 장르별 리듬을 하나씩 꼭 병행하세요.
+            <div class="card-actions">
+              <a class="card-btn" href="https://yuelmo10-maker.github.io/banjupang/rhythm/" target="_blank" rel="noopener">🥁 빠르기·장르별 리듬 바로 찾기 ›</a>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="card" id="cur2">
+      <div class="card-top">
+        <span class="tag">커리큘럼 2</span>
+      </div>
+      <div class="card-title">빠르기와 장르별 리듬 추천</div>
+      <div class="card-sub">지쌤이 개인 레슨에서도 이 순서대로 리듬 주법을 알려주는 구성이에요. (새 강의가 아니라 기존 핵심 강의 모음)</div>
+
+      <div class="folders">
+        <details class="folder">
+          <summary>📁 왜 빠르기·장르별 리듬을 공부할까요?</summary>
+          <div class="folder-body">
+            코드만 안다고 반주가 되지 않고, <strong>그 곡에 맞는 주법</strong>을 이용해야 해요. 괄호 안의 숫자(템포)는 실제로 많이 쓰이는 빠르기이며, 그 빠르기에 맞는 리듬들이 정리되어 있어요.
+          </div>
+        </details>
+
+        <details class="folder">
+          <summary>📁 초급 vs 반주자 공부 기준</summary>
+          <div class="folder-body">
+            <strong>초급</strong>은 자기가 소화할 수 있는 리듬까지만 하세요(개인차 있음). 보통 <strong>4/4 일부와 3/4박자, 빠른곡 당기는 스타일</strong>만 해도 반주가 됩니다(키별 연습곡 수준).<br><br>
+            <strong>반주자</strong>는 대표 리듬이라도 하나씩 꼭 공부하고 좀 더 다양한 박자를 익혀 두세요. 한 장르를 다 끝내지 않고 개념만 공부해도 음악을 보는 눈이 넓어져요.
+          </div>
+        </details>
+      </div>
+
+      <div class="card-actions">
+        <a class="card-btn" href="https://yuelmo10-maker.github.io/banjupang/rhythm/" target="_blank" rel="noopener">🥁 빠르기·장르별 리듬 바로 가기 ›</a>
+      </div>
+    </section>
+
+    <section class="card" id="cur3">
+      <div class="card-top">
+        <span class="tag">커리큘럼 3</span>
+      </div>
+      <div class="card-title">실전 곡 강의의 핵심</div>
+      <div class="card-sub">곡 강의는 반찬과 같아요. 내가 좋아하는 곡과 난이도로 선택해 보세요.</div>
+
+      <div class="folders">
+        <details class="folder">
+          <summary>📁 1. 음악을 많이 듣는 것이 먼저예요</summary>
+          <div class="folder-body">
+            학생분들의 가장 큰 고민 중 하나가 <strong>음악을 너무 안 듣는 것</strong>이에요. 이론 공부도 중요하지만, 음악을 많이 들어야 곡의 느낌과 스타일을 파악해 처음 보는 곡도 반주 아이디어를 떠올리기 훨씬 유리해요.
+          </div>
+        </details>
+
+        <details class="folder">
+          <summary>📁 2. 카피가 아닌 편곡 · 난이도별 연습곡</summary>
+          <div class="folder-body">
+            원곡 그대로 카피하지 않고, 원곡 느낌을 살려 <strong>초급에서 배운 주법과 반주팁을 적용한 편곡</strong>을 배워요. 키별 연습곡 후에는 <strong>난이도별 슬로우곡·빠른곡</strong>에서 같은 곡을 초·중·고급으로 연습할 수 있어요. (취향 따라 선택 가능 / <strong>초급 반주자도 16비트 반주는 요즘 필수!</strong>)
+          </div>
+        </details>
+
+        <details class="folder">
+          <summary>📁 3. 원포인트는 사랑입니다 (쉬알찬·어멋진·리얼)</summary>
+          <div class="folder-body">
+            최신 명강의들은 주로 원포인트에 올라가요. <strong>쉬알찬</strong>(쉬운데 알찬 초·중급), <strong>어멋진</strong>(어려운데 멋진 중·고급), <strong>리얼</strong>(질문곡 위주 즉흥 강의)로 나뉘어요. 쉬알찬에서 어멋진 아이디어를 일부 얻어 쓸 수도 있고, 악보만 보지 말고 <strong>애드립·전주·후주·리하모니·빌드업</strong> 패턴이 어떻게 쓰였는지 강의와 함께 연구해 보세요!
+          </div>
+        </details>
+
+        <details class="folder">
+          <summary>📁 4. 악보 잘 보는 분 vs 못 보는 분 활용법</summary>
+          <div class="folder-body">
+            <strong>악보를 잘 보는 경우:</strong> 악보는 참고용! 클래식처럼 계이름으로 다 외우지 말고 코드·보이싱·동작 패턴을 연구하며 <strong>오른손 위주로만</strong> 보세요.<br><br>
+            <strong>악보를 잘 못 보는 경우:</strong> 오른손은 <strong>탑노트(맨 윗음)의 흐름</strong>만, 왼손은 <strong>영어 음이름과 주법</strong>만 알면 칠 수 있어요. 동작과 패턴을 익혀 매너리즘에서 벗어나세요!
+          </div>
+        </details>
+
+        <details class="folder">
+          <summary>📁 5. 결론 · 100% 똑같이보다 핵심 패턴을 내 것으로</summary>
+          <div class="folder-body">
+            매주 반주할 곡은 바뀌지만 <strong>결국 반주는 패턴</strong>으로 되어 있어요. 100% 똑같이 치려 하지 말고, 강의 속 <strong>핵심 포인트를 내 것으로</strong> 만들어 여러 곡에 써먹으세요!
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="card" id="cur4">
+      <div class="card-top">
+        <span class="tag">커리큘럼 4</span>
+      </div>
+      <div class="card-title">반주팁은 반주의 보물 창고</div>
+      <div class="card-sub">유튜브에 맛보기도 없는, 지쌤이 아낌없이 나눠 드리는 비법 모음이에요.</div>
+
+      <div class="folders">
+        <details class="folder">
+          <summary>📁 어떤 분에게 좋을까요?</summary>
+          <div class="folder-body">
+            <strong>현재 반주를 하시는 분들에게 아주 좋아요.</strong> 밥을 할 줄 아는 사람이 다시마를 넣어 밥맛을 살리거나, 라면을 더 쫄깃하게 끓이고 부재료를 넣는 것처럼 <strong>내 반주를 '맛집'으로 만드는 비법들</strong>이 들어 있는 보물 창고예요.
+          </div>
+        </details>
+
+        <details class="folder">
+          <summary>📁 어떤 강의들이 들어 있나요?</summary>
+          <div class="folder-body">
+            <strong>2분 꿀팁, 실전꿀반주팁, 사이다반주팁, 인트로, 16비트 아르페지오 패턴, 필수 반주팁</strong> 등 곡의 맛을 살리는 실전 노하우가 가득합니다.
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="card" id="cur5">
+      <div class="card-top">
+        <span class="tag">커리큘럼 5</span>
+      </div>
+      <div class="card-title">찬송가 반주법의 원리</div>
+      <div class="card-sub">"악보대로 못 쳐서 코드로 친다"는 선입견을 깨고, 4성부보다 쉬우면서도 풍성한 소리를 내는 반주법이에요.</div>
+
+      <div class="folders">
+        <details class="folder">
+          <summary>📁 1. 왜 코드로 찬송가를 치나요?</summary>
+          <div class="folder-body">
+            찬송가는 원래 4성부(소·알·테·베) 노래하는 사람을 위한 악보로, 코드를 양손에 2개씩 나눈 것과 같아요. 코드로 치면 4성부보다 <strong>훨씬 풍성하게</strong>(5부 양전버전: 왼손 2개 + 오른손 3개, 1단계 필수 연습) 칠 수 있고, <strong>멜로디를 탑노트</strong>로 잡아 악보를 잘 못 봐도 연주할 수 있으며, <strong>4절까지 매 절 다르게 주법 변화</strong>를 줄 수 있어요.
+          </div>
+        </details>
+
+        <details class="folder">
+          <summary>📁 2. 찬송가 코드 반주 핵심 3가지</summary>
+          <div class="folder-body">
+            <strong>① 박자별 강세:</strong> 4/4박자는 1·3째 박에 코드와 왼손을 치고, 2·4째 박은 멜로디만 쳐도 돼요.<br><br>
+            <strong>② 코드의 3음이 핵심:</strong> 3음(C는 미, F는 라, G는 시)은 알토나 테너에 있을 수 있으니 알토·소프라노만 치면 안 돼요. 운지상 2개만 칠 때도 <strong>3음만 살아 있으면</strong> 괜찮아요.<br><br>
+            <strong>③ 소프라노·베이스 &amp; 4성부 분석:</strong> 대충 나온 코드표는 반주를 썰렁하게 만들어요. 화음이 바뀔 때 4성부를 분석해 코드를 제대로 달아 주면 찬송가 느낌이 훨씬 살아나요.
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="card" id="cur6">
+      <div class="card-top">
+        <span class="tag">커리큘럼 6</span>
+      </div>
+      <div class="card-title">세컨 건반 (Aux Keys)의 역할과 음색</div>
+      <div class="card-sub">스트링·브라스·Organ·Synth 등 다양한 음색을 다루는 실전 연주 (165강)입니다.</div>
+
+      <div class="folders">
+        <details class="folder">
+          <summary>📁 1. 세컨 건반도 메인 반주법이 기본이에요</summary>
+          <div class="folder-body">
+            세컨 건반은 오히려 메인 이상의 음악성이 필요해요. <strong>피아노로 라인을 만들 수 있어야</strong> 세컨으로도 응용할 수 있고(애드립 만드는 원리는 어느 악기든 같아요), 곡의 <strong>장르와 리듬</strong>을 알아야 리듬을 타면서 브라스·오르간도 만들 수 있어요.
+          </div>
+        </details>
+
+        <details class="folder">
+          <summary>📁 2. 카피 요령 &amp; 피아노 애드립으로 역활용하기</summary>
+          <div class="folder-body">
+            유명 곡 카피는 <strong>잘 들리는 음 위주</strong>로 하고, 모든 악기가 함께 맞추는 <strong>섹션</strong>은 꼭 미리 준비해요.<br><br>
+            반대로 피아노 혼자 반주할 때는 <strong>세컨 건반의 음들을 피아노 애드립으로 활용</strong>할 수도 있어요! 악보만 찾기보다 <strong>만드는 방법</strong>으로 접근해 공부해 보세요.
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="card" id="practice">
+      <div class="card-top">
+        <span class="tag">연습방법</span>
+      </div>
+      <div class="card-title">코드 연습 vs 악보 연습</div>
+      <div class="card-sub">악보 = 코드 + 양념의 개념이에요. 내 유형을 눌러 확인해 보세요.</div>
+
+      <div class="folders">
+        <details class="folder">
+          <summary>📁 유형 1 · 코드는 치는데 악보가 약할 때</summary>
+          <div class="folder-body">
+            코드만 치면 늘 치던 반주법에 머물러 한계가 와요. 쉬운 초급(키별 연습곡) 후 편곡 악보를 조금씩(3번에 나눠) 병행하고, <strong>① 코드 먼저 보기 → ② 악보 보기 → ③ 다르게 보이싱한 이유 알기</strong> 순서로 분석해 보세요.
+          </div>
+        </details>
+
+        <details class="folder">
+          <summary>📁 유형 2 · 악보는 보는데 코드만 보고 못 칠 때</summary>
+          <div class="folder-body">
+            악보 때문에 코드를 못 배우기 쉬워요. 악보 없이 단순하게라도 치는 연습과 <strong>왼손 악보를 가리고 코드만 보고 치는 훈련</strong>을 추천해요. (예: C키에서 A가 나오면 조표 감으로 Am를 치지 말고 정확한 코드 확인!)
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="card" id="terms">
+      <div class="card-top">
+        <span class="tag">용어정리</span>
+      </div>
+      <div class="card-title">강의에서 사용되는 용어들</div>
+      <div class="card-sub">강의 듣다가 낯선 말이 나오면 여기서 바로 찾아보세요.</div>
+
+      <div class="folders">
+        <details class="folder">
+          <summary>📁 1. 리듬·주법·곡 형식 용어 (9개)</summary>
+          <div class="folder-body">
+            • <strong>필인타임</strong>: 4, 8번째 마디 등 애드립 타임<br>
+            • <strong>Song Form</strong>: 노래의 형식을 A-B-C 등으로 나누는 것<br>
+            • <strong>브릿지</strong>: 곡의 형식 중 대부분 C에 해당하며, 다른 키처럼 되어 있고 클라이맥스를 연결할 때 쓰임<br>
+            • <strong>비트</strong>: 박자가 아닌 한 박을 쪼개는 음표 단위<br>
+            • <strong>워킹베이스</strong>: 왼손이 어떤 규칙으로 걷는 것처럼 움직이는 연주<br>
+            • <strong>보이싱</strong>: 코드를 잡는 방법<br>
+            • <strong>탑노트(Top Note)</strong>: 코드에서 맨 윗음에 해당하는 음<br>
+            • <strong>썸(Thumb)</strong>: 엄지손가락<br>
+            • <strong>Variation</strong>: 곡을 다른 방법으로 변주하는 것
+          </div>
+        </details>
+
+        <details class="folder">
+          <summary>📁 2. 코드·화성·진행 용어 (9개)</summary>
+          <div class="folder-body">
+            • <strong>다이아토닉코드</strong>: 그 조에 속한 코드<br>
+            • <strong>도미넌트</strong>: 5도 종류의 코드들 (G7, A7, C7 등)<br>
+            • <strong>세컨더리도미넌트</strong>: 다음 코드의 5도 화음 차용<br>
+            • <strong>투파이브원(2-5-1)</strong>: 다음 코드를 1도로 가정하고 2-5-1 진행으로 만들어 주는 것 (예: Gm7-C7-F)<br>
+            • <strong>리하모니</strong>: 코드를 다시 재구성한 것<br>
+            • <strong>클리셰</strong>: 화음이 순차적으로 변화하는 것<br>
+            • <strong>페달포인트</strong>: 왼손 코드가 바뀌지 않고 오른손만 변화<br>
+            • <strong>펜타토닉</strong>: 5음계<br>
+            • <strong>텐션</strong>: 코드에서 7음 이상의 9, 11, 13 음들 ('긴장'이라는 뜻)
+          </div>
+        </details>
+      </div>
+    </section>
+  </div>
+
+  <div class="footer-actions">
+    <a class="footer-btn secondary" href="https://cafe.naver.com/banjupang/745" target="_blank" rel="noopener">💬 수강생 후기 보기 →</a>
+    <a class="footer-btn" href="https://yuelmo10-maker.github.io/banjupang/catalog/" target="_blank" rel="noopener">🎹 1,143강 전체 강의 목차 보기 →</a>
+  </div>
+</div>
+<script>
+(function() {
+  var pills = Array.prototype.slice.call(document.querySelectorAll('.nav-pill[href^="#"]'));
+  function setActive(id) {
+    pills.forEach(function(x) {
+      x.classList.toggle('active', x.getAttribute('href') === '#' + id);
+    });
+  }
+  pills.forEach(function(p) {
+    p.addEventListener('click', function(e) {
+      var href = p.getAttribute('href');
+      if (!href || href.charAt(0) !== '#') return;
+      var id = href.slice(1);
+      var target = document.getElementById(id);
+      setActive(id);
+      if (target) {
+        e.preventDefault();
+        var navH = document.querySelector('.nav-bar').offsetHeight || 96;
+        var y = target.getBoundingClientRect().top + window.pageYOffset - navH - 12;
+        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      }
+    });
+  });
+  window.addEventListener('hashchange', function() {
+    if (location.hash) setActive(location.hash.slice(1));
+  });
+})();
+</script>
+</body>
+</html>
