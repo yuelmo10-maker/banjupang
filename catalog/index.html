@@ -53,6 +53,9 @@
   .orient { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 6px 12px; border-radius: 10px; background: rgba(212,168,106,0.16); border: 1px solid rgba(212,168,106,0.5); color: #F5D7A4; font-size: 12.5px; font-weight: 800; letter-spacing: -0.01em; text-decoration: none; }
   .orient:active { background: rgba(212,168,106,0.3); }
   .orient .oa { font-weight: 700; opacity: 0.92; }
+  .orient-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+  .orient-row .orient { margin-top: 0; }
+  @media (max-width: 400px) { .orient-row .orient { padding: 6px 10px; font-size: 12px; gap: 5px; } }
   .sticky-bar { position: sticky; top: 0; z-index: 20; background: var(--bg); padding: 10px 0; border-bottom: 1px solid var(--border); }
   .search-box { position: relative; display: flex; align-items: center; }
   .search-box input {
@@ -115,7 +118,10 @@
       <div class="badge">총 1,143강</div>
     </div>
     <p class="sub">원하는 곡이나 주제를 검색하거나 눌러서 바로 카페 강의로 이동하세요.</p>
-    <a class="orient" href="https://yuelmo10-maker.github.io/banjupang/curriculum/">📖 신입생 필독&amp;커리큘럼 <span class="oa">→</span></a>
+    <div class="orient-row">
+      <a class="orient" href="https://yuelmo10-maker.github.io/banjupang/curriculum/">📖 신입생 필독&amp;커리큘럼 <span class="oa">→</span></a>
+      <a class="orient" href="../rhythm/">🥁 빠르기·장르별 리듬 <span class="oa">→</span></a>
+    </div>
   </header>
 
   <div class="sticky-bar">

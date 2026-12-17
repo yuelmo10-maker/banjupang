@@ -37,6 +37,10 @@
   .hero h1{margin:0 0 5px;font-size:22px;line-height:1.28;font-weight:800;letter-spacing:-.02em}
   .hero-sub{margin:0;font-size:14px;color:#D9E4DA;line-height:1.55}
   .hero-stat{margin:8px 0 0;font-size:12.5px;font-weight:800;color:var(--gold-bright);line-height:1.5}
+  .hero-links{margin:9px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .hero-link{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:10px;background:rgba(230,192,129,.14);border:1px solid rgba(230,192,129,.5);color:var(--gold-bright);font-size:12.5px;font-weight:800;letter-spacing:-.01em;text-decoration:none}
+  .hero-link:active{background:rgba(230,192,129,.3)}
+  .hero-link .oa{opacity:.92}
   .sticky{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0 8px}
   .sticky-inner{max-width:820px;margin:0 auto;padding:0 14px}
   .search-box{display:flex;align-items:center;background:#fff;border:2px solid #C9D8CB;border-radius:14px;padding:0 10px}
@@ -122,6 +126,9 @@
     <h1>🎹 빠르기·장르별 필수 추천 강의</h1>
     <p class="hero-sub">반주자라면 이것만은 꼭 연습해 보세요!</p>
     <p class="hero-stat" id="heroStat">…</p>
+    <div class="hero-links">
+      <a class="hero-link" href="../catalog/">🎹 전체 강의 목차 <span class="oa">→</span></a>
+    </div>
   </div>
 </header>
 
